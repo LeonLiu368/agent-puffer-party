@@ -132,6 +132,7 @@ Roach, Tench, Minnow, Smelt, Sprat, Shad, Tarpon, Bonefish, Wahoo, Triggerfish, 
 Stonefish, Moray eel|Moray, Neon tetra|Tetra, Molly, Platy, Danio|Zebrafish, Discus, Oscar, Cichlid
 
 @instruments | Name a musical instrument | open | too_clever=Theremin | krillion=Hurdy-gurdy
+Serpent, Ophicleide, Sackbut, Crumhorn, Shawm
 Piano, Guitar, Violin, Drums|Drum, Flute, Trumpet, Saxophone|Sax, Cello, Clarinet, Harp, Trombone, Tuba,
 Bass guitar|Bass, Double bass|Upright bass, Viola, Oboe, Bassoon, French horn|Horn, Ukulele, Banjo, Mandolin,
 Harmonica, Accordion, Xylophone, Marimba, Vibraphone, Glockenspiel, Tambourine, Triangle, Cymbal, Bagpipes,
@@ -226,9 +227,10 @@ Sichuan pepper|Szechuan pepper, Asafoetida|Hing, Galangal, Lovage, Borage, Cherv
 Grains of paradise, Annatto, Nigella, Ajwain, Long pepper, Mahleb, Amchur
 
 @dances | Name a dance | open | too_clever=Haka | krillion=Kecak
+Hustle, Hornpipe, Strathspey, Reel, Jig, Ceilidh
 Waltz, Tango, Salsa, Ballet, Hip hop, Tap, Jazz, Swing, Foxtrot, Cha-cha|Cha cha, Rumba, Samba, Mambo,
 Merengue, Bachata, Flamenco, Polka, Line dancing, Square dance, Breakdance|Breaking, Disco, Twist, Macarena,
-Moonwalk, Charleston, Lindy Hop, Jive, Quickstep, Paso doble, Bolero, Hula, Haka, Bhangra, Kathak,
+Moonwalk, Charleston, Lindy Hop|Lindy, Jive, Quickstep, Paso doble, Bolero, Hula, Haka, Bhangra, Kathak,
 Bharatanatyam, Belly dance, Irish dance|Step dance, Clogging, Can-can, Conga, Limbo, Zumba, Krumping,
 Voguing|Vogue, Twerk, Electric slide, Polonaise, Mazurka, Minuet, Gavotte, Tarantella, Capoeira, Kizomba,
 Zouk, Cumbia, Lambada, Hora, Sirtaki, Morris dance, Maypole dance, Butoh, Kecak
@@ -275,6 +277,7 @@ Albanian, Estonian, Latvian, Lithuanian, Khmer, Lao, Burmese, Nepali, Sinhala, P
 Afrikaans, Inuktitut, Ainu
 
 @currencies | Name a currency | open | too_clever=Kwacha | krillion=Ngultrum
+Lek, Afghani, Denar, Kuna, Tolar|Slovenian tolar, Drachma, Mark|Deutsche Mark, Escudo, Peseta, Guilder
 Dollar|US dollar, Euro, Pound|Pound sterling, Yen, Yuan|Renminbi, Rupee, Peso, Franc|Swiss franc,
 Ruble|Rouble, Won, Real, Rand, Krona, Krone, Lira, Dinar, Dirham, Riyal|Rial, Shekel, Baht, Ringgit, Rupiah,
 Dong, Zloty, Forint, Koruna, Leu, Lev, Hryvnia, Lari, Dram, Manat, Tenge, Som, Somoni, Taka, Kyat, Kip, Riel,

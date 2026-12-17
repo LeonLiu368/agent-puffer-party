@@ -4936,6 +4936,31 @@
   "kind": "open",
   "answers": [
    {
+    "answer": "Serpent",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ophicleide",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sackbut",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Crumhorn",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Shawm",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
     "answer": "Piano",
     "aliases": [],
     "tier": "plankton"
@@ -4960,7 +4985,7 @@
    {
     "answer": "Flute",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "plankton"
    },
    {
     "answer": "Trumpet",
@@ -5073,7 +5098,7 @@
    {
     "answer": "Vibraphone",
     "aliases": [],
-    "tier": "deepcut"
+    "tier": "rare"
    },
    {
     "answer": "Glockenspiel",
@@ -5153,7 +5178,7 @@
    {
     "answer": "Congas",
     "aliases": [],
-    "tier": "deepcut"
+    "tier": "rare"
    },
    {
     "answer": "Djembe",
@@ -5208,7 +5233,7 @@
    {
     "answer": "Koto",
     "aliases": [],
-    "tier": "rare"
+    "tier": "schooler"
    },
    {
     "answer": "Shamisen",
@@ -5218,7 +5243,7 @@
    {
     "answer": "Balalaika",
     "aliases": [],
-    "tier": "deepcut"
+    "tier": "rare"
    },
    {
     "answer": "Bouzouki",
@@ -5235,7 +5260,7 @@
    {
     "answer": "Cowbell",
     "aliases": [],
-    "tier": "rare"
+    "tier": "schooler"
    },
    {
     "answer": "Timpani",
@@ -8638,6 +8663,36 @@
   "kind": "open",
   "answers": [
    {
+    "answer": "Hustle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hornpipe",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Strathspey",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Reel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jig",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ceilidh",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
     "answer": "Waltz",
     "aliases": [],
     "tier": "schooler"
@@ -8655,7 +8710,7 @@
    {
     "answer": "Ballet",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "plankton"
    },
    {
     "answer": "Hip hop",
@@ -8768,7 +8823,9 @@
    },
    {
     "answer": "Lindy Hop",
-    "aliases": [],
+    "aliases": [
+     "Lindy"
+    ],
     "tier": "schooler"
    },
    {
@@ -8878,7 +8935,7 @@
    {
     "answer": "Polonaise",
     "aliases": [],
-    "tier": "deepcut"
+    "tier": "rare"
    },
    {
     "answer": "Mazurka",
@@ -10568,6 +10625,60 @@
   "kind": "open",
   "answers": [
    {
+    "answer": "Lek",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Afghani",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Denar",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kuna",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tolar",
+    "aliases": [
+     "Slovenian tolar"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Drachma",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mark",
+    "aliases": [
+     "Deutsche Mark"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Escudo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Peseta",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Guilder",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
     "answer": "Dollar",
     "aliases": [
      "US dollar"
@@ -10640,7 +10751,7 @@
    {
     "answer": "Krona",
     "aliases": [],
-    "tier": "rare"
+    "tier": "schooler"
    },
    {
     "answer": "Krone",
@@ -10667,7 +10778,7 @@
     "aliases": [
      "Rial"
     ],
-    "tier": "deepcut"
+    "tier": "rare"
    },
    {
     "answer": "Shekel",
@@ -10792,7 +10903,7 @@
    {
     "answer": "Shilling",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "plankton"
    },
    {
     "answer": "Birr",
@@ -10857,7 +10968,7 @@
    {
     "answer": "Guarani",
     "aliases": [],
-    "tier": "rare"
+    "tier": "schooler"
    },
    {
     "answer": "Colon",

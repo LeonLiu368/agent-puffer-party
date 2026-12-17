@@ -140,7 +140,7 @@ class OpenRouterAgent(Agent):
     provider_order: list[str] | None = None     # pin providers, e.g. ["anthropic"]
     allow_fallbacks: bool = False
     temperature: float = 0.7
-    max_tokens: int = 64
+    max_tokens: int = 256                       # room for short adaptive thinking
     reasoning: dict | None = None               # passed through, e.g. {"effort": "low"}
     base_ms: float = 400.0                      # fixed cost per call
     ms_per_token: float = 20.0                  # 50 output tokens per second
@@ -189,7 +189,8 @@ class OpenRouterAgent(Agent):
             body, self._headers(), url=self.url, transport=self.transport,
             max_retries=self.max_retries, backoff_s=self.backoff_s, sleep=self.sleep, label=self.model)
 
-        msg = data["choices"][0].get("message") or {}
+        choice = data["choices"][0]
+        msg = choice.get("message") or {}
         text = msg.get("content") or ""
         usage = data.get("usage") or {}
         out_tokens = usage.get("completion_tokens")
@@ -208,13 +209,42 @@ class OpenRouterAgent(Agent):
                 "reasoning_tokens": reasoning_tokens,
                 "cost_usd": usage.get("cost"),
                 "retries": retries,
+                "finish_reason": choice.get("finish_reason"),
+                # hit max_tokens before writing an answer (usually while thinking)
+                "cut_off": choice.get("finish_reason") == "length" and not text.strip(),
                 "raw_text": text[:200],
             },
         )
 
 
-def parse_spec(spec: str) -> OpenRouterAgent:
-    """'openrouter:<model>[@provider1,provider2]' -> agent."""
-    rest = spec.split(":", 1)[1]
+REASONING_OPTS = {"off": {"enabled": False}, "on": {"enabled": True},
+                  "minimal": {"effort": "minimal"}, "low": {"effort": "low"},
+                  "medium": {"effort": "medium"}, "high": {"effort": "high"}}
+
+
+def split_spec(rest: str) -> tuple[str, list[str] | None, dict]:
+    """'<model>[@prov1,prov2][?reasoning=off&max_tokens=800&label=x]' -> (model, providers, options)."""
+    rest, _, query = rest.partition("?")
     model, _, prov = rest.partition("@")
-    return OpenRouterAgent(model=model, provider_order=prov.split(",") if prov else None)
+    opts: dict = {}
+    for part in filter(None, query.split("&")):
+        k, _, v = part.partition("=")
+        if k == "reasoning":
+            if v not in REASONING_OPTS:
+                raise ValueError(f"reasoning must be one of {sorted(REASONING_OPTS)}, got {v!r}")
+            opts["reasoning"] = REASONING_OPTS[v]
+        elif k == "max_tokens":
+            opts["max_tokens"] = int(v)
+        elif k == "temperature":
+            opts["temperature"] = float(v)
+        elif k == "label":
+            opts["label"] = v
+        else:
+            raise ValueError(f"unknown player option {k!r} (use reasoning, max_tokens, temperature, label)")
+    return model, (prov.split(",") if prov else None), opts
+
+
+def parse_spec(spec: str) -> OpenRouterAgent:
+    """'openrouter:<model>[@provider1,provider2][?reasoning=off&max_tokens=256]' -> agent."""
+    model, prov, opts = split_spec(spec.split(":", 1)[1])
+    return OpenRouterAgent(model=model, provider_order=prov, **opts)

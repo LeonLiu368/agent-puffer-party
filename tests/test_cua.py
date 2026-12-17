@@ -164,3 +164,17 @@ def test_workers_give_same_results():
     one = run_games(specs, cats, games=4, seed=11, settings=s, workers=1)
     two = run_games(specs, cats, games=4, seed=11, settings=s, workers=2)
     assert json.dumps([r.events for r in one]) == json.dumps([r.events for r in two])
+
+
+def test_spec_options():
+    from puffer_bench.agents.openrouter import parse_spec
+    a = parse_spec("openrouter:x/y@p1,p2?reasoning=off&max_tokens=99&label=Y")
+    assert (a.model, a.provider_order, a.reasoning, a.max_tokens, a.name) == ("x/y", ["p1", "p2"], {"enabled": False}, 99, "Y")
+    with pytest.raises(ValueError):
+        parse_spec("openrouter:x/y?bogus=1")
+
+
+def test_cua_spec_options():
+    from puffer_bench.cua import make_cua_agent
+    a = make_cua_agent("cua:x/y?reasoning=low&label=Z", {})
+    assert a.policy.reasoning == {"effort": "low"} and a.name == "Z" and a.policy.provider_order is None

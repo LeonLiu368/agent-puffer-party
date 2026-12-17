@@ -114,7 +114,8 @@ class BrowserSeatAgent(Agent):
         history: list[dict] = []
         total_ms = 0.0
         usage_sum: dict = {"steps": 0, "actions": 0, "think_ms": 0.0, "act_ms": 0.0,
-                           "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0, "retries": 0}
+                           "prompt_tokens": 0, "completion_tokens": 0, "reasoning_tokens": 0,
+                           "cost_usd": 0.0, "retries": 0, "cut_off_steps": 0}
         submitted: str | None = None
 
         for step in range(self.max_steps):
@@ -128,8 +129,9 @@ class BrowserSeatAgent(Agent):
             total_ms += dec.think_ms
             usage_sum["think_ms"] += dec.think_ms
             usage_sum["steps"] += 1
-            for k in ("prompt_tokens", "completion_tokens", "cost_usd", "retries"):
+            for k in ("prompt_tokens", "completion_tokens", "reasoning_tokens", "cost_usd", "retries"):
                 usage_sum[k] += dec.usage.get(k) or 0
+            usage_sum["cut_off_steps"] += 1 if dec.usage.get("cut_off") else 0
 
             notes = []
             for a in dec.actions[: self.max_actions_per_step]:

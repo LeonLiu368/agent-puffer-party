@@ -123,3 +123,30 @@ Measured (hard preset, 40 games, same bot with and without the browser):
 The browser costs time (click + typing), and long rare answers cost most.
 Compare `cua:` models against each other, or against the same model's
 `openrouter:` text seat to see its "computer-use tax".
+
+### Player options
+
+Add options after `?`, for `openrouter:` and `cua:` players:
+`cua:anthropic/claude-haiku-5.5?reasoning=off&max_tokens=800&label=haiku-browser`
+
+| Option | Values |
+| --- | --- |
+| `reasoning` | `off`, `on`, `minimal`, `low`, `medium`, `high` |
+| `max_tokens` | output cap (defaults: text 256, cua 800) |
+| `temperature`, `label` | sampling temperature; name in the table |
+
+Set `reasoning` on purpose. Some models think only sometimes; with a small
+cap they run out of tokens before answering. The runner prints a warning
+when this happens in more than 2% of attempts (`cut_off_rate` in summary.json).
+
+### First live run (Claude Haiku 5.5, hard preset, 4 games, reasoning off)
+
+| | Browser seat | Text seat |
+| --- | --- | --- |
+| valid answers | 95.7% | 76.1% |
+| turn time p50 | 3.5 s | 0.5 s |
+| cost per game | $0.0024 | $0.0009 |
+| steps per attempt | 1 in 50 of 54 | — |
+
+Rejected answers showed gaps in our lists (Lek, Afghani, Hornpipe, …);
+those are now added. 4 games is a smoke test, not a result.

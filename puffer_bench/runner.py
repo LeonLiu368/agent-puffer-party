@@ -130,7 +130,9 @@ def summarize(results: list[GameResult]) -> dict[str, dict]:
                 if e["result"] == "valid":
                     a["points"] += e["points"]
                     a["hearts_gained"] += 1 if e["heart_gained"] else 0
-                cost = (e.get("usage") or {}).get("cost_usd")
+                u = e.get("usage") or {}
+                a["cut_off"] += 1 if (u.get("cut_off") or u.get("cut_off_steps")) else 0
+                cost = u.get("cost_usd")
                 if cost:
                     a["cost_usd"] += cost
             elif e["event"] == "turn_end":
@@ -155,6 +157,8 @@ def summarize(results: list[GameResult]) -> dict[str, dict]:
             "turn_ms_p50": pct(turn_ms[name], 0.5),
             "turn_ms_p95": pct(turn_ms[name], 0.95),
             "cost_usd_per_game": a["cost_usd"] / seats if seats else 0.0,
+            # attempts where the model hit max_tokens before answering: raise max_tokens or set reasoning
+            "cut_off_rate": a["cut_off"] / a["attempts"] if a["attempts"] else 0.0,
         }
     return out
 
@@ -176,6 +180,10 @@ def print_table(summary: dict[str, dict], results: list[GameResult]) -> None:
                f"{m['turn_ms_p50'] / 1000:.1f}s", f"{m['cost_usd_per_game']:.4f}"]
         print(" ".join(str(v).ljust(w) for v, (_, w) in zip(row, cols)))
     print("\nplace: 0 = always first, 1 = always last. meter: points per valid answer.")
+    for name, m in summary.items():
+        if m["cut_off_rate"] > 0.02:
+            print(f"warning: {name} hit max_tokens before answering in {100 * m['cut_off_rate']:.0f}% "
+                  f"of attempts. Add ?max_tokens=... or ?reasoning=off to its spec.")
 
 
 def main(argv: list[str] | None = None) -> None:

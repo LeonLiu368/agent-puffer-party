@@ -91,7 +91,7 @@ class VisionPolicy(Policy):
     provider_order: list[str] | None = None
     allow_fallbacks: bool = False
     temperature: float = 0.3
-    max_tokens: int = 300
+    max_tokens: int = 800             # room for short adaptive thinking + JSON
     reasoning: dict | None = None
     base_ms: float = 1_500.0          # fixed cost per call (reading the screen)
     ms_per_token: float = 20.0
@@ -136,7 +136,8 @@ class VisionPolicy(Policy):
             self.request_body(screen), auth_headers(self.api_key, self.base_url),
             url=chat_url(self.base_url), transport=self.transport, max_retries=self.max_retries,
             backoff_s=self.backoff_s, sleep=self.sleep, label=self.model)
-        text = (data["choices"][0].get("message") or {}).get("content") or ""
+        choice = data["choices"][0]
+        text = (choice.get("message") or {}).get("content") or ""
         if isinstance(text, list):                  # some servers return content parts
             text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
         usage = data.get("usage") or {}
@@ -149,7 +150,9 @@ class VisionPolicy(Policy):
             think_ms=self.base_ms + self.ms_per_token * out_tokens,
             usage={"model": data.get("model", self.model), "provider": data.get("provider"),
                    "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": out_tokens,
-                   "cost_usd": usage.get("cost"), "retries": retries},
+                   "cost_usd": usage.get("cost"), "retries": retries,
+                   "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0,
+                   "cut_off": choice.get("finish_reason") == "length" and not actions},
             note=(note + " | " if note else "") + text[:200],
         )
 
