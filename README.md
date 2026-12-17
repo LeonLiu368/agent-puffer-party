@@ -46,7 +46,8 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
-| `puffer_bench/runner.py` | runs matches, writes `events.jsonl` + `summary.json`, prints metrics |
+| `puffer_bench/runner.py` | runs matches (`--workers N` in parallel), writes `events.jsonl` + `summary.json`, prints metrics |
+| `puffer_bench/cua/` | local computer-use track: game page, browser seats, vision + bot policies |
 
 ## Virtual time
 
@@ -72,3 +73,53 @@ Reasoning tokens count. Retries after API errors are not charged. `--timing wall
 `bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
 lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
 *2 strong + 2 weak bots that answer in about 1 s, 200 games each.
+
+## Computer-use track (`cua:` players)
+
+Agents play through a real browser page (our own plain page, served
+locally; it does not connect to krillion.io). Same game engine, same
+scores: only the input changes from text to pixels and actions.
+
+```
+pip install -e ".[cua]"        # Playwright; then `playwright install chromium` if you have no Chromium
+python -m puffer_bench.runner --preset hard --games 20 --workers 4 \
+  --players cua:<vision-model> openrouter:<same-model> bot:deep bot:plankton \
+  --traj runs/traj --out runs/cua1
+```
+
+| Spec | Player |
+| --- | --- |
+| `cua:<model>[@prov1,prov2]` | vision model sees a screenshot, replies with JSON actions (OpenRouter) |
+| `cua-bot:<plankton\|deep>` | a text bot that types through the browser (pipeline test + baseline) |
+| `--base-url http://host:8000/v1` | send `cua:` / `openrouter:` calls to your own vLLM / SGLang server instead |
+
+How one attempt works:
+
+```
+render state on the seat's page ─► screenshot ─► model ─► {"actions":[click|type|key|wait]}
+        ▲                                                         │
+        └──── no answer sent yet (max 6 steps) ◄── apply in Chromium
+```
+
+- **Paused clock.** The game waits while the agent works. Time is charged as
+  virtual time, so a slow API does not change the score.
+- **Time cost** per attempt = per model call (1500 ms + 20 ms × output tokens)
+  + per action (click 150 ms, key 60 ms, typing 70 ms per character).
+  Change them in `cua/agent.py` (`ActionCosts`) and `cua/policies.py`.
+- **Pixels only for models.** The DOM is read only for logs and for `cua-bot`.
+- **One Chromium per worker process**, one isolated context per seat.
+  `--workers N` gives the same results as 1 worker (same seeds).
+- **Trajectories** (`--traj DIR`): one PNG per step + `steps.jsonl` with
+  actions, model text, tokens and ground truth (category, page status).
+- Chromium not found? Set `PUFFER_CHROMIUM=/path/to/chrome`.
+
+Measured (hard preset, 40 games, same bot with and without the browser):
+
+| Player | Text win % | Browser win % |
+| --- | --- | --- |
+| deep-bot (long rare answers) | 52.5 | 2.5 |
+| plankton-bot (short common answers) | 27.5 | 17.5 |
+
+The browser costs time (click + typing), and long rare answers cost most.
+Compare `cua:` models against each other, or against the same model's
+`openrouter:` text seat to see its "computer-use tax".

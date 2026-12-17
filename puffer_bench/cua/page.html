@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Category relay (bench table)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.35 "DejaVu Sans", Arial, sans-serif; color: #1d2430; background: #eef1f5; }
+  header { display: flex; justify-content: space-between; align-items: center;
+           height: 44px; padding: 0 20px; background: #1d2430; color: #fff; }
+  header b { font-size: 16px; letter-spacing: .02em; }
+  main { display: grid; grid-template-columns: 1fr 270px; gap: 16px; padding: 16px 20px; }
+  .card { background: #fff; border: 1px solid #d5dbe3; border-radius: 8px; padding: 14px 16px; }
+  #turn { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px;
+          font-weight: bold; background: #ffe08a; color: #5b4300; }
+  #prompt { font-size: 30px; font-weight: bold; margin: 8px 0 4px; }
+  #held { color: #5a6474; font-size: 13px; }
+  .rules { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .rule { font-size: 13px; padding: 3px 8px; border-radius: 4px; background: #e4ecff; color: #1b3a8a; }
+  .rule.warn { background: #ffe3e0; color: #8a1b12; }
+  form { display: flex; gap: 8px; margin-top: 14px; }
+  #answer { flex: 1; font-size: 20px; padding: 10px 12px; border: 2px solid #9aa6b8; border-radius: 6px; }
+  #answer:focus { outline: none; border-color: #2b62e3; }
+  #send { font-size: 18px; padding: 0 22px; border: 0; border-radius: 6px; background: #2b62e3; color: #fff; }
+  #status { min-height: 22px; margin-top: 8px; font-size: 15px; }
+  #status.bad { color: #b3261e; font-weight: bold; }
+  #status.ok { color: #2d6a2f; }
+  h3 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; color: #5a6474; letter-spacing: .05em; }
+  #used { display: flex; flex-wrap: wrap; gap: 4px; }
+  #used span { font-size: 12px; padding: 1px 6px; border-radius: 3px; background: #e8ebf0; }
+  #usedNote { font-size: 12px; color: #5a6474; margin-top: 4px; }
+  .player { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px solid #eef1f5; }
+  .player.me { font-weight: bold; }
+  .player.holder { background: #fff6d6; }
+  .player.out { color: #9aa6b8; text-decoration: line-through; }
+  .hearts { color: #c62828; letter-spacing: 1px; }
+  .meter { height: 12px; background: #e8ebf0; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+  .meter div { height: 100%; background: #2d9c5a; }
+</style>
+</head>
+<body>
+<header><b>Category relay</b><span id="me">Seat ?</span></header>
+<main>
+  <section>
+    <div class="card">
+      <span id="turn">YOUR TURN</span>
+      <div id="prompt">…</div>
+      <div id="held"></div>
+      <div class="rules" id="rules"></div>
+      <form id="f" autocomplete="off">
+        <input id="answer" placeholder="Type an answer" spellcheck="false">
+        <button id="send" type="submit">Send</button>
+      </form>
+      <div id="status"></div>
+    </div>
+    <h3>Already used</h3>
+    <div id="used"></div>
+    <div id="usedNote"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3 style="margin-top:0">Players</h3>
+      <div id="players"></div>
+      <h3>Your meter</h3>
+      <div id="meterText"></div>
+      <div class="meter"><div id="meterBar" style="width:0"></div></div>
+    </div>
+  </aside>
+</main>
+<script>
+  // No timers and no animation: the page only changes when render() is called
+  // or the player acts, so screenshots are deterministic.
+  const MAX_USED_SHOWN = 120;
+  const $ = id => document.getElementById(id);
+  window.__sub = null;
+
+  $("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    if (window.__sub !== null) return;           // one answer per attempt
+    window.__sub = $("answer").value;
+    $("answer").value = "";
+    $("status").className = "";
+    $("status").textContent = "Sent. Checking…";
+  });
+
+  function esc(t) { const d = document.createElement("span"); d.textContent = t; return d.innerHTML; }
+
+  window.render = s => {
+    window.__sub = null;
+    $("me").textContent = `Seat ${s.my_seat + 1} (you)`;
+    $("prompt").textContent = s.category;
+    $("held").textContent = `You have held the puffer for ${(s.held_for_ms / 1000).toFixed(1)} s`;
+
+    const rules = [];
+    if (s.min_tier) rules.push(`<span class="rule">Deep dive: only "${esc(s.min_tier)}" answers or rarer count</span>`);
+    if (s.strikes_left !== null && s.strikes_left !== undefined)
+      rules.push(`<span class="rule warn">Wrong answers left: ${s.strikes_left}</span>`);
+    $("rules").innerHTML = rules.join("");
+
+    const why = { repeat: "already used", shallow: "too common for the dive", invalid: "not accepted" };
+    if (s.last_reject !== null && s.last_reject !== undefined) {
+      $("status").className = "bad";
+      $("status").textContent = `"${s.last_reject}" was rejected: ${why[s.last_reject_reason] || "not accepted"}. Try again.`;
+    } else {
+      $("status").className = "";
+      $("status").textContent = "";
+    }
+
+    const used = s.used_answers || [];
+    const shown = used.slice(-MAX_USED_SHOWN);
+    $("used").innerHTML = shown.length ? shown.map(a => `<span>${esc(a)}</span>`).join("")
+                                       : `<span style="background:none;color:#5a6474">none yet</span>`;
+    $("usedNote").textContent = used.length > shown.length
+      ? `+ ${used.length - shown.length} older answers not shown` : "";
+
+    $("players").innerHTML = s.players.map(p => {
+      const cls = ["player", p.seat === s.my_seat ? "me" : "", p.seat === s.my_seat ? "holder" : "",
+                   p.alive ? "" : "out"].join(" ");
+      const hearts = p.alive ? "♥".repeat(p.hearts) : "out";
+      const tag = p.seat === s.my_seat ? " (you)" : "";
+      return `<div class="${cls}"><span>${esc(p.name)}${tag}</span><span class="hearts">${hearts}</span></div>`;
+    }).join("");
+
+    $("meterText").textContent = `${s.my_meter} / ${s.meter_target}`;
+    $("meterBar").style.width = Math.min(100, 100 * s.my_meter / Math.max(1, s.meter_target)) + "%";
+
+    $("answer").value = "";
+    if (s.autofocus) $("answer").focus(); else $("answer").blur();
+  };
+
+  window.takeSubmission = () => { const v = window.__sub; return v; };
+
+  // Ground truth for logs and for the DOM-reading bot policy. Not shown to pixel agents.
+  window.snapshot = () => {
+    const box = id => { const r = $(id).getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
+    return {
+      prompt: $("prompt").textContent,
+      status: $("status").textContent,
+      input_value: $("answer").value,
+      input_focused: document.activeElement === $("answer"),
+      boxes: { answer: box("answer"), send: box("send") },
+    };
+  };
+</script>
+</body>
+</html>

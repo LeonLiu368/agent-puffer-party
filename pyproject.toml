@@ -7,7 +7,8 @@ dependencies = []
 
 [project.optional-dependencies]
 tiers = ["wordfreq>=3.0"]
-dev = ["pytest>=8", "wordfreq>=3.0"]
+cua = ["playwright>=1.50"]
+dev = ["pytest>=8", "wordfreq>=3.0", "playwright>=1.50"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -15,6 +16,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["puffer_bench*"]
+
+[tool.setuptools.package-data]
+"puffer_bench.cua" = ["page.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

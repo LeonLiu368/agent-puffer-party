@@ -27,26 +27,67 @@ from .simulator import Game, GameResult
 from .swap import make_policy
 
 
-def make_agent(spec: str, bank: dict[str, Category]) -> Agent:
+def make_agent(spec: str, bank: dict[str, Category], opts: dict | None = None) -> Agent:
+    opts = opts or {}
     if spec.startswith("bot:"):
         return make_bot(spec[4:], bank)
     if spec.startswith("openrouter:"):
-        return parse_spec(spec)
+        agent = parse_spec(spec)
+        agent.base_url = opts.get("base_url")
+        return agent
+    if spec.startswith(("cua:", "cua-bot:")):
+        from .cua import make_cua_agent
+        return make_cua_agent(spec, bank, base_url=opts.get("base_url"),
+                              max_steps=opts.get("cua_max_steps", 6))
     raise ValueError(f"unknown player spec {spec!r}")
 
 
-def run_games(specs: list[str], categories: list[Category], games: int, seed: int,
-              swap: str = "pool_or_pops", settings: Settings | None = None) -> list[GameResult]:
+def play_one(specs: list[str], categories: list[Category], game_seed: int, swap: str,
+             settings: Settings | None, opts: dict | None = None) -> GameResult:
+    """One game with fresh agents. Seats are shuffled by the game seed."""
+    opts = opts or {}
     bank = {c.id: c for c in categories}
+    order = list(specs)
+    random.Random(game_seed).shuffle(order)          # fair seats
+    agents = [make_agent(s, bank, opts) for s in order]
+    if opts.get("traj_dir"):
+        for a in agents:
+            if hasattr(a, "trajectory_dir"):
+                a.trajectory_dir = str(Path(opts["traj_dir"]) / f"game_{game_seed}")
+    try:
+        return Game(agents, categories, game_seed, make_policy(swap), settings).play()
+    finally:
+        for a in agents:
+            a.close()
+
+
+# Worker processes keep the category bank so it is sent once, not per game.
+_W: dict = {}
+
+
+def _init_worker(categories, swap, settings, opts) -> None:
+    _W.update(categories=categories, swap=swap, settings=settings, opts=opts)
+
+
+def _work(args) -> GameResult:
+    specs, game_seed = args
+    return play_one(specs, _W["categories"], game_seed, _W["swap"], _W["settings"], _W["opts"])
+
+
+def run_games(specs: list[str], categories: list[Category], games: int, seed: int,
+              swap: str = "pool_or_pops", settings: Settings | None = None,
+              workers: int = 1, opts: dict | None = None) -> list[GameResult]:
+    """Play `games` games. Results are the same for any number of workers."""
     master = random.Random(seed)
-    results = []
-    for _ in range(games):
-        game_seed = master.randrange(2**31)
-        order = list(specs)
-        random.Random(game_seed).shuffle(order)          # fair seats
-        agents = [make_agent(s, bank) for s in order]    # fresh agents each game
-        results.append(Game(agents, categories, game_seed, make_policy(swap), settings).play())
-    return results
+    seeds = [master.randrange(2**31) for _ in range(games)]
+    if workers <= 1:
+        return [play_one(specs, categories, s, swap, settings, opts) for s in seeds]
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+    ctx = mp.get_context("spawn")   # a fresh process per worker: safe with Playwright
+    with ProcessPoolExecutor(workers, mp_context=ctx, initializer=_init_worker,
+                             initargs=(categories, swap, settings, opts)) as ex:
+        return list(ex.map(_work, [(specs, s) for s in seeds]))
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -151,16 +192,23 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--bank", default=str(DEFAULT_BANK))
     ap.add_argument("--out", default=None, help="folder for events.jsonl + summary.json")
     ap.add_argument("--check-replay", action="store_true", help="play every game twice and compare logs")
+    ap.add_argument("--workers", type=int, default=1, help="parallel game processes (each has its own browser)")
+    ap.add_argument("--base-url", default=None,
+                    help="OpenAI-compatible server for openrouter:/cua: players, e.g. http://gpu-box:8000/v1 (vLLM)")
+    ap.add_argument("--cua-max-steps", type=int, default=6, help="model calls per attempt for cua: players")
+    ap.add_argument("--traj", default=None, help="folder for cua screenshots + steps.jsonl")
     args = ap.parse_args(argv)
+    opts = {"base_url": args.base_url, "cua_max_steps": args.cua_max_steps, "traj_dir": args.traj}
 
     cats = load_bank(args.bank)
     settings = Settings(timing=args.timing, max_turns=args.max_turns, **PRESETS[args.preset])
-    results = run_games(args.players, cats, args.games, args.seed, args.swap, settings)
+    results = run_games(args.players, cats, args.games, args.seed, args.swap, settings, args.workers, opts)
     summary = summarize(results)
     print_table(summary, results)
 
     if args.check_replay:
-        again = run_games(args.players, cats, args.games, args.seed, args.swap, settings)
+        again = run_games(args.players, cats, args.games, args.seed, args.swap, settings, args.workers,
+                          {**opts, "traj_dir": None})
         same = all(a.events == b.events for a, b in zip(results, again))
         print(f"\nreplay check: {'PASS, all games identical' if same else 'FAIL, logs differ'}")
         if not same:

@@ -54,3 +54,6 @@ class Agent:
 
     def act(self, obs: Observation) -> Action:
         raise NotImplementedError
+
+    def close(self) -> None:
+        """Called after each game (browser agents free their page here)."""

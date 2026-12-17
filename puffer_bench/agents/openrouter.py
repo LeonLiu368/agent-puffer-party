@@ -54,6 +54,50 @@ def urllib_transport(url: str, headers: dict, body: dict, timeout: float = 60.0)
             return e.code, None
 
 
+def post_chat(body: dict, headers: dict, *, url: str = URL, transport: Transport | None = None,
+              max_retries: int = 4, backoff_s: float = 1.0,
+              sleep: Callable[[float], None] = time.sleep, label: str = "model") -> tuple[dict, int]:
+    """POST a chat completion with retries. Returns (response json, retries used).
+
+    Retries on network errors and RETRY_STATUS; raises AdapterError otherwise.
+    """
+    send = transport or urllib_transport
+    retries = 0
+    last = ""
+    while True:
+        try:
+            status, data = send(url, headers, body)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            status, data, last = -1, None, f"network: {type(e).__name__}"
+        if status == 200 and data and data.get("choices"):
+            return data, retries
+        if status != -1:
+            last = f"http {status}: {(data or {}).get('error', {}).get('message', '')}"[:200]
+        if status not in RETRY_STATUS and status != -1:
+            raise AdapterError(f"{label}: {last}")
+        if retries >= max_retries:
+            raise AdapterError(f"{label}: gave up after {retries} retries ({last})")
+        retries += 1
+        sleep(backoff_s * 2 ** (retries - 1))
+
+
+def chat_url(base_url: str | None) -> str:
+    """OpenRouter by default; any OpenAI-compatible server (vLLM, SGLang) via base_url."""
+    if not base_url:
+        return URL
+    base = base_url.rstrip("/")
+    return base if base.endswith("/chat/completions") else base + "/chat/completions"
+
+
+def auth_headers(api_key: str | None, base_url: str | None = None) -> dict:
+    key = api_key or os.environ.get("OPENROUTER_API_KEY")
+    if not key and base_url:          # local servers usually need no key
+        key = os.environ.get("OPENAI_API_KEY", "local")
+    if not key:
+        raise AdapterError("OPENROUTER_API_KEY is not set")
+    return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+
 def parse_answer(text: str) -> str:
     for line in (text or "").splitlines():
         line = line.strip()
@@ -105,7 +149,10 @@ class OpenRouterAgent(Agent):
     api_key: str | None = None
     transport: Transport | None = None
     sleep: Callable[[float], None] = time.sleep
-    simulated_time: bool = True                 # elapsed_ms is the token-based time model
+    base_url: str | None = None                 # e.g. http://gpu-box:8000/v1 for vLLM
+    # elapsed_ms is a time model, but in wall-clock mode the real API latency is
+    # already measured, so it must not be added again.
+    simulated_time: bool = False
     _stats: dict = field(default_factory=dict, repr=False)
 
     @property
@@ -113,10 +160,11 @@ class OpenRouterAgent(Agent):
         return self.label or self.model
 
     def _headers(self) -> dict:
-        key = self.api_key or os.environ.get("OPENROUTER_API_KEY")
-        if not key:
-            raise AdapterError("OPENROUTER_API_KEY is not set")
-        return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+        return auth_headers(self.api_key, self.base_url)
+
+    @property
+    def url(self) -> str:
+        return chat_url(self.base_url)
 
     def request_body(self, obs: Observation) -> dict:
         body: dict = {
@@ -137,25 +185,9 @@ class OpenRouterAgent(Agent):
 
     def act(self, obs: Observation) -> Action:
         body = self.request_body(obs)
-        headers = self._headers()
-        send = self.transport or urllib_transport
-        retries = 0
-        last = ""
-        while True:
-            try:
-                status, data = send(URL, headers, body)
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                status, data, last = -1, None, f"network: {type(e).__name__}"
-            if status == 200 and data and data.get("choices"):
-                break
-            if status != -1:
-                last = f"http {status}: {(data or {}).get('error', {}).get('message', '')}"[:200]
-            if status not in RETRY_STATUS and status != -1:
-                raise AdapterError(f"{self.model}: {last}")
-            if retries >= self.max_retries:
-                raise AdapterError(f"{self.model}: gave up after {retries} retries ({last})")
-            retries += 1
-            self.sleep(self.backoff_s * 2 ** (retries - 1))
+        data, retries = post_chat(
+            body, self._headers(), url=self.url, transport=self.transport,
+            max_retries=self.max_retries, backoff_s=self.backoff_s, sleep=self.sleep, label=self.model)
 
         msg = data["choices"][0].get("message") or {}
         text = msg.get("content") or ""
