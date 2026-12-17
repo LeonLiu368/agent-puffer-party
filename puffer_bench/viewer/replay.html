@@ -40,27 +40,41 @@ select,.file{background:var(--sea);border:1px solid var(--line);border-radius:10
 .fuse{margin:10px auto 0;width:min(100%,260px);font-size:13px;color:var(--mut)}
 .fuse .bar{height:8px;border-radius:4px;background:#062033;overflow:hidden;margin-top:3px}
 .fuse .bar div{height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s}
-.seat{position:absolute;transform:translate(-50%,-50%);width:clamp(86px,19%,158px);padding:8px 10px;border-radius:14px;
-  background:#0a2c42;border:2px solid var(--line);text-align:center;transition:opacity .3s,border-color .3s}
-.seat .nm{font-weight:800;font-size:clamp(12px,1.5vw,15px);line-height:1.2;overflow-wrap:anywhere}
+.seat{position:absolute;transform:translate(-50%,-50%);width:clamp(86px,18%,150px);text-align:center;transition:opacity .3s}
+.seat .rock{display:block;width:80%;margin:0 auto -8px}
+.seat .halo{fill:var(--gold);opacity:0;transition:opacity .3s}
+.seat.hold .halo{opacity:.45}
+.seat .tag{position:relative;background:rgba(4,24,42,.82);border:2px solid var(--c,var(--line));border-radius:12px;padding:4px 8px 6px}
+.seat .nm{font-weight:800;font-size:clamp(12px,1.5vw,15px);line-height:1.2;overflow-wrap:anywhere;color:var(--c,var(--ink))}
 .seat .hp{color:var(--coral);font-size:15px;letter-spacing:1px;min-height:22px}
+.seat .hp s{text-decoration:none;opacity:.25}
 .seat .mt{height:6px;border-radius:3px;background:#062033;overflow:hidden}
-.seat .mt div{height:100%;background:var(--ok)}
-.seat.hold{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,63,.25)}
-.seat.out{opacity:.45}
+.seat .mt div{height:100%;background:var(--ok);transition:width .5s}
+.seat.hold .tag{box-shadow:0 0 0 4px rgba(255,207,63,.3)}
+.seat.out{opacity:.4}
 .seat .place{position:absolute;top:-10px;right:-8px;background:var(--gold);color:#3a2a00;font:700 13px/1 Fredoka,sans-serif;border-radius:999px;padding:4px 7px}
 .bub{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;
   background:#fff;color:#08263a;font-weight:800;font-size:14px;padding:4px 10px;border-radius:12px;border:3px solid var(--ok)}
 .bub::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff}
 .bub.no{border-color:var(--bad);text-decoration:line-through}
+.bub.typing{border-color:var(--mut);text-decoration:none}
+.bub.think{border-color:var(--mut);letter-spacing:2px}
 .bub.old{opacity:.5}
 .seat.low .bub{bottom:auto;top:calc(100% + 8px)}
 .seat.low .bub::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}
-#puffer{position:absolute;width:clamp(44px,9%,86px);aspect-ratio:1;left:0;top:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#puffer{position:absolute;width:clamp(44px,9%,86px);aspect-ratio:1;left:0;top:0;pointer-events:none;z-index:3}
 #puffer svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
-#burst{opacity:0;transition:opacity .2s}
+#burst{opacity:0;transition:opacity .2s;transform-box:fill-box;transform-origin:center}
 .popped #burst{opacity:1}
 .popped #fish{opacity:.15}
+
+.float{position:absolute;transform:translate(-50%,-50%);font:700 clamp(18px,2.4vw,26px)/1 Fredoka,system-ui,sans-serif;pointer-events:none;z-index:4;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}
+.tile{background:rgba(4,24,42,.6);border:1px solid var(--line);border-radius:12px;padding:4px 14px;text-align:center;min-width:84px}
+.tile b{display:block;font:600 20px/1.2 Fredoka,system-ui,sans-serif}
+.tile small{color:var(--mut);font-size:13px}
+.tile.hot b{color:var(--gold)}
 
 /* caption + used answers */
 #cap{font:600 clamp(18px,2.2vw,24px)/1.25 Fredoka,system-ui,sans-serif;text-align:center;min-height:1.3em;margin:8px 0 2px;text-wrap:balance}
@@ -99,6 +113,8 @@ aside{display:flex;flex-direction:column;gap:12px}
 #log li.sep{color:var(--gold);font-weight:800}
 #log li.popr{color:var(--coral);font-weight:800}
 #log li .r{margin-left:auto;flex:none;font-weight:800}
+#log li .who{font-weight:800}
+#log li .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:14px}
 dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .empty{max-width:560px;margin:12vh auto;text-align:center;padding:0 16px}
@@ -132,6 +148,7 @@ footer a{color:var(--gold)}
 
 <div class="wrap" id="main">
   <section>
+    <div class="tiles" id="tiles"></div>
     <div class="stage" id="stage">
       <div class="reef"></div>
       <div class="center">
@@ -203,6 +220,11 @@ let DB = null;
 try { const txt = $("data").textContent.trim(); DB = txt && !txt.startsWith("/*") ? JSON.parse(txt) : null; } catch (e) { DB = null; }
 
 let G = null, i = 0, timer = null;
+let anim = 0, animMs = 0, puffPos = null;   // animation token, length of the current step's animation, puffer spot
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const speed = () => Number($("speed").value) || 1;
+const COLORS = ["#ff8fa3", "#5ec8e5", "#ffcf3f", "#b48cff", "#ff9f5a", "#7fd7ff", "#ffa8e0", "#c3e88d", "#f6f7a5", "#9fb3ff"];
+const later = (ms, fn) => { const t = anim; setTimeout(() => { if (t === anim) fn(); }, ms); };
 
 // ---------- build frames from events ----------
 function initialHearts(events, seats, rules) {
@@ -228,11 +250,11 @@ function build(game) {
   const promptOf = id => prompts[id] || ("Name a " + String(id).replace(/_/g, " ").replace(/s$/, ""));
   const S = {hearts: initialHearts(ev, seats, rules), meter: Object.fromEntries(seats.map(s => [s, 0])),
     place: {}, cat: start.category, used: [], floor: null, holder: null, fuse: null, fuseStart: null,
-    turn: 0, bub: {}};
+    turn: 0, bub: {}, catN: 1};
   const frames = [];
   const snap = (kind, e, extra = {}) => frames.push({kind, t: e.t_ms || 0, e,
     hearts: {...S.hearts}, meter: {...S.meter}, place: {...S.place}, cat: S.cat, used: S.used, usedN: S.used.length,
-    floor: S.floor, holder: S.holder, fuse: S.fuse, fuseStart: S.fuseStart, turn: S.turn, bub: {...S.bub}, ...extra});
+    floor: S.floor, holder: S.holder, fuse: S.fuse, fuseStart: S.fuseStart, turn: S.turn, bub: {...S.bub}, catN: S.catN, ...extra});
   snap("start", start);
   for (const e of ev) {
     switch (e.event) {
@@ -258,7 +280,7 @@ function build(game) {
         if (frames.length) frames[frames.length - 1].place = {...S.place};
         break;
       case "category":
-        S.cat = e.category; S.used = []; S.bub = {};
+        S.cat = e.category; S.used = []; S.bub = {}; S.catN++;
         snap("category", e); break;
       case "dive":
         S.floor = e.min_tier; snap("dive", e); break;
@@ -267,7 +289,10 @@ function build(game) {
         S.holder = null; snap("end", e); break;
     }
   }
-  return {seed: game.seed, seats, names, target, frames, promptOf, status: (ev.find(e => e.event === "game_end") || {}).status};
+  const color = Object.fromEntries(seats.map((s, k) => [s, COLORS[k % COLORS.length]]));
+  const maxHearts = Object.fromEntries(seats.map(s => [s, Math.max(...frames.map(f => f.hearts[s]))]));
+  return {seed: game.seed, seats, names, target, frames, promptOf, rules, color, maxHearts,
+          status: (ev.find(e => e.event === "game_end") || {}).status};
 }
 
 // ---------- layout ----------
@@ -294,7 +319,8 @@ function mountGame(game) {
     d.className = "seat" + (p.y < 30 ? " low" : "");
     d.id = "seat" + s;
     d.style.left = p.x + "%"; d.style.top = p.y + "%";
-    d.innerHTML = `<div class="bub" hidden></div><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span>`;
+    d.style.setProperty("--c", G.color[s]);
+    d.innerHTML = `<div class="bub" hidden></div><svg class="rock" viewBox="0 0 100 54" aria-hidden="true"><ellipse class="halo" cx="50" cy="42" rx="49" ry="12"/><path d="M8 42Q30 50 50 49Q74 50 92 42Q93 48 80 51Q50 56 20 51Q7 48 8 42Z" fill="#163447"/><path d="M8 42Q5 24 22 17Q34 7 52 9Q75 7 88 22Q97 33 92 42Q70 47 50 46Q28 47 8 42Z" fill="#2e5a6e"/><path d="M22 20Q38 10 55 12Q71 12 82 21Q64 17 48 18Q34 19 22 24Z" fill="#558aa0"/><path d="M70 32Q78 30 84 35" stroke="#21475a" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
@@ -306,6 +332,7 @@ function mountGame(game) {
   $("meta").textContent = `Seed ${G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
     (won !== undefined ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`);
   try { history.replaceState(null, "", "#game-" + G.seed); } catch (e) {}
+  puffPos = null;
   go(0);
 }
 const mark = (k, c) => `<b style="left:${(100 * k / Math.max(1, G.frames.length - 1)).toFixed(2)}%;background:${c}"></b>`;
@@ -316,18 +343,22 @@ function logRow(f, k) {
   if (f.kind === "start") return `<li data-k="${k}" class="sep">${t}<span>Start: ${esc(G.promptOf(f.cat))}</span></li>`;
   if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}</span></li>`;
   if (f.kind === "dive") return `<li data-k="${k}" class="sep">${t}<span>Dive: ${esc(TIER_NAME[e.min_tier] || e.min_tier)} or rarer only</span></li>`;
-  if (f.kind === "pop") return `<li data-k="${k}" class="popr">${t}<span>${nm(e.seat)} popped${f.place[e.seat] ? " · out, #" + f.place[e.seat] : ""}</span></li>`;
+  if (f.kind === "pop") return `<li data-k="${k}" class="popr">${t}<span>▸ ${nm(e.seat)} popped${f.place[e.seat] ? " and is out (#" + f.place[e.seat] + ")" : ""}</span></li>`;
   if (f.kind === "end") return `<li data-k="${k}" class="sep">${t}<span>Game over</span></li>`;
   const ok = e.result === "valid";
   const r = ok ? `<span class="r" style="color:var(--t-${esc(e.tier)})">+${e.points}</span>` : `<span class="r" style="color:var(--bad)">✗</span>`;
-  return `<li data-k="${k}">${t}<span>${nm(e.seat)}: “${esc(e.text || "(nothing)")}”</span>${r}</li>`;
+  return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><span><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span> “${esc(e.text || "(nothing)")}”</span>${r}</li>`;
 }
 
 // ---------- render one frame ----------
 function go(k) {
   if (!G) return;
-  i = Math.max(0, Math.min(G.frames.length - 1, k));
+  k = Math.max(0, Math.min(G.frames.length - 1, k));
+  const fwd = !RM && k === i + 1;              // only a single step forward is animated
+  anim++; animMs = 0;
+  i = k;
   const f = G.frames[i], e = f.e;
+  tiles(f);
   $("scrub").value = i;
   $("count").textContent = `step ${i} / ${G.frames.length - 1}`;
   $("prompt").textContent = G.promptOf(f.cat);
@@ -341,7 +372,8 @@ function go(k) {
     const d = $("seat" + s), out = f.place[s] !== undefined && f.hearts[s] <= 0;
     d.classList.toggle("hold", f.holder === s);
     d.classList.toggle("out", out);
-    d.querySelector(".hp").textContent = out ? "out" : "♥".repeat(Math.max(0, f.hearts[s]));
+    const h = Math.max(0, f.hearts[s]);
+    d.querySelector(".hp").innerHTML = out ? "out" : "♥".repeat(h) + `<s>${"♥".repeat(Math.max(0, G.maxHearts[s] - h))}</s>`;
     d.querySelector(".mt div").style.width = Math.min(100, 100 * f.meter[s] / G.target) + "%";
     const pl = d.querySelector(".place");
     pl.hidden = f.place[s] === undefined; pl.textContent = "#" + f.place[s];
@@ -350,33 +382,121 @@ function go(k) {
     if (bb) { b.textContent = bb.text || "(nothing)"; b.className = "bub" + (bb.ok ? "" : " no") + (bb.turn !== f.turn ? " old" : ""); }
   }
 
-  // puffer: sits between the centre and the holder, swells as the fuse burns
-  const pf = $("puffer"), st = $("stage");
+  // puffer: near the holder, swells as the fuse burns; tossed in an arc when it changes hands
+  const pf = $("puffer");
   const hold = f.kind === "pop" ? e.seat : f.holder;
-  const W = st.clientWidth, H = st.clientHeight, pw = pf.clientWidth;
-  let x = 50, y = 50;
-  if (hold !== null && hold !== undefined) {
-    const p = seatPos(G.seats.indexOf(hold), G.seats.length);
-    x = 50 + (p.x - 50) * 0.58; y = 50 + (p.y - 50) * 0.58;
-  }
-  pf.style.transform = `translate(${(x / 100) * W - pw / 2}px, ${(y / 100) * H - pw / 2}px)`;
+  tossTo(hold, fwd);
   const burn = f.fuseStart ? 1 - (f.fuse ?? f.fuseStart) / f.fuseStart : 0;
   pf.querySelector("svg").style.transform = `scale(${(0.8 + 0.55 * burn).toFixed(3)})`;
   pf.classList.toggle("popped", f.kind === "pop");
   pf.hidden = f.kind === "end";
 
   caption(f);
-  detail(f);
-  const used = f.used.slice(0, f.usedN);
-  $("usedH").textContent = `Used answers (${used.length})`;
-  $("used").innerHTML = used.length ? used.map((u, j) =>
-    `<span class="${j === used.length - 1 && f.kind === "attempt" && e.result === "valid" ? "new" : ""}" title="${esc(TIER_NAME[u.tier] || u.tier)} · ${esc(G.names[u.seat])}"><i style="background:var(--t-${esc(u.tier)})"></i>${esc(u.name)}</span>`).join("")
-    : `<span style="border-style:dashed;color:var(--mut)">none yet</span>`;
+  const hold_back = fwd && f.kind === "attempt";    // shown after the answer is typed out
+  if (hold_back) { detail(f, true); usedList(G.frames[i - 1], null); } else { detail(f); usedList(f, e); }
+  if (fwd) effects(f);
 
   const lis = $("log").children;
   for (const li of lis) li.classList.remove("on");
   const cur = lis[i];
   if (cur) { cur.classList.add("on"); const L = $("log"); if (cur.offsetTop < L.scrollTop || cur.offsetTop > L.scrollTop + L.clientHeight - 40) L.scrollTop = cur.offsetTop - L.clientHeight / 2; }
+}
+
+function usedList(f, e) {
+  const used = f.used.slice(0, f.usedN);
+  $("usedH").textContent = `Used answers (${used.length})`;
+  $("used").innerHTML = used.length ? used.map((u, j) =>
+    `<span class="${e && j === used.length - 1 && f.kind === "attempt" && e.result === "valid" ? "new" : ""}" title="${esc(TIER_NAME[u.tier] || u.tier)} · ${esc(G.names[u.seat])}"><i style="background:var(--t-${esc(u.tier)})"></i>${esc(u.name)}</span>`).join("")
+    : `<span style="border-style:dashed;color:var(--mut)">none yet</span>`;
+}
+
+function puffSpot(seat) {
+  const st = $("stage"), pw = $("puffer").clientWidth;
+  let x = 50, y = 50;
+  if (seat !== null && seat !== undefined && G.seats.includes(seat)) {
+    const p = seatPos(G.seats.indexOf(seat), G.seats.length);
+    x = 50 + (p.x - 50) * 0.6; y = 50 + (p.y - 50) * 0.6;
+  }
+  return {x: (x / 100) * st.clientWidth - pw / 2, y: (y / 100) * st.clientHeight - pw / 2};
+}
+const T = p => `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+function tossTo(seat, animate) {
+  const pf = $("puffer"), to = puffSpot(seat), from = puffPos;
+  pf.getAnimations().forEach(a => a.cancel());
+  pf.style.transform = T(to);
+  puffPos = to;
+  if (!animate || !from || Math.hypot(to.x - from.x, to.y - from.y) < 4) return 0;
+  const mid = {x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - $("stage").clientHeight * 0.16};
+  const ms = 520 / speed();
+  pf.animate([{transform: T(from)}, {transform: T(mid) + " rotate(-180deg)"}, {transform: T(to) + " rotate(-360deg)"}],
+             {duration: ms, easing: "cubic-bezier(.4,0,.3,1)"});
+  return ms;
+}
+function floatText(seat, text, color, delay = 0) {
+  later(delay, () => {
+    const p = seatPos(G.seats.indexOf(seat), G.seats.length), d = document.createElement("div");
+    d.className = "float"; d.textContent = text; d.style.color = color;
+    d.style.left = p.x + "%"; d.style.top = (p.y - 8) + "%";
+    $("stage").appendChild(d);
+    const a = d.animate([{translate: "0 0", opacity: 0}, {translate: "0 -14px", opacity: 1, offset: .2}, {translate: "0 -56px", opacity: 0}],
+                        {duration: 1100 / speed(), easing: "ease-out"});
+    a.onfinish = a.oncancel = () => d.remove();
+  });
+}
+// The step's little show: thinking dots, letters typed one by one, then the verdict.
+function effects(f) {
+  const e = f.e, sp = speed(), nm = s => esc(G.names[s]);
+  if (f.kind === "attempt") {
+    const b = $("seat" + e.seat).querySelector(".bub"), text = e.text || "";
+    const think = Math.min(900, Math.max(250, (e.spent_ms || 1500) * 0.12)) / sp;
+    const per = Math.max(18, Math.min(75, 700 / Math.max(1, text.length))) / sp;
+    const typed = think + per * text.length;
+    b.hidden = false; b.className = "bub think"; b.textContent = "•••";
+    $("cap").innerHTML = `${nm(e.seat)}: “…”`; $("sub").textContent = "thinking…";
+    for (let c = 1; c <= text.length; c++) later(think + per * c, () => {
+      b.className = "bub typing"; b.textContent = text.slice(0, c) + "▏";
+      $("cap").innerHTML = `${nm(e.seat)}: “${esc(text.slice(0, c))}”`;
+    });
+    later(typed + 60 / sp, () => {
+      const ok = e.result === "valid";
+      b.className = "bub" + (ok ? "" : " no"); b.textContent = text || "(nothing)";
+      caption(f); detail(f); usedList(f, e);
+      if (ok) {
+        b.animate([{scale: .7}, {scale: 1.18}, {scale: 1}], {duration: 320 / sp, easing: "ease-out"});
+        floatText(e.seat, "+" + e.points, `var(--t-${e.tier})`);
+        if (e.heart_gained) floatText(e.seat, "+♥", "var(--coral)", 250 / sp);
+        const nx = G.frames[i + 1];      // the answer is in: toss the puffer on right away
+        if (nx && nx.kind === "attempt" && nx.holder !== e.seat) later(380 / sp, () => tossTo(nx.holder, true));
+      } else {
+        b.animate([{translate: "0 0"}, {translate: "-7px 0"}, {translate: "7px 0"}, {translate: "-5px 0"}, {translate: "0 0"}],
+                  {duration: 320 / sp});
+      }
+    });
+    animMs = typed + 60 / sp + (e.result === "valid" ? 380 / sp + 520 / sp : 320 / sp);
+  } else if (f.kind === "pop") {
+    $("stage").animate([{translate: "0 0"}, {translate: "-10px 4px"}, {translate: "9px -5px"}, {translate: "-6px 3px"}, {translate: "0 0"}],
+                       {duration: 420 / sp});
+    $("burst").animate([{transform: "scale(.2)"}, {transform: "scale(1.25)"}, {transform: "scale(1)"}], {duration: 380 / sp, easing: "ease-out"});
+    floatText(e.seat, f.place[e.seat] ? "OUT" : "−♥", "var(--coral)");
+    animMs = 700 / sp;
+  } else if (f.kind === "category" || f.kind === "start") {
+    $("prompt").animate([{opacity: 0, scale: .7}, {opacity: 1, scale: 1.06}, {scale: 1}], {duration: 520 / sp, easing: "ease-out"});
+    animMs = 600 / sp;
+  } else if (f.kind === "dive") {
+    $("floor").animate([{scale: 1}, {scale: 1.3}, {scale: 1}], {duration: 500 / sp});
+    animMs = 500 / sp;
+  } else if (f.kind === "end") {
+    const w = G.seats.find(s => f.place[s] === 1);
+    if (w !== undefined) floatText(w, "Winner!", "var(--gold)");
+  }
+}
+function tiles(f) {
+  const alive = G.seats.filter(s => !(f.place[s] !== undefined && f.hearts[s] <= 0)).length, r = G.rules;
+  const t = [["Players left", `${alive} / ${G.seats.length}`], ["Lives", r.lives ?? "?"], ["Turn", f.turn || "–"],
+             ["Game time", clock(f.t)], ["Category", f.catN]];
+  if (r.strikes_per_turn) t.push(["Strikes", r.strikes_per_turn]);
+  if (f.floor) t.push(["Dive", TIER_NAME[f.floor] || f.floor, "hot"]);
+  $("tiles").innerHTML = t.map(([k, v, c]) => `<div class="tile ${c || ""}"><b>${esc(v)}</b><small>${esc(k)}</small></div>`).join("");
 }
 
 function caption(f) {
@@ -401,9 +521,10 @@ function caption(f) {
   $("cap").innerHTML = c; $("sub").innerHTML = sub;
 }
 
-function detail(f) {
+function detail(f, pending = false) {
   const e = f.e, rows = [["Game time", clock(f.t)], ["Turn", f.turn || "–"]];
-  if (f.kind === "attempt") {
+  if (pending) rows.push(["Player", G.names[e.seat]], ["Answer", "…"]);
+  else if (f.kind === "attempt") {
     rows.push(["Player", G.names[e.seat]], ["Typed", e.text || "(nothing)"], ["Result", e.result === "valid" ? "valid" : (WHY[e.result] || e.result)]);
     if (e.tier) rows.push(["Tier", TIER_NAME[e.tier] || e.tier]);
     if (e.spent_ms !== undefined) rows.push(["Time taken", sec(e.spent_ms)]);
@@ -425,7 +546,7 @@ function delay() {
   const sp = Number($("speed").value);
   let d = Math.min(2200, Math.max(450, n.t - f.t));
   if (f.kind === "pop" || f.kind === "category") d += 900;
-  return d / sp;
+  return Math.max(d / sp, animMs + 450 / sp);
 }
 function tick() {
   if (!G || i >= G.frames.length - 1) return stop();
@@ -468,7 +589,7 @@ addEventListener("keydown", ev => {
   else return;
   ev.preventDefault();
 });
-const ro = new ResizeObserver(() => { if (G) { placeSeats(); go(i); } }); ro.observe($("stage"));
+const ro = new ResizeObserver(() => { if (G) { placeSeats(); puffPos = null; anim++; go(i); } }); ro.observe($("stage"));
 
 // ---------- loading ----------
 function parseJsonl(text) {

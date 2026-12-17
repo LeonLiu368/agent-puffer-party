@@ -169,6 +169,12 @@ python -m puffer_bench.viewer runs/x/events.jsonl -o runs/x/replay.html
 | start / end | Home / End |
 | jump anywhere | drag the timeline, or click a row in "Play by play" |
 
+Stepping forward plays each answer like live play: thinking dots, the
+answer typed letter by letter, a ✓ pop or a red shake, "+points" floating
+up, the puffer tossed to the next player, and a burst and screen shake on a
+pop. Jumping or stepping back shows the end state at once. Motion is off
+when the system asks for reduced motion.
+
 The viewer also shows what players never see: the hidden fuse (the puffer
 swells as it burns), each player's meter, tiers of used answers, and for
 model players the time taken, tokens, cost, browser steps and raw model text.
