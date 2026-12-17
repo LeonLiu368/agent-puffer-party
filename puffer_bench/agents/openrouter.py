@@ -76,8 +76,14 @@ def build_user_message(obs: Observation) -> str:
         f"You have held the puffer for {obs.held_for_ms / 1000:.1f} s.",
     ]
     if obs.last_reject:
-        why = "already used" if obs.last_reject_reason == "repeat" else "not accepted"
+        why = {"repeat": "already used", "shallow": "too common for the dive"}.get(
+            obs.last_reject_reason or "", "not accepted")
         lines.append(f"Your last answer \"{obs.last_reject}\" was {why}. Try a different one.")
+    if obs.min_tier:
+        lines.append(f"Deep dive: common answers are not accepted now. Only answers of tier "
+                     f"'{obs.min_tier}' or rarer count.")
+    if obs.strikes_left is not None:
+        lines.append(f"Strikes left this turn: {obs.strikes_left}. At 0 the puffer pops on you.")
     alive = sum(1 for p in obs.players if p.alive)
     lines.append(f"Players still in: {alive}.")
     return "\n".join(lines)

@@ -22,7 +22,7 @@ from .agents.base import Agent
 from .agents.bots import make_bot
 from .agents.openrouter import parse_spec
 from .categories import DEFAULT_BANK, Category, load_bank
-from .rules import Settings
+from .rules import PRESETS, Settings
 from .simulator import Game, GameResult
 from .swap import make_policy
 
@@ -143,6 +143,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--games", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--swap", default="pool_or_pops", help="always | never | pool:F | pops:N | random:P | pool_or_pops:F:N")
+    ap.add_argument("--preset", default="official", choices=sorted(PRESETS),
+                    help="official = real defaults; bench = no heart refill + 1 life; hard = bench + dive + 3 strikes")
     ap.add_argument("--timing", default="virtual", choices=["virtual", "wall"])
     ap.add_argument("--max-turns", type=int, default=Settings.max_turns,
                     help="end a game after this many turns; places then go by hearts, then meter")
@@ -152,7 +154,7 @@ def main(argv: list[str] | None = None) -> None:
     args = ap.parse_args(argv)
 
     cats = load_bank(args.bank)
-    settings = Settings(timing=args.timing, max_turns=args.max_turns)
+    settings = Settings(timing=args.timing, max_turns=args.max_turns, **PRESETS[args.preset])
     results = run_games(args.players, cats, args.games, args.seed, args.swap, settings)
     summary = summarize(results)
     print_table(summary, results)

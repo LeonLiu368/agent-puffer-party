@@ -79,7 +79,8 @@ class Bot(Agent):
     def act(self, obs: Observation) -> Action:
         cat = self.bank[obs.category_id]
         used = set(obs.used_answers)
-        options = [a for a in self._knowledge(cat) if a not in used]
+        options = [a for a in self._knowledge(cat) if a not in used
+                   and (obs.min_tier is None or _RARITY[cat.tier(a)] >= _RARITY[obs.min_tier])]
         if not options:
             return Action("", self.profile.blank_ms * self._rng.uniform(0.8, 1.2))
         if self._rng.random() < self.profile.slip:

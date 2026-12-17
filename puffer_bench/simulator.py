@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from .agents.base import Action, Agent, Observation, PlayerView
 from .agents.openrouter import AdapterError
 from .categories import Category
-from .rules import TIER_POINTS, Settings
+from .rules import DIVE_LADDER, TIER_POINTS, TIER_RANK, Settings
 from .swap import SwapPolicy, SwapState
 
 
@@ -86,8 +86,19 @@ class Game:
             self._log("bank_recycled")
         return self.queue.pop()
 
+    def _floor(self, turns: int) -> str | None:
+        if not self.s.dive_every_turns:
+            return None
+        step = min(self.s.dive_max_step, (turns - 1) // self.s.dive_every_turns)
+        return DIVE_LADDER[step]
+
+    def _min_turn(self, turns: int) -> float:
+        return max(self.s.min_turn_floor_ms if self.s.min_turn_decay_ms else 0,
+                   self.s.min_turn_ms - self.s.min_turn_decay_ms * (turns - 1))
+
     def _view(self, p: Player, cat: Category, used: list[str], held: float,
-              reject: tuple[str, str] | None, attempts: int) -> Observation:
+              reject: tuple[str, str] | None, attempts: int,
+              floor: str | None = None, strikes_left: int | None = None) -> Observation:
         return Observation(
             category=cat.prompt, category_id=cat.id, used_answers=list(used),
             my_seat=p.seat, my_hearts=p.hearts, my_meter=p.meter,
@@ -96,6 +107,7 @@ class Game:
             last_reject_reason=reject[1] if reject else None,
             attempts_this_turn=attempts,
             players=[PlayerView(q.seat, q.agent.name, q.hearts, q.alive) for q in self.players],
+            min_tier=floor, strikes_left=strikes_left,
         )
 
     def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float]:
@@ -126,12 +138,17 @@ class Game:
                 status = "max_turns"
                 break
             p = self.players[holder]
-            if fuse < self.s.min_turn_ms:
-                fuse = float(self.s.min_turn_ms)
-            held, attempts, reject = 0.0, 0, None
-            passed = False
+            min_turn = self._min_turn(turns)
+            if fuse < min_turn:
+                fuse = float(min_turn)
+            floor = self._floor(turns)
+            if turns > 1 and floor != self._floor(turns - 1):
+                self._log("dive", min_tier=floor)
+            held, attempts, reject, rejects = 0.0, 0, None, 0
+            passed = struck = False
             while attempts < self.s.max_attempts_per_turn:
-                obs = self._view(p, cat, used, held, reject, attempts)
+                strikes_left = (self.s.strikes_per_turn - rejects) if self.s.strikes_per_turn else None
+                obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left)
                 try:
                     act, spent = self._timed_act(p.agent, obs)
                 except AdapterError as e:
@@ -149,15 +166,23 @@ class Game:
                 held += spent
                 self.clock_ms += spent
                 m = cat.validator.check(act.answer) if act.answer else None
+                why = None
                 if m is None or m.canonical is None:
-                    reject = (act.answer, "invalid")
-                    self._log("attempt", seat=p.seat, text=act.answer, result="invalid",
+                    why = "invalid"
+                elif m.canonical in used:
+                    why = "repeat"
+                elif floor and TIER_RANK[cat.tier(m.canonical)] < TIER_RANK[floor]:
+                    why = "shallow"
+                if why:
+                    reject = (act.answer, why)
+                    rejects += 1
+                    self._log("attempt", seat=p.seat, text=act.answer, result=why,
+                              canonical=m.canonical if m else None,
+                              tier=cat.tier(m.canonical) if m and m.canonical else None,
                               spent_ms=round(spent, 1), usage=act.usage)
-                    continue
-                if m.canonical in used:
-                    reject = (act.answer, "repeat")
-                    self._log("attempt", seat=p.seat, text=act.answer, result="repeat",
-                              canonical=m.canonical, spent_ms=round(spent, 1), usage=act.usage)
+                    if self.s.strikes_per_turn and rejects >= self.s.strikes_per_turn:
+                        struck = True
+                        break
                     continue
                 # valid new answer
                 tier = cat.tier(m.canonical)
@@ -183,8 +208,8 @@ class Game:
             if passed:
                 holder = self._next_alive(p.seat)
                 continue
-            if attempts >= self.s.max_attempts_per_turn and fuse > 0:
-                self.clock_ms += fuse   # stuck agent: let the fuse run out
+            if (struck or attempts >= self.s.max_attempts_per_turn) and fuse > 0:
+                self.clock_ms += fuse   # struck out or stuck: the fuse runs out now
                 fuse = 0.0
             # pop
             p.hearts -= 1

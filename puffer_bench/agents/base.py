@@ -28,6 +28,8 @@ class Observation:
     last_reject_reason: str | None  # "invalid" or "repeat"
     attempts_this_turn: int
     players: list[PlayerView] = field(default_factory=list)
+    min_tier: str | None = None     # "dive" modifier: answers below this tier are rejected
+    strikes_left: int | None = None # "strikes" modifier: rejects left before the puffer pops
 
     def to_dict(self) -> dict:
         return asdict(self)

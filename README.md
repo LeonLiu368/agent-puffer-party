@@ -59,5 +59,16 @@ Reasoning tokens count. Retries after API errors are not charged. `--timing wall
   so an agent can give a fair answer that is rejected. Every rejected answer is logged.
 - Rarity uses word frequency of the main name. This is rough for words with other meanings.
 - Under the official rules, a player who always answers in under 8 s only pops when out of
-  answers, and the meter refills hearts. Games between fast players can run for hundreds of
-  turns. Use `--max-turns` to cap them; places are then set by hearts, then meter.
+  answers, and the meter refills hearts. Games between fast players may never end.
+
+## Presets (`--preset`)
+
+| Preset | Settings | Median game, fast bots* |
+| --- | --- | --- |
+| `official` | real defaults | never ends (cap hit in 100% of games) |
+| `bench` | meter target 5000 (no heart refill), 1 life | 180 turns |
+| `hard` | `bench` + dive (rarity floor rises every 30 turns) + 3 strikes per turn | about 140 turns |
+
+`bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
+lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
+*2 strong + 2 weak bots that answer in about 1 s, 200 games each.

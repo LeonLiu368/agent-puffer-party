@@ -17,6 +17,10 @@ TIER_POINTS: dict[str, int] = {
     "krillion": 100,   # the hand-picked gem
 }
 TIERS = tuple(TIER_POINTS)
+TIER_RANK = {t: i for i, t in enumerate(TIERS)}  # plankton 0 ... krillion 5
+
+# "Dive" modifier: each step raises the lowest tier still accepted.
+DIVE_LADDER: tuple[str | None, ...] = (None, "schooler", "rare", "deepcut")
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,12 @@ class Settings:
     # --- GUESS: not known from the official game ---
     meter_overflow_carries: bool = False  # GUESS: meter resets to 0 after an extra heart
     start_after_pop: str = "next"         # GUESS: "next" seat or "same" player starts after a pop
+    # --- MODIFIERS: benchmark-only, not in the real game. All off by default. ---
+    dive_every_turns: int = 0        # every N turns the rarity floor rises one step (DIVE_LADDER)
+    dive_max_step: int = 2           # highest step: 1 = schooler+, 2 = rare+, 3 = deepcut+
+    strikes_per_turn: int = 0        # this many rejected answers in one turn pops the puffer
+    min_turn_decay_ms: int = 0       # minimum turn shrinks by this much every turn...
+    min_turn_floor_ms: int = 2_000   # ...down to this
     extra: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -43,5 +53,16 @@ class Settings:
             raise ValueError("timing must be 'virtual' or 'wall'")
         if self.start_after_pop not in ("next", "same"):
             raise ValueError("start_after_pop must be 'next' or 'same'")
+        if not (0 <= self.dive_max_step < len(DIVE_LADDER)):
+            raise ValueError("dive_max_step out of range")
         if not (0 < self.fuse_min_ms <= self.fuse_max_ms):
             raise ValueError("bad fuse range")
+
+
+# Presets. "bench" uses only room settings the real game appears to allow
+# (MAX_METER_TARGET 5000 and lives in its client code); "hard" adds modifiers.
+PRESETS: dict[str, dict] = {
+    "official": {},
+    "bench": {"meter_target": 5_000, "lives": 1},
+    "hard": {"meter_target": 5_000, "lives": 1, "dive_every_turns": 30, "strikes_per_turn": 3},
+}

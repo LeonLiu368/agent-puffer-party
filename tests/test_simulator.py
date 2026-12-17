@@ -132,3 +132,33 @@ def test_bot_games_replay_exactly():
     assert all(sorted(g.places.values()) == [1, 2, 3, 4] for g in r1)
     s = summarize(r1)
     assert set(s) == {"plankton-bot", "deep-bot"}
+
+
+def test_dive_rejects_common_answers():
+    cats = small_cats(1)
+    names = list(cats[0].answers)
+    cats[0].tiers = {a: ("plankton" if i < 30 else "rare") for i, a in enumerate(names)}
+    s = Settings(dive_every_turns=1, dive_max_step=2, fuse_min_ms=30_000, fuse_max_ms=30_000)
+    a = Scripted("a", [(names[0], 500), (names[40], 500)] + [(names[41], 500)] * 5)
+    b = Scripted("b", [(names[1], 500), (names[50], 500)] + [(names[51], 500)] * 5)
+    r = Game([a, b], cats, seed=4, swap=Never(), settings=s).play()
+    shallow = [e for e in r.events if e.get("result") == "shallow"]
+    assert shallow, "plankton answers must be rejected once the floor rises"
+    assert any(o.min_tier == "rare" for o in a.seen + b.seen)
+
+
+def test_strikes_pop_the_puffer():
+    cats = small_cats(1)
+    s = Settings(strikes_per_turn=3, fuse_min_ms=30_000, fuse_max_ms=30_000)
+    a = Scripted("a", [("nope", 300)])
+    b = Scripted("b", [("nope", 300)])
+    r = Game([a, b], cats, seed=5, swap=Never(), settings=s).play()
+    first = next(e for e in r.events if e["event"] == "turn_end")
+    assert first["outcome"] == "pop" and first["attempts"] == 3
+    assert a.seen[0].strikes_left == 3 or b.seen[0].strikes_left == 3
+
+
+def test_presets_build():
+    from puffer_bench.rules import PRESETS
+    for p in PRESETS.values():
+        Settings(**p)
