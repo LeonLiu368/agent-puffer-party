@@ -27,18 +27,22 @@ def group_events(lines) -> list[dict]:
     return [{"seed": k, "events": v} for k, v in games.items()]
 
 
-def render(games: list[dict], bank_path: str | Path = DEFAULT_BANK) -> str:
+def render(games: list[dict], bank_path: str | Path = DEFAULT_BANK, *, title: str | None = None,
+           about: str | None = None, link: str | None = None, link_text: str | None = None) -> str:
+    """games: [{"seed", "events", optional "run"}]. Title/about/link show in the header and footer."""
     try:
         prompts = {c.id: c.prompt for c in load_bank(bank_path)}
     except Exception:
         prompts = {}
-    data = json.dumps({"prompts": prompts, "games": games}, separators=(",", ":"))
+    meta = {k: v for k, v in {"title": title, "about": about, "link": link, "link_text": link_text}.items() if v}
+    data = json.dumps({"prompts": prompts, "games": games, **meta}, separators=(",", ":"))
     data = data.replace("</", "<\\/")          # keep "</script>" inside strings harmless
     return TEMPLATE.read_text().replace(PLACEHOLDER, data)
 
 
 def write_replay(games: list[dict], out: str | Path, bank_path: str | Path = DEFAULT_BANK,
-                 max_games: int | None = 50) -> Path:
+                 max_games: int | None = 50, **meta) -> Path:
     out = Path(out)
-    out.write_text(render(games[:max_games] if max_games else games, bank_path))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(games[:max_games] if max_games else games, bank_path, **meta))
     return out

@@ -13,7 +13,8 @@
   --t-plankton:#9fb3c8;--t-tooclever:#c9a0ff;--t-schooler:#5ec8e5;--t-rare:#ffcf3f;--t-deepcut:#ff8a5c;--t-krillion:#ff5c93}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{background:var(--deep)}
+html,body{min-height:100%}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0e4566 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--ink);
   font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
@@ -104,12 +105,18 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .empty p{color:var(--mut)}
 .hint{color:var(--mut);font-size:13px;text-align:center;margin-top:6px}
 @media(max-width:600px){.stage{aspect-ratio:1/1.15;max-height:none}.reef{inset:20% 16%}.center{width:50%}.seat{width:clamp(72px,25%,120px);padding:6px}#fuseTxt{font-size:12px}}
+footer{max-width:1400px;margin:0 auto;padding:8px max(16px,3vw) 28px;color:var(--mut);font-size:14px}
+footer a{color:var(--gold)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:6px}
+.rr .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#062033;overflow:hidden}
+.rr .bar div{height:100%;background:var(--gold)}
+.rr small{color:var(--mut)}
 @media(prefers-reduced-motion:reduce){#puffer,#puffer svg,.fuse .bar div{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Game replay</h1><div class="meta" id="meta">No game loaded</div></div>
+  <div><h1 id="title">Game replay</h1><div class="meta" id="meta">No game loaded</div></div>
   <div class="pick">
     <label for="game" class="meta">Game</label>
     <select id="game"></select>
@@ -176,8 +183,10 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
   <aside>
     <div class="card"><h2 style="margin-top:0">This step</h2><dl id="detail"></dl></div>
     <div class="card"><h2 style="margin-top:0">Play by play</h2><ol id="log"></ol></div>
+    <div class="card"><h2 style="margin-top:0" id="runH">Results in this run</h2><div id="runRes"></div></div>
   </aside>
 </div>
+<footer id="foot" hidden></footer>
 
 <script id="data" type="application/json">/*__REPLAY_DATA__*/</script>
 <script>
@@ -276,6 +285,7 @@ function placeSeats() {
 function mountGame(game) {
   stop();
   G = build(game);
+  runResults(game.run || "");
   const st = $("stage");
   st.querySelectorAll(".seat").forEach(n => n.remove());
   G.seats.forEach((s, k) => {
@@ -472,16 +482,44 @@ function parseJsonl(text) {
   }
   return [...games].map(([seed, events]) => ({seed, events}));
 }
+function winnerOf(g) {
+  const s = g.events.find(e => e.event === "game_start"), end = g.events.find(e => e.event === "game_end");
+  const w = end && s ? Object.entries(end.places || {}).find(([, p]) => p === 1) : null;
+  return w ? s.players[w[0]] : null;
+}
+function runResults(run) {
+  const games = DB.games.filter(g => (g.run || "") === run), acc = {};
+  for (const g of games) {
+    const s = g.events.find(e => e.event === "game_start");
+    if (!s) continue;
+    for (const name of Object.values(s.players)) (acc[name] ??= {games: 0, wins: 0, valid: 0, tries: 0}).games++;
+    const w = winnerOf(g); if (w) acc[w].wins++;
+    for (const e of g.events) if (e.event === "attempt") {
+      const a = acc[s.players[e.seat]]; a.tries++; if (e.result === "valid") a.valid++;
+    }
+  }
+  const rows = Object.entries(acc).sort((a, b) => b[1].wins - a[1].wins || b[1].valid / b[1].tries - a[1].valid / a[1].tries);
+  $("runH").textContent = `Results in this run (${games.length} game${games.length === 1 ? "" : "s"})`;
+  $("runRes").innerHTML = rows.map(([n, a]) => `<div class="rr"><span>${esc(n)}</span><span>${a.wins} win${a.wins === 1 ? "" : "s"} <small>· ${Math.round(100 * a.valid / Math.max(1, a.tries))}% valid</small></span><div class="bar"><div style="width:${(100 * a.wins / Math.max(1, a.games)).toFixed(1)}%"></div></div></div>`).join("");
+}
 function load(db) {
   DB = db;
   const ok = DB && DB.games && DB.games.length;
   $("emptyBox").hidden = !!ok; $("main").hidden = !ok; $("ctl").hidden = !ok;
+  if (DB && DB.title) { $("title").textContent = DB.title; document.title = DB.title; }
+  const foot = $("foot");
+  foot.hidden = !(DB && (DB.about || DB.link));
+  if (!foot.hidden) {
+    foot.innerHTML = esc(DB.about || "") + (DB.link ? ` <a href="${esc(DB.link)}">${esc(DB.link_text || "Source code")}</a>` : "");
+  }
   if (!ok) return;
-  $("game").innerHTML = DB.games.map((g, k) => {
-    const s = g.events.find(e => e.event === "game_start"), end = g.events.find(e => e.event === "game_end");
-    const w = end && s ? Object.entries(end.places || {}).find(([, p]) => p === 1) : null;
-    return `<option value="${k}">#${k + 1} · seed ${esc(g.seed)}${w ? " · " + esc(s.players[w[0]]) + " won" : ""}</option>`;
-  }).join("");
+  const runs = [...new Set(DB.games.map(g => g.run || ""))];
+  const opt = k => { const g = DB.games[k], w = winnerOf(g);
+    return `<option value="${k}">Game ${k + 1} · seed ${esc(g.seed)}${w ? " · " + esc(w) + " won" : ""}</option>`; };
+  const idx = DB.games.map((g, k) => k);
+  $("game").innerHTML = runs.length > 1 || runs[0]
+    ? runs.map(r => `<optgroup label="${esc(r || "run")}">${idx.filter(k => (DB.games[k].run || "") === r).map(opt).join("")}</optgroup>`).join("")
+    : idx.map(opt).join("");
   const want = (location.hash.match(/^#game-(\d+)$/) || [])[1];
   const k = Math.max(0, DB.games.findIndex(g => String(g.seed) === want));
   $("game").value = k;

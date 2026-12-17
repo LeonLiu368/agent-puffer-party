@@ -174,3 +174,16 @@ swells as it burns), each player's meter, tiers of used answers, and for
 model players the time taken, tokens, cost, browser steps and raw model text.
 Runs from before this version have no fuse data; the rest still works.
 You can also drop any `events.jsonl` on the page.
+
+### Public replay site
+
+https://leonliu368.github.io/agent-puffer-party/
+
+A GitHub Action (`.github/workflows/pages.yml`) builds it on every push to
+`main` that touches `site/` or the code. To show a new run:
+
+1. copy its `events.jsonl` to `site/data/<name>.jsonl`
+2. add a `"Run title=site/data/<name>.jsonl"` line to `site/build.sh`
+3. push
+
+Build it locally with `./site/build.sh` and open `_site/index.html`.
