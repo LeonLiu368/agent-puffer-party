@@ -67,7 +67,7 @@ Reasoning tokens count. Retries after API errors are not charged. `--timing wall
 | --- | --- | --- |
 | `official` | real defaults | never ends (cap hit in 100% of games) |
 | `bench` | meter target 5000 (no heart refill), 1 life | 180 turns |
-| `hard` | `bench` + dive (rarity floor rises every 30 turns) + 3 strikes per turn | about 140 turns |
+| `hard` | `bench` + dive (rarity floor rises every 30 turns) + 3 strikes per turn | 86 turns |
 
 `bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
 lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
