@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game replay</title>
+<meta name="claude:search" content="A replay viewer for benchmark games of a fast party word game played by AI agents and bots. Step forward and back through every answer, play it back at different speeds, scrub a timeline, and jump to pops and category changes. Players sit around an underwater table while a drawn puffer fish passes between them and swells as the hidden fuse burns down.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#072235;--deep:#04182a;--sea:#0d3a55;--sea2:#11506f;--ink:#eaf6ff;--mut:#9cc3d8;--line:#1d5878;
+  --coral:#ff6b4a;--gold:#ffcf3f;--ok:#5ee0c8;--bad:#ff6b6b;
+  --t-plankton:#9fb3c8;--t-tooclever:#c9a0ff;--t-schooler:#5ec8e5;--t-rare:#ffcf3f;--t-deepcut:#ff8a5c;--t-krillion:#ff5c93}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0e4566 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--ink);
+  font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+h1{font:600 clamp(22px,3vw,32px)/1.05 Fredoka,system-ui,sans-serif;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px max(16px,3vw) 6px}
+header .meta{color:var(--mut);font-size:14px}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,.file{background:var(--sea);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px}
+.file{display:inline-flex;align-items:center;cursor:pointer}
+.file input{display:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:8px max(16px,3vw) 20px;max-width:1400px;margin:0 auto}
+@media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* the table */
+.stage{position:relative;aspect-ratio:16/10;max-height:68vh;margin:0 auto;width:100%}
+.reef{position:absolute;inset:16% 13%;border-radius:50%;
+  background:radial-gradient(60% 60% at 50% 40%,var(--sea2),var(--sea) 70%,#0a2f46);
+  box-shadow:inset 0 -14px 0 rgba(0,0,0,.25),0 18px 0 rgba(0,0,0,.18),0 0 0 6px #0a2f46}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;text-align:center;pointer-events:none}
+#prompt{font:700 clamp(17px,3.1vw,34px)/1.05 Fredoka,system-ui,sans-serif;text-wrap:balance}
+#floor{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--gold);color:#3a2a00}
+#floor:empty{display:none}
+.fuse{margin:10px auto 0;width:min(100%,260px);font-size:13px;color:var(--mut)}
+.fuse .bar{height:8px;border-radius:4px;background:#062033;overflow:hidden;margin-top:3px}
+.fuse .bar div{height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s}
+.seat{position:absolute;transform:translate(-50%,-50%);width:clamp(86px,19%,158px);padding:8px 10px;border-radius:14px;
+  background:#0a2c42;border:2px solid var(--line);text-align:center;transition:opacity .3s,border-color .3s}
+.seat .nm{font-weight:800;font-size:clamp(12px,1.5vw,15px);line-height:1.2;overflow-wrap:anywhere}
+.seat .hp{color:var(--coral);font-size:15px;letter-spacing:1px;min-height:22px}
+.seat .mt{height:6px;border-radius:3px;background:#062033;overflow:hidden}
+.seat .mt div{height:100%;background:var(--ok)}
+.seat.hold{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,63,.25)}
+.seat.out{opacity:.45}
+.seat .place{position:absolute;top:-10px;right:-8px;background:var(--gold);color:#3a2a00;font:700 13px/1 Fredoka,sans-serif;border-radius:999px;padding:4px 7px}
+.bub{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;
+  background:#fff;color:#08263a;font-weight:800;font-size:14px;padding:4px 10px;border-radius:12px;border:3px solid var(--ok)}
+.bub::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff}
+.bub.no{border-color:var(--bad);text-decoration:line-through}
+.bub.old{opacity:.5}
+.seat.low .bub{bottom:auto;top:calc(100% + 8px)}
+.seat.low .bub::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}
+#puffer{position:absolute;width:clamp(44px,9%,86px);aspect-ratio:1;left:0;top:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+#puffer svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
+#burst{opacity:0;transition:opacity .2s}
+.popped #burst{opacity:1}
+.popped #fish{opacity:.15}
+
+/* caption + used answers */
+#cap{font:600 clamp(18px,2.2vw,24px)/1.25 Fredoka,system-ui,sans-serif;text-align:center;min-height:1.3em;margin:8px 0 2px;text-wrap:balance}
+#cap .ok{color:var(--ok)} #cap .no{color:var(--bad)} #cap .pop{color:var(--coral)}
+#sub{text-align:center;color:var(--mut);font-size:14px;min-height:1.5em}
+.used{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.used span{font-size:13px;padding:2px 8px 2px 6px;border-radius:999px;background:#0a2c42;border:1px solid var(--line)}
+.used span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.used span.new{border-color:var(--gold)}
+.tiers{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:8px}
+.tiers i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+h2{font:600 16px/1.2 Fredoka,system-ui,sans-serif;margin:16px 0 4px;color:var(--mut)}
+
+/* controls */
+.ctl{margin-top:6px;padding:8px 12px 10px;border-radius:14px;background:rgba(4,24,42,.6);border:1px solid var(--line)}
+.track{position:relative;height:44px}
+#scrub{width:100%;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}
+.marks{position:absolute;left:8px;right:8px;top:0;height:8px;pointer-events:none}
+.marks b{position:absolute;width:3px;height:8px;border-radius:2px;transform:translateX(-50%)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.btns button{min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--sea);cursor:pointer;font-weight:800}
+.btns button:hover{background:var(--sea2)}
+.btns #play{background:var(--gold);color:#3a2a00;border-color:var(--gold);min-width:92px}
+.btns .sm{font-size:14px}
+#count{color:var(--mut);font-size:14px;min-width:110px;text-align:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* side panel */
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:rgba(4,24,42,.6);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+#log{max-height:min(56vh,620px);overflow-y:auto;margin:0;padding:0;list-style:none}
+#log li{display:flex;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3}
+#log li:hover{background:#0a2c42}
+#log li.on{background:var(--sea2);outline:1px solid var(--gold)}
+#log li .t{color:var(--mut);flex:none;width:44px;font-variant-numeric:tabular-nums}
+#log li.sep{color:var(--gold);font-weight:800}
+#log li.popr{color:var(--coral);font-weight:800}
+#log li .r{margin-left:auto;flex:none;font-weight:800}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0;font-size:14px}
+dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
+.empty{max-width:560px;margin:12vh auto;text-align:center;padding:0 16px}
+.empty p{color:var(--mut)}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin-top:6px}
+@media(max-width:600px){.stage{aspect-ratio:1/1.15;max-height:none}.reef{inset:20% 16%}.center{width:50%}.seat{width:clamp(72px,25%,120px);padding:6px}#fuseTxt{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#puffer,#puffer svg,.fuse .bar div{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Game replay</h1><div class="meta" id="meta">No game loaded</div></div>
+  <div class="pick">
+    <label for="game" class="meta">Game</label>
+    <select id="game"></select>
+    <label class="file" for="fileIn">Open events.jsonl<input id="fileIn" type="file" accept=".jsonl,.json,application/json"></label>
+  </div>
+</header>
+
+<div id="emptyBox" class="empty" hidden>
+  <h1>Drop a run here</h1>
+  <p>Open or drop an <code>events.jsonl</code> file written by <code>python -m puffer_bench.runner --out DIR</code>,
+  or bake one with <code>python -m puffer_bench.viewer DIR/events.jsonl -o replay.html</code>.</p>
+</div>
+
+<div class="wrap" id="main">
+  <section>
+    <div class="stage" id="stage">
+      <div class="reef"></div>
+      <div class="center">
+        <div id="prompt"></div>
+        <div id="floor"></div>
+        <div class="fuse"><span id="fuseTxt"></span><div class="bar"><div id="fuseBar"></div></div></div>
+      </div>
+      <div id="puffer">
+        <svg viewBox="-60 -60 120 120" aria-hidden="true">
+          <g id="fish">
+            <g fill="#e9a21c" id="spikes"></g>
+            <path d="M-38 -6 L-56 -22 L-52 0 L-56 22 L-38 6 Z" fill="#f0b429"/>
+            <circle r="38" fill="url(#body)"/>
+            <path d="M-22 18 Q0 34 26 16 Q2 24 -22 18 Z" fill="#fff6d8" opacity=".8"/>
+            <circle cx="16" cy="-10" r="11" fill="#fff"/><circle cx="19" cy="-9" r="6" fill="#10233a"/><circle cx="21" cy="-11" r="2" fill="#fff"/>
+            <path d="M30 6 Q36 8 31 12" stroke="#7a3d00" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M-6 -2 Q4 8 -4 16 Q-14 8 -6 -2 Z" fill="#f0b429"/>
+          </g>
+          <polygon id="burst" fill="var(--coral)" points="0,-58 12,-20 52,-34 24,-4 56,22 16,16 8,56 -6,20 -44,44 -22,6 -58,-6 -20,-16 -34,-48 -6,-24"/>
+          <defs><radialGradient id="body" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f5a623"/></radialGradient></defs>
+        </svg>
+      </div>
+    </div>
+    <div id="cap"></div>
+    <div id="sub"></div>
+<div class="ctl" id="ctl">
+      <div class="in">
+        <div class="track"><div class="marks" id="marks"></div><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Replay position"></div>
+        <div class="btns">
+          <button id="first" title="Start (Home)" aria-label="Start">|◀</button>
+          <button id="prevPop" class="sm" title="Previous pop ([)">◀ pop</button>
+          <button id="prev" title="Back one step (←)" aria-label="Back one step">◀</button>
+          <button id="play" title="Play / pause (space)">▶ Play</button>
+          <button id="next" title="Forward one step (→)" aria-label="Forward one step">▶</button>
+          <button id="nextPop" class="sm" title="Next pop (])">pop ▶</button>
+          <button id="last" title="End (End)" aria-label="End">▶|</button>
+          <select id="speed" aria-label="Speed">
+            <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+          </select>
+          <span id="count"></span>
+        </div>
+        <div class="hint">Keys: ← → step · space play · [ ] pops · Home / End</div>
+      </div>
+    </div>
+    <h2 id="usedH">Used answers</h2>
+    <div class="used" id="used"></div>
+    <div class="tiers" id="tiers"></div>
+  </section>
+  <aside>
+    <div class="card"><h2 style="margin-top:0">This step</h2><dl id="detail"></dl></div>
+    <div class="card"><h2 style="margin-top:0">Play by play</h2><ol id="log"></ol></div>
+  </aside>
+</div>
+
+<script id="data" type="application/json">/*__REPLAY_DATA__*/</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIERS = ["plankton","tooclever","schooler","rare","deepcut","krillion"];
+const TIER_NAME = {plankton:"plankton",tooclever:"too clever",schooler:"schooler",rare:"rare",deepcut:"deep cut",krillion:"krillion"};
+const WHY = {invalid:"not accepted", repeat:"already used", shallow:"too common for the dive", too_late:"fuse ran out"};
+const sec = ms => (ms / 1000).toFixed(1) + " s";
+const clock = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+let DB = null;
+try { const txt = $("data").textContent.trim(); DB = txt && !txt.startsWith("/*") ? JSON.parse(txt) : null; } catch (e) { DB = null; }
+
+let G = null, i = 0, timer = null;
+
+// ---------- build frames from events ----------
+function initialHearts(events, seats, rules) {
+  if (rules && rules.lives) return Object.fromEntries(seats.map(s => [s, rules.lives]));
+  const h = {};
+  for (const e of events) {
+    if (e.seat === undefined || h[e.seat] !== undefined) continue;
+    if (e.event === "pop") h[e.seat] = e.hearts + 1;
+    else if (e.event === "attempt" && e.result === "valid") h[e.seat] = e.hearts - (e.heart_gained ? 1 : 0);
+  }
+  for (const s of seats) if (h[s] === undefined) h[s] = 2;
+  return h;
+}
+
+function build(game) {
+  const ev = game.events;
+  const start = ev.find(e => e.event === "game_start") || {players: {}};
+  const seats = Object.keys(start.players).map(Number).sort((a, b) => a - b);
+  const names = Object.fromEntries(seats.map(s => [s, start.players[s]]));
+  const rules = start.rules || {};
+  const target = rules.meter_target || 600;
+  const prompts = (DB && DB.prompts) || {};
+  const promptOf = id => prompts[id] || ("Name a " + String(id).replace(/_/g, " ").replace(/s$/, ""));
+  const S = {hearts: initialHearts(ev, seats, rules), meter: Object.fromEntries(seats.map(s => [s, 0])),
+    place: {}, cat: start.category, used: [], floor: null, holder: null, fuse: null, fuseStart: null,
+    turn: 0, bub: {}};
+  const frames = [];
+  const snap = (kind, e, extra = {}) => frames.push({kind, t: e.t_ms || 0, e,
+    hearts: {...S.hearts}, meter: {...S.meter}, place: {...S.place}, cat: S.cat, used: S.used, usedN: S.used.length,
+    floor: S.floor, holder: S.holder, fuse: S.fuse, fuseStart: S.fuseStart, turn: S.turn, bub: {...S.bub}, ...extra});
+  snap("start", start);
+  for (const e of ev) {
+    switch (e.event) {
+      case "turn_start":
+        S.holder = e.seat; S.turn = e.turn; S.fuse = e.fuse_ms; S.fuseStart = e.fuse_ms; break;
+      case "turn_end":
+        if (S.holder === null) S.holder = e.seat; break;
+      case "attempt": {
+        if (S.holder === null) S.holder = e.seat;
+        if (S.fuse !== null) S.fuse = e.result === "too_late" ? 0 : Math.max(0, S.fuse - (e.spent_ms || 0));
+        if (e.result === "valid") {
+          S.used = S.used.concat([{name: e.canonical, tier: e.tier, seat: e.seat}]);
+          S.meter[e.seat] = e.meter; S.hearts[e.seat] = e.hearts;
+        }
+        S.bub[e.seat] = {text: e.text, ok: e.result === "valid", turn: S.turn};
+        snap("attempt", e); break;
+      }
+      case "pop":
+        S.hearts[e.seat] = e.hearts; S.fuse = 0;
+        snap("pop", e); break;
+      case "out":
+        S.place[e.seat] = e.place;
+        if (frames.length) frames[frames.length - 1].place = {...S.place};
+        break;
+      case "category":
+        S.cat = e.category; S.used = []; S.bub = {};
+        snap("category", e); break;
+      case "dive":
+        S.floor = e.min_tier; snap("dive", e); break;
+      case "game_end":
+        for (const [s, p] of Object.entries(e.places || {})) S.place[s] = p;
+        S.holder = null; snap("end", e); break;
+    }
+  }
+  return {seed: game.seed, seats, names, target, frames, promptOf, status: (ev.find(e => e.event === "game_end") || {}).status};
+}
+
+// ---------- layout ----------
+function seatPos(k, n) {
+  const a = -Math.PI / 2 + (2 * Math.PI * k) / n;
+  const narrow = $("stage").clientWidth < 560;
+  return {x: 50 + (narrow ? 36 : 41) * Math.cos(a), y: 50 + (narrow ? 40 : 39) * Math.sin(a)};
+}
+function placeSeats() {
+  if (!G) return;
+  G.seats.forEach((s, k) => { const p = seatPos(k, G.seats.length), d = $("seat" + s);
+    d.style.left = p.x + "%"; d.style.top = p.y + "%"; d.classList.toggle("low", p.y < 30); });
+}
+
+function mountGame(game) {
+  stop();
+  G = build(game);
+  const st = $("stage");
+  st.querySelectorAll(".seat").forEach(n => n.remove());
+  G.seats.forEach((s, k) => {
+    const p = seatPos(k, G.seats.length);
+    const d = document.createElement("div");
+    d.className = "seat" + (p.y < 30 ? " low" : "");
+    d.id = "seat" + s;
+    d.style.left = p.x + "%"; d.style.top = p.y + "%";
+    d.innerHTML = `<div class="bub" hidden></div><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span>`;
+    d.querySelector(".nm").textContent = G.names[s];
+    st.appendChild(d);
+  });
+  const fr = G.frames;
+  $("scrub").max = fr.length - 1;
+  $("marks").innerHTML = fr.map((f, k) => f.kind === "pop" ? mark(k, "var(--coral)") : f.kind === "category" ? mark(k, "var(--ok)") : "").join("");
+  $("log").innerHTML = fr.map((f, k) => logRow(f, k)).join("");
+  const won = G.seats.find(s => fr[fr.length - 1].place[s] === 1);
+  $("meta").textContent = `Seed ${G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
+    (won !== undefined ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`);
+  try { history.replaceState(null, "", "#game-" + G.seed); } catch (e) {}
+  go(0);
+}
+const mark = (k, c) => `<b style="left:${(100 * k / Math.max(1, G.frames.length - 1)).toFixed(2)}%;background:${c}"></b>`;
+
+function logRow(f, k) {
+  const e = f.e, nm = s => esc(G.names[s]);
+  const t = `<span class="t">${clock(f.t)}</span>`;
+  if (f.kind === "start") return `<li data-k="${k}" class="sep">${t}<span>Start: ${esc(G.promptOf(f.cat))}</span></li>`;
+  if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}</span></li>`;
+  if (f.kind === "dive") return `<li data-k="${k}" class="sep">${t}<span>Dive: ${esc(TIER_NAME[e.min_tier] || e.min_tier)} or rarer only</span></li>`;
+  if (f.kind === "pop") return `<li data-k="${k}" class="popr">${t}<span>${nm(e.seat)} popped${f.place[e.seat] ? " · out, #" + f.place[e.seat] : ""}</span></li>`;
+  if (f.kind === "end") return `<li data-k="${k}" class="sep">${t}<span>Game over</span></li>`;
+  const ok = e.result === "valid";
+  const r = ok ? `<span class="r" style="color:var(--t-${esc(e.tier)})">+${e.points}</span>` : `<span class="r" style="color:var(--bad)">✗</span>`;
+  return `<li data-k="${k}">${t}<span>${nm(e.seat)}: “${esc(e.text || "(nothing)")}”</span>${r}</li>`;
+}
+
+// ---------- render one frame ----------
+function go(k) {
+  if (!G) return;
+  i = Math.max(0, Math.min(G.frames.length - 1, k));
+  const f = G.frames[i], e = f.e;
+  $("scrub").value = i;
+  $("count").textContent = `step ${i} / ${G.frames.length - 1}`;
+  $("prompt").textContent = G.promptOf(f.cat);
+  $("floor").textContent = f.floor ? `Dive: ${TIER_NAME[f.floor] || f.floor} or rarer` : "";
+  if (f.fuse !== null && f.fuseStart) {
+    $("fuseTxt").textContent = `Hidden fuse: ${sec(f.fuse)} left`;
+    $("fuseBar").style.width = (100 * f.fuse / f.fuseStart) + "%";
+  } else { $("fuseTxt").textContent = "Hidden fuse"; $("fuseBar").style.width = "0%"; }
+
+  for (const s of G.seats) {
+    const d = $("seat" + s), out = f.place[s] !== undefined && f.hearts[s] <= 0;
+    d.classList.toggle("hold", f.holder === s);
+    d.classList.toggle("out", out);
+    d.querySelector(".hp").textContent = out ? "out" : "♥".repeat(Math.max(0, f.hearts[s]));
+    d.querySelector(".mt div").style.width = Math.min(100, 100 * f.meter[s] / G.target) + "%";
+    const pl = d.querySelector(".place");
+    pl.hidden = f.place[s] === undefined; pl.textContent = "#" + f.place[s];
+    const b = d.querySelector(".bub"), bb = f.bub[s];
+    b.hidden = !bb;
+    if (bb) { b.textContent = bb.text || "(nothing)"; b.className = "bub" + (bb.ok ? "" : " no") + (bb.turn !== f.turn ? " old" : ""); }
+  }
+
+  // puffer: sits between the centre and the holder, swells as the fuse burns
+  const pf = $("puffer"), st = $("stage");
+  const hold = f.kind === "pop" ? e.seat : f.holder;
+  const W = st.clientWidth, H = st.clientHeight, pw = pf.clientWidth;
+  let x = 50, y = 50;
+  if (hold !== null && hold !== undefined) {
+    const p = seatPos(G.seats.indexOf(hold), G.seats.length);
+    x = 50 + (p.x - 50) * 0.58; y = 50 + (p.y - 50) * 0.58;
+  }
+  pf.style.transform = `translate(${(x / 100) * W - pw / 2}px, ${(y / 100) * H - pw / 2}px)`;
+  const burn = f.fuseStart ? 1 - (f.fuse ?? f.fuseStart) / f.fuseStart : 0;
+  pf.querySelector("svg").style.transform = `scale(${(0.8 + 0.55 * burn).toFixed(3)})`;
+  pf.classList.toggle("popped", f.kind === "pop");
+  pf.hidden = f.kind === "end";
+
+  caption(f);
+  detail(f);
+  const used = f.used.slice(0, f.usedN);
+  $("usedH").textContent = `Used answers (${used.length})`;
+  $("used").innerHTML = used.length ? used.map((u, j) =>
+    `<span class="${j === used.length - 1 && f.kind === "attempt" && e.result === "valid" ? "new" : ""}" title="${esc(TIER_NAME[u.tier] || u.tier)} · ${esc(G.names[u.seat])}"><i style="background:var(--t-${esc(u.tier)})"></i>${esc(u.name)}</span>`).join("")
+    : `<span style="border-style:dashed;color:var(--mut)">none yet</span>`;
+
+  const lis = $("log").children;
+  for (const li of lis) li.classList.remove("on");
+  const cur = lis[i];
+  if (cur) { cur.classList.add("on"); const L = $("log"); if (cur.offsetTop < L.scrollTop || cur.offsetTop > L.scrollTop + L.clientHeight - 40) L.scrollTop = cur.offsetTop - L.clientHeight / 2; }
+}
+
+function caption(f) {
+  const e = f.e, nm = s => esc(G.names[s]);
+  let c = "", sub = "";
+  if (f.kind === "start") { c = `${G.seats.length} players. First category: ${esc(G.promptOf(f.cat))}`; sub = "Press play or step through with the arrow keys."; }
+  else if (f.kind === "attempt") {
+    if (e.result === "valid") {
+      c = `${nm(e.seat)}: “${esc(e.text)}” <span class="ok">✓</span>`;
+      sub = `${TIER_NAME[e.tier] || e.tier} · +${e.points} meter` + (e.canonical && e.canonical.toLowerCase() !== String(e.text).toLowerCase() ? ` · counted as ${esc(e.canonical)}` : "") + (e.heart_gained ? " · gained a heart!" : "");
+    } else {
+      c = `${nm(e.seat)}: “${esc(e.text || "(nothing)")}” <span class="no">✗</span>`;
+      sub = `${WHY[e.result] || e.result}` + (e.result === "repeat" && e.canonical ? ` (${esc(e.canonical)})` : "");
+    }
+  } else if (f.kind === "pop") { c = `<span class="pop">Pop!</span> ${nm(e.seat)} ${f.place[e.seat] ? "is out" : "loses a heart"}`; sub = f.place[e.seat] ? `finishes #${f.place[e.seat]}` : `${e.hearts} heart${e.hearts === 1 ? "" : "s"} left`; }
+  else if (f.kind === "category") { c = `New category: ${esc(G.promptOf(f.cat))}`; }
+  else if (f.kind === "dive") { c = `The dive gets deeper`; sub = `Only ${TIER_NAME[e.min_tier] || e.min_tier} answers or rarer count now`; }
+  else if (f.kind === "end") {
+    const order = G.seats.slice().sort((a, b) => (f.place[a] ?? 99) - (f.place[b] ?? 99));
+    c = `Game over · ${nm(order[0])} wins`; sub = order.map(s => `#${f.place[s]} ${nm(s)}`).join(" · ");
+  }
+  $("cap").innerHTML = c; $("sub").innerHTML = sub;
+}
+
+function detail(f) {
+  const e = f.e, rows = [["Game time", clock(f.t)], ["Turn", f.turn || "–"]];
+  if (f.kind === "attempt") {
+    rows.push(["Player", G.names[e.seat]], ["Typed", e.text || "(nothing)"], ["Result", e.result === "valid" ? "valid" : (WHY[e.result] || e.result)]);
+    if (e.tier) rows.push(["Tier", TIER_NAME[e.tier] || e.tier]);
+    if (e.spent_ms !== undefined) rows.push(["Time taken", sec(e.spent_ms)]);
+    const u = e.usage || {};
+    if (u.steps) rows.push(["Browser steps", `${u.steps} (${u.actions} actions)`]);
+    if (u.completion_tokens) rows.push(["Tokens out", u.completion_tokens + (u.reasoning_tokens ? ` (${u.reasoning_tokens} thinking)` : "")]);
+    if (u.cost_usd) rows.push(["Cost", "$" + Number(u.cost_usd).toFixed(5)]);
+    if (u.raw_text && u.raw_text !== e.text) rows.push(["Model said", u.raw_text]);
+    if (u.cut_off || u.cut_off_steps) rows.push(["Note", "ran out of tokens"]);
+  }
+  if (f.fuse !== null && f.fuseStart) rows.push(["Fuse left", `${sec(f.fuse)} of ${sec(f.fuseStart)}`]);
+  $("detail").innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+}
+
+// ---------- playback ----------
+function delay() {
+  const f = G.frames[i], n = G.frames[i + 1];
+  if (!n) return 0;
+  const sp = Number($("speed").value);
+  let d = Math.min(2200, Math.max(450, n.t - f.t));
+  if (f.kind === "pop" || f.kind === "category") d += 900;
+  return d / sp;
+}
+function tick() {
+  if (!G || i >= G.frames.length - 1) return stop();
+  timer = setTimeout(() => { go(i + 1); tick(); }, delay());
+}
+function play() {
+  if (!G) return;
+  if (i >= G.frames.length - 1) go(0);
+  stop();
+  $("play").textContent = "❚❚ Pause";
+  timer = -1;            // marks "playing" until tick() sets the real timeout
+  tick();
+}
+function stop() { if (timer) clearTimeout(timer); timer = null; $("play").textContent = "▶ Play"; }
+const playing = () => timer !== null;
+function step(d) { stop(); go(i + d); }
+function jumpPop(d) {
+  stop();
+  for (let k = i + d; k >= 0 && k < G.frames.length; k += d) if (G.frames[k].kind === "pop") return go(k);
+  go(d > 0 ? G.frames.length - 1 : 0);
+}
+
+$("play").onclick = () => playing() ? stop() : play();
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("first").onclick = () => { stop(); go(0); };
+$("last").onclick = () => { stop(); go(1e9); };
+$("prevPop").onclick = () => jumpPop(-1);
+$("nextPop").onclick = () => jumpPop(1);
+$("scrub").oninput = ev => { stop(); go(Number(ev.target.value)); };
+$("log").onclick = ev => { const li = ev.target.closest("li"); if (li) { stop(); go(Number(li.dataset.k)); } };
+$("game").onchange = ev => mountGame(DB.games[Number(ev.target.value)]);
+addEventListener("keydown", ev => {
+  if (!G || ev.target.closest("select,input")) return;
+  const k = ev.key;
+  if (k === "ArrowRight") step(1); else if (k === "ArrowLeft") step(-1);
+  else if (k === " ") playing() ? stop() : play();
+  else if (k === "Home") { stop(); go(0); } else if (k === "End") { stop(); go(1e9); }
+  else if (k === "]") jumpPop(1); else if (k === "[") jumpPop(-1);
+  else return;
+  ev.preventDefault();
+});
+const ro = new ResizeObserver(() => { if (G) { placeSeats(); go(i); } }); ro.observe($("stage"));
+
+// ---------- loading ----------
+function parseJsonl(text) {
+  const games = new Map();
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    let e; try { e = JSON.parse(line); } catch (err) { continue; }
+    const key = e.game_seed ?? e.seed ?? 0;
+    if (!games.has(key)) games.set(key, []);
+    games.get(key).push(e);
+  }
+  return [...games].map(([seed, events]) => ({seed, events}));
+}
+function load(db) {
+  DB = db;
+  const ok = DB && DB.games && DB.games.length;
+  $("emptyBox").hidden = !!ok; $("main").hidden = !ok; $("ctl").hidden = !ok;
+  if (!ok) return;
+  $("game").innerHTML = DB.games.map((g, k) => {
+    const s = g.events.find(e => e.event === "game_start"), end = g.events.find(e => e.event === "game_end");
+    const w = end && s ? Object.entries(end.places || {}).find(([, p]) => p === 1) : null;
+    return `<option value="${k}">#${k + 1} · seed ${esc(g.seed)}${w ? " · " + esc(s.players[w[0]]) + " won" : ""}</option>`;
+  }).join("");
+  const want = (location.hash.match(/^#game-(\d+)$/) || [])[1];
+  const k = Math.max(0, DB.games.findIndex(g => String(g.seed) === want));
+  $("game").value = k;
+  mountGame(DB.games[k]);
+}
+async function readFile(file) {
+  const text = await file.text();
+  let db;
+  try { const j = JSON.parse(text); db = j.games ? j : null; } catch (e) { db = null; }
+  if (!db) db = {prompts: (DB && DB.prompts) || {}, games: parseJsonl(text)};
+  load(db);
+}
+$("fileIn").onchange = ev => ev.target.files[0] && readFile(ev.target.files[0]);
+addEventListener("dragover", ev => ev.preventDefault());
+addEventListener("drop", ev => { ev.preventDefault(); const f = ev.dataTransfer.files[0]; if (f) readFile(f); });
+
+$("tiers").innerHTML = TIERS.map(t => `<span><i style="background:var(--t-${t})"></i>${TIER_NAME[t]}</span>`).join("");
+const spikes = [];
+for (let a = 0; a < 16; a++) { const r = a * Math.PI / 8; const c = Math.cos(r), s = Math.sin(r);
+  spikes.push(`<path d="M${(36 * c - 5 * s).toFixed(1)} ${(36 * s + 5 * c).toFixed(1)} L${(50 * c).toFixed(1)} ${(50 * s).toFixed(1)} L${(36 * c + 5 * s).toFixed(1)} ${(36 * s - 5 * c).toFixed(1)} Z"/>`); }
+$("spikes").innerHTML = spikes.join("");
+load(DB);
+}
+</script>
+</body>
+</html>

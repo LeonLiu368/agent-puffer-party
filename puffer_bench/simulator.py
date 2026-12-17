@@ -128,7 +128,10 @@ class Game:
         pops_on_cat = 0
         fuse = self._new_fuse()
         holder = self.rng.choice(self.players).seat
-        self._log("game_start", seed=self.seed, players=names, category=cat.id)
+        self._log("game_start", seed=self.seed, players=names, category=cat.id,
+                  rules={"lives": self.s.lives, "max_lives": self.s.max_lives,
+                         "meter_target": self.s.meter_target, "strikes_per_turn": self.s.strikes_per_turn,
+                         "dive_every_turns": self.s.dive_every_turns})
         turns = 0
         status, error = "done", None
 
@@ -144,6 +147,8 @@ class Game:
             floor = self._floor(turns)
             if turns > 1 and floor != self._floor(turns - 1):
                 self._log("dive", min_tier=floor)
+            # spectator-only: agents never see events, so logging the hidden fuse is safe
+            self._log("turn_start", seat=p.seat, turn=turns, fuse_ms=round(fuse, 1))
             held, attempts, reject, rejects = 0.0, 0, None, 0
             passed = struck = False
             while attempts < self.s.max_attempts_per_turn:

@@ -19,6 +19,7 @@ include = ["puffer_bench*"]
 
 [tool.setuptools.package-data]
 "puffer_bench.cua" = ["page.html"]
+"puffer_bench.viewer" = ["replay.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

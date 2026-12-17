@@ -231,7 +231,10 @@ def main(argv: list[str] | None = None) -> None:
                     f.write(json.dumps({"game_seed": r.seed, **e}) + "\n")
         (out / "summary.json").write_text(json.dumps({
             "config": vars(args), "games": len(results), "agents": summary}, indent=2))
-        print(f"\nwrote {out / 'events.jsonl'} and {out / 'summary.json'}")
+        from .viewer import write_replay
+        write_replay([{"seed": r.seed, "events": [{"game_seed": r.seed, **e} for e in r.events]} for r in results],
+                     out / "replay.html", args.bank)
+        print(f"\nwrote {out / 'events.jsonl'}, {out / 'summary.json'} and {out / 'replay.html'}")
 
 
 if __name__ == "__main__":

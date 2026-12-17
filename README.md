@@ -48,6 +48,7 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
 | `puffer_bench/runner.py` | runs matches (`--workers N` in parallel), writes `events.jsonl` + `summary.json`, prints metrics |
 | `puffer_bench/cua/` | local computer-use track: game page, browser seats, vision + bot policies |
+| `puffer_bench/viewer/` | replay viewer: one HTML page per run, step through every answer |
 
 ## Virtual time
 
@@ -150,3 +151,26 @@ when this happens in more than 2% of attempts (`cut_off_rate` in summary.json).
 
 Rejected answers showed gaps in our lists (Lek, Afghani, Hornpipe, …);
 those are now added. 4 games is a smoke test, not a result.
+
+## Replay viewer
+
+`runner --out DIR` also writes `DIR/replay.html` (first 50 games). Open it
+in any browser: no server, no install. To bake an older run:
+
+```
+python -m puffer_bench.viewer runs/x/events.jsonl -o runs/x/replay.html
+```
+
+| Control | Keys |
+| --- | --- |
+| step back / forward | ← → |
+| play / pause (0.5× to 8× speed) | space |
+| previous / next pop | [ ] |
+| start / end | Home / End |
+| jump anywhere | drag the timeline, or click a row in "Play by play" |
+
+The viewer also shows what players never see: the hidden fuse (the puffer
+swells as it burns), each player's meter, tiers of used answers, and for
+model players the time taken, tokens, cost, browser steps and raw model text.
+Runs from before this version have no fuse data; the rest still works.
+You can also drop any `events.jsonl` on the page.
