@@ -1,0 +1,134 @@
+import random
+
+from puffer_bench.agents.base import Action, Agent
+from puffer_bench.categories import Category, load_bank, parse_txt, DEFAULT_BANK
+from puffer_bench.rules import Settings
+from puffer_bench.runner import run_games, summarize
+from puffer_bench.simulator import Game
+from puffer_bench.swap import Always, Never, PoolThreshold, SwapState, make_policy
+
+
+def small_cats(n=3):
+    text = ""
+    for i in range(n):
+        text += f"@c{i} | Name a thing {i} | open\n" + ", ".join(f"Thing{i}x{j:03d}" for j in range(60)) + "\n"
+    cats = parse_txt(text)
+    for c in cats:
+        c.tiers = {a: "plankton" for a in c.answers}
+    return cats
+
+
+class Scripted(Agent):
+    """Plays a fixed list of (answer, ms) moves, then repeats the last one."""
+    simulated_time = True
+
+    def __init__(self, name, moves):
+        self.name, self.moves, self.i = name, moves, 0
+        self.seen = []
+
+    def act(self, obs):
+        self.seen.append(obs)
+        m = self.moves[min(self.i, len(self.moves) - 1)]
+        self.i += 1
+        return Action(*m)
+
+
+class Counter(Agent):
+    """Always gives the first unused answer after `ms`."""
+    simulated_time = True
+
+    def __init__(self, name, cat, ms):
+        self.name, self.cat, self.ms = name, cat, ms
+
+    def act(self, obs):
+        for a in self.cat.answers:
+            if a not in obs.used_answers:
+                return Action(a, self.ms)
+        return Action("", self.ms)
+
+
+def test_slow_player_pops_fast_player_never_does():
+    cats = small_cats(1)
+    s = Settings(fuse_min_ms=10_000, fuse_max_ms=10_000)
+    fast = Counter("fast", cats[0], 500)
+    slow = Counter("slow", cats[0], 9_000)
+    r = Game([fast, slow], cats * 1, seed=3, swap=Never(), settings=s).play()
+    pops = [e for e in r.events if e["event"] == "pop"]
+    assert pops and all(r.names[e["seat"]] == "slow" for e in pops)
+    assert r.places[0] == 1 and r.places[1] == 2
+
+
+def test_min_turn_reset_and_fuse_carries():
+    cats = small_cats(1)
+    s = Settings(fuse_min_ms=20_000, fuse_max_ms=20_000, min_turn_ms=8_000)
+    a = Counter("a", cats[0], 7_000)
+    b = Counter("b", cats[0], 7_000)
+    r = Game([a, b], cats, seed=1, swap=Never(), settings=s).play()
+    turns = [e for e in r.events if e["event"] == "turn_end"]
+    # 20s fuse: two 7s passes leave 6s, reset to 8s -> third 7s answer still passes
+    assert [t["outcome"] for t in turns[:3]] == ["pass", "pass", "pass"]
+
+
+def test_wrong_answer_keeps_puffer_and_repeat_rejected():
+    cats = small_cats(1)
+    s = Settings(fuse_min_ms=30_000, fuse_max_ms=30_000)
+    first = list(cats[0].answers)[0]
+    a = Scripted("a", [("nonsense words", 1000), (first, 1000)] + [("nonsense", 1000)] * 100)
+    b = Scripted("b", [(first, 1000)] + [("nonsense", 1000)] * 100)
+    g = Game([a, b], cats, seed=0, swap=Never(), settings=s)
+    g.rng = random.Random(0)
+    r = g.play()
+    attempts = [e for e in r.events if e["event"] == "attempt"]
+    results = [(r.names[e["seat"]], e["result"]) for e in attempts]
+    assert ("a", "invalid") in results
+    assert ("b", "repeat") in results or ("a", "repeat") in results
+
+
+def test_meter_gives_heart():
+    cats = small_cats(1)
+    cats[0].tiers = {x: "krillion" for x in cats[0].answers}   # 100 points each
+    s = Settings(fuse_min_ms=30_000, fuse_max_ms=30_000)
+    a = Counter("a", cats[0], 300)
+    b = Counter("b", cats[0], 300)
+    r = Game([a, b], cats, seed=2, swap=Never(), settings=s).play()
+    gains = [e for e in r.events if e.get("heart_gained")]
+    assert gains, "6 krillion answers should earn a heart"
+    first = gains[0]
+    assert first["hearts"] == 3 and first["meter"] == 0
+
+
+def test_agent_never_sees_fuse():
+    cats = small_cats(1)
+    a = Scripted("a", [("x", 1000)])
+    b = Scripted("b", [("x", 1000)])
+    Game([a, b], cats * 2, seed=0, swap=Always()).play()
+    d = a.seen[0].to_dict()
+    assert not any("fuse" in k for k in d)
+
+
+def test_swap_policies():
+    rng = random.Random(0)
+    assert PoolThreshold(0.3).decide(SwapState(1, 80, 100), rng)
+    assert not PoolThreshold(0.3).decide(SwapState(1, 10, 100), rng)
+    assert Never().decide(SwapState(5, 100, 100), rng)          # exhausted always swaps
+    assert make_policy("pops:3").decide(SwapState(3, 0, 10), rng)
+
+
+def test_bank_loads_and_has_30_categories():
+    cats = load_bank(DEFAULT_BANK)
+    assert len(cats) == 30
+    for c in cats:
+        assert c.krillion in c.answers
+        assert all(t in c.tiers.values() for t in ("plankton", "deepcut"))
+
+
+def test_bot_games_replay_exactly():
+    cats = load_bank(DEFAULT_BANK)
+    specs = ["bot:plankton", "bot:deep", "bot:plankton", "bot:deep"]
+    r1 = run_games(specs, cats, games=5, seed=11)
+    r2 = run_games(specs, cats, games=5, seed=11)
+    assert [g.events for g in r1] == [g.events for g in r2]
+    assert all(g.status in ("done", "max_turns") for g in r1)
+    assert all(sorted(g.places.values()) == [1, 2, 3, 4] for g in r1)
+    s = summarize(r1)
+    assert set(s) == {"plankton-bot", "deep-bot"}

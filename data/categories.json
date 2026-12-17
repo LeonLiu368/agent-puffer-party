@@ -1,0 +1,11239 @@
+[
+ {
+  "id": "countries",
+  "prompt": "Name a country",
+  "kind": "closed",
+  "answers": [
+   {
+    "answer": "Afghanistan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Albania",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Algeria",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Andorra",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Angola",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Antigua and Barbuda",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Argentina",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Armenia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Australia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Austria",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Azerbaijan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bahamas",
+    "aliases": [
+     "The Bahamas"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bahrain",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bangladesh",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Barbados",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Belarus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Belgium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Belize",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Benin",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bhutan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bolivia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bosnia and Herzegovina",
+    "aliases": [
+     "Bosnia"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Botswana",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Brazil",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Brunei",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bulgaria",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Burkina Faso",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Burundi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cabo Verde",
+    "aliases": [
+     "Cape Verde"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cambodia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cameroon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Canada",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Central African Republic",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chad",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chile",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "China",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Colombia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Comoros",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Republic of the Congo",
+    "aliases": [
+     "Congo",
+     "Congo-Brazzaville"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Democratic Republic of the Congo",
+    "aliases": [
+     "DRC",
+     "DR Congo",
+     "Congo-Kinshasa"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Costa Rica",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cote d'Ivoire",
+    "aliases": [
+     "Ivory Coast"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Croatia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cuba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cyprus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Czechia",
+    "aliases": [
+     "Czech Republic"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Denmark",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Djibouti",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dominica",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dominican Republic",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ecuador",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Egypt",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "El Salvador",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Equatorial Guinea",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Eritrea",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Estonia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Eswatini",
+    "aliases": [
+     "Swaziland"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ethiopia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fiji",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Finland",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "France",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gabon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Gambia",
+    "aliases": [
+     "The Gambia"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Georgia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Germany",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ghana",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Greece",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Grenada",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Guatemala",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Guinea",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Guinea-Bissau",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Guyana",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Haiti",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Honduras",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hungary",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Iceland",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "India",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Indonesia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Iran",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Iraq",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ireland",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Israel",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Italy",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Jamaica",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Japan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Jordan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Kazakhstan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kenya",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kiribati",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kosovo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kuwait",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kyrgyzstan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Laos",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Latvia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lebanon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lesotho",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Liberia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Libya",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Liechtenstein",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Lithuania",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Luxembourg",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Madagascar",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Malawi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Malaysia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Maldives",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mali",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Malta",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Marshall Islands",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mauritania",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mauritius",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mexico",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Micronesia",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Moldova",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Monaco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mongolia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Montenegro",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Morocco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mozambique",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Myanmar",
+    "aliases": [
+     "Burma"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Namibia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nauru",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Nepal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Netherlands",
+    "aliases": [
+     "Holland"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "New Zealand",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Nicaragua",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Niger",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nigeria",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "North Korea",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "North Macedonia",
+    "aliases": [
+     "Macedonia"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Norway",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Oman",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pakistan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Palau",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Palestine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Panama",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Papua New Guinea",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Paraguay",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Peru",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Philippines",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Poland",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Portugal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Qatar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Romania",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Russia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rwanda",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saint Kitts and Nevis",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Saint Lucia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saint Vincent and the Grenadines",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Samoa",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "San Marino",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sao Tome and Principe",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Saudi Arabia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Senegal",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Serbia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Seychelles",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sierra Leone",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Singapore",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Slovakia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Slovenia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Solomon Islands",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Somalia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "South Africa",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "South Korea",
+    "aliases": [
+     "Korea"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "South Sudan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Spain",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sri Lanka",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sudan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Suriname",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sweden",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Switzerland",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Syria",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Taiwan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tajikistan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tanzania",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Thailand",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Timor-Leste",
+    "aliases": [
+     "East Timor"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Togo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tonga",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Trinidad and Tobago",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tunisia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Turkey",
+    "aliases": [
+     "Turkiye"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Turkmenistan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tuvalu",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Uganda",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ukraine",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "United Arab Emirates",
+    "aliases": [
+     "UAE"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "United Kingdom",
+    "aliases": [
+     "UK",
+     "Britain",
+     "Great Britain"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "United States",
+    "aliases": [
+     "USA",
+     "US",
+     "America",
+     "United States of America"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Uruguay",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Uzbekistan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vanuatu",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Vatican City",
+    "aliases": [
+     "Holy See",
+     "Vatican"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Venezuela",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vietnam",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Yemen",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Zambia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Zimbabwe",
+    "aliases": [],
+    "tier": "schooler"
+   }
+  ],
+  "too_clever": [
+   "Liechtenstein"
+  ],
+  "krillion": "Nauru"
+ },
+ {
+  "id": "us_states",
+  "prompt": "Name a US state",
+  "kind": "closed",
+  "answers": [
+   {
+    "answer": "Alabama",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Alaska",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Arizona",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Arkansas",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "California",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Colorado",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Connecticut",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Delaware",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Florida",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Georgia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hawaii",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Idaho",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Illinois",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Indiana",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Iowa",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kansas",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kentucky",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Louisiana",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Maine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Maryland",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Massachusetts",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Michigan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Minnesota",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mississippi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Missouri",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Montana",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nebraska",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nevada",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "New Hampshire",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "New Jersey",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "New Mexico",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "New York",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "North Carolina",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "North Dakota",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Ohio",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Oklahoma",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Oregon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pennsylvania",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rhode Island",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "South Carolina",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "South Dakota",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tennessee",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Texas",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Utah",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vermont",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Virginia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Washington",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "West Virginia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wisconsin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wyoming",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Delaware"
+  ],
+  "krillion": "North Dakota"
+ },
+ {
+  "id": "elements",
+  "prompt": "Name a chemical element",
+  "kind": "closed",
+  "answers": [
+   {
+    "answer": "Hydrogen",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Helium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lithium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Beryllium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boron",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Carbon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Nitrogen",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Oxygen",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fluorine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Neon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sodium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Magnesium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aluminium",
+    "aliases": [
+     "Aluminum"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Silicon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Phosphorus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sulfur",
+    "aliases": [
+     "Sulphur"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chlorine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Argon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Potassium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Calcium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Scandium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Titanium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Vanadium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chromium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Manganese",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Iron",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cobalt",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Nickel",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Copper",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Zinc",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gallium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Germanium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Arsenic",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Selenium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bromine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Krypton",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rubidium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Strontium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Yttrium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Zirconium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Niobium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Molybdenum",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Technetium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ruthenium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rhodium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Palladium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Silver",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cadmium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Indium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Antimony",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tellurium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Iodine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Xenon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Caesium",
+    "aliases": [
+     "Cesium"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Barium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lanthanum",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cerium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Praseodymium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Neodymium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Promethium",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Samarium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Europium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gadolinium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Terbium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dysprosium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Holmium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Erbium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Thulium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ytterbium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lutetium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hafnium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tantalum",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tungsten",
+    "aliases": [
+     "Wolfram"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Rhenium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Osmium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Iridium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Platinum",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gold",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mercury",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Thallium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lead",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bismuth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Polonium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Astatine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Radon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Francium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Radium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Actinium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Thorium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Protactinium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Uranium",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Neptunium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Plutonium",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Americium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Curium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Berkelium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Californium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Einsteinium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fermium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mendelevium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nobelium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lawrencium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rutherfordium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dubnium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Seaborgium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bohrium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hassium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Meitnerium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Darmstadtium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Roentgenium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Copernicium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nihonium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Flerovium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Moscovium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Livermorium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tennessine",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Oganesson",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Tungsten"
+  ],
+  "krillion": "Promethium"
+ },
+ {
+  "id": "shakespeare",
+  "prompt": "Name a play by Shakespeare",
+  "kind": "closed",
+  "answers": [
+   {
+    "answer": "Hamlet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Macbeth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Othello",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "King Lear",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Romeo and Juliet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "A Midsummer Night's Dream",
+    "aliases": [
+     "Midsummer Night's Dream"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "The Tempest",
+    "aliases": [
+     "Tempest"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Twelfth Night",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Much Ado About Nothing",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "As You Like It",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "The Merchant of Venice",
+    "aliases": [
+     "Merchant of Venice"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "The Taming of the Shrew",
+    "aliases": [
+     "Taming of the Shrew"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Julius Caesar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Antony and Cleopatra",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Coriolanus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Titus Andronicus",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Timon of Athens",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Troilus and Cressida",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cymbeline",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "The Winter's Tale",
+    "aliases": [
+     "Winter's Tale"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pericles",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "The Comedy of Errors",
+    "aliases": [
+     "Comedy of Errors"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "The Two Gentlemen of Verona",
+    "aliases": [
+     "Two Gentlemen of Verona"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Love's Labour's Lost",
+    "aliases": [
+     "Love's Labor's Lost"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "The Merry Wives of Windsor",
+    "aliases": [
+     "Merry Wives of Windsor"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "All's Well That Ends Well",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Measure for Measure",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Richard II",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Richard III",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "King John",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Henry IV Part 1",
+    "aliases": [
+     "Henry IV"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Henry IV Part 2",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Henry V",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Henry VI Part 1",
+    "aliases": [
+     "Henry VI"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Henry VI Part 2",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Henry VI Part 3",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Henry VIII",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "The Two Noble Kinsmen",
+    "aliases": [
+     "Two Noble Kinsmen"
+    ],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Titus Andronicus"
+  ],
+  "krillion": "The Two Noble Kinsmen"
+ },
+ {
+  "id": "greek_gods",
+  "prompt": "Name a Greek god or goddess",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Zeus",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hera",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Poseidon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Demeter",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Athena",
+    "aliases": [
+     "Athene"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Apollo",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Artemis",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ares",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aphrodite",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hephaestus",
+    "aliases": [
+     "Hephaistos"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hermes",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hestia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dionysus",
+    "aliases": [
+     "Dionysos"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hades",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Persephone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Eros",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Nike",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hecate",
+    "aliases": [
+     "Hekate"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Pan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Helios",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Selene",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Eos",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gaia",
+    "aliases": [
+     "Gaea"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Uranus",
+    "aliases": [
+     "Ouranos"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cronus",
+    "aliases": [
+     "Kronos"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rhea",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Nyx",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hypnos",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Thanatos",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nemesis",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tyche",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Iris",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hebe",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Asclepius",
+    "aliases": [
+     "Asklepios"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Morpheus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aeolus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Triton",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Proteus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Nereus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Oceanus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tethys",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Themis",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mnemosyne",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hyperion",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Atlas",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Prometheus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Epimetheus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Eris",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Phobos",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Deimos",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Harmonia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Priapus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Boreas",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zephyrus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chaos",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Erebus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pontus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Amphitrite",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Hecate"
+  ],
+  "krillion": "Eris"
+ },
+ {
+  "id": "fruits",
+  "prompt": "Name a fruit",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Apple",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Banana",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Orange",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Strawberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Grape",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pineapple",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mango",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Watermelon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peach",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pear",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cherry",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Plum",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Blueberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Raspberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Blackberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lemon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lime",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Kiwi",
+    "aliases": [
+     "Kiwifruit"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Papaya",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Coconut",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pomegranate",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Grapefruit",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Apricot",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cantaloupe",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Honeydew",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fig",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Date",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Nectarine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cranberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Passion fruit",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Guava",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lychee",
+    "aliases": [
+     "Litchi"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dragon fruit",
+    "aliases": [
+     "Pitaya"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Persimmon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tangerine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Clementine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mandarin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Avocado",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tomato",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Durian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Jackfruit",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Starfruit",
+    "aliases": [
+     "Carambola"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kumquat",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Quince",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gooseberry",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Elderberry",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mulberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boysenberry",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rambutan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mangosteen",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Feijoa",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Loquat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tamarind",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Plantain",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Olive",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ackee",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cherimoya",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Soursop",
+    "aliases": [
+     "Guanabana"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Salak",
+    "aliases": [
+     "Snake fruit"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Yuzu",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Physalis",
+    "aliases": [
+     "Ground cherry"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Currant",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Huckleberry",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lingonberry",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cloudberry",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Medlar",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Jabuticaba",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Breadfruit",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pawpaw",
+    "aliases": [],
+    "tier": "rare"
+   }
+  ],
+  "too_clever": [
+   "Tomato"
+  ],
+  "krillion": "Jabuticaba"
+ },
+ {
+  "id": "vegetables",
+  "prompt": "Name a vegetable",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Carrot",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Potato",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Broccoli",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lettuce",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Spinach",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Onion",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Garlic",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cucumber",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bell pepper",
+    "aliases": [
+     "Pepper"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Celery",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cabbage",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cauliflower",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Corn",
+    "aliases": [
+     "Maize"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pea",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Green bean",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Zucchini",
+    "aliases": [
+     "Courgette"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Eggplant",
+    "aliases": [
+     "Aubergine"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kale",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Asparagus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Beet",
+    "aliases": [
+     "Beetroot"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Radish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sweet potato",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pumpkin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Squash",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Brussels sprout",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Artichoke",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Leek",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Turnip",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Parsnip",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Okra",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bok choy",
+    "aliases": [
+     "Pak choi"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Arugula",
+    "aliases": [
+     "Rocket"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Swiss chard",
+    "aliases": [
+     "Chard"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Collard greens",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rutabaga",
+    "aliases": [
+     "Swede"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kohlrabi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fennel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Endive",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Radicchio",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Watercress",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shallot",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Scallion",
+    "aliases": [
+     "Green onion",
+     "Spring onion"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Yam",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cassava",
+    "aliases": [
+     "Yuca"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Taro",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Jicama",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Daikon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Celeriac",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Salsify",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Jerusalem artichoke",
+    "aliases": [
+     "Sunchoke"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Romanesco",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Mushroom",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Edamame",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bamboo shoot",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Water chestnut",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lotus root",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fiddlehead",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Romanesco"
+  ],
+  "krillion": "Salsify"
+ },
+ {
+  "id": "dog_breeds",
+  "prompt": "Name a dog breed",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Labrador Retriever",
+    "aliases": [
+     "Labrador",
+     "Lab"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Golden Retriever",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "German Shepherd",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bulldog",
+    "aliases": [
+     "English Bulldog"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "French Bulldog",
+    "aliases": [
+     "Frenchie"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Poodle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Beagle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rottweiler",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dachshund",
+    "aliases": [
+     "Wiener dog"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Yorkshire Terrier",
+    "aliases": [
+     "Yorkie"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boxer",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Siberian Husky",
+    "aliases": [
+     "Husky"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Great Dane",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Doberman",
+    "aliases": [
+     "Doberman Pinscher"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Chihuahua",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pug",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Shih Tzu",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Border Collie",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Corgi",
+    "aliases": [
+     "Pembroke Welsh Corgi"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Australian Shepherd",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cocker Spaniel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Maltese",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pomeranian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shiba Inu",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bernese Mountain Dog",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saint Bernard",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Greyhound",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Whippet",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dalmatian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Basset Hound",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bloodhound",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chow Chow",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Akita",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Samoyed",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Alaskan Malamute",
+    "aliases": [
+     "Malamute"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Newfoundland",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mastiff",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Weimaraner",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Vizsla",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pointer",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Irish Setter",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jack Russell Terrier",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bull Terrier",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pit Bull",
+    "aliases": [
+     "American Pit Bull Terrier"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Staffordshire Bull Terrier",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Schnauzer",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shetland Sheepdog",
+    "aliases": [
+     "Sheltie"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Collie",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cavalier King Charles Spaniel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bichon Frise",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Havanese",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Papillon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Basenji",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Afghan Hound",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Borzoi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Saluki",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rhodesian Ridgeback",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Great Pyrenees",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Old English Sheepdog",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Komondor",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Puli",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Xoloitzcuintli",
+    "aliases": [
+     "Xolo"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Lagotto Romagnolo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Otterhound",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Norwegian Lundehund",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Bedlington Terrier",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Scottish Terrier",
+    "aliases": [
+     "Scottie"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "West Highland White Terrier",
+    "aliases": [
+     "Westie"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boston Terrier",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Shar Pei",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lhasa Apso",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pekingese",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Xoloitzcuintli"
+  ],
+  "krillion": "Norwegian Lundehund"
+ },
+ {
+  "id": "mammals",
+  "prompt": "Name a mammal",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Dog",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Horse",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cow",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pig",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sheep",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Goat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lion",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tiger",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Elephant",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Giraffe",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Zebra",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bear",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Wolf",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fox",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Deer",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rabbit",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mouse",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Squirrel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Whale",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dolphin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Monkey",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gorilla",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chimpanzee",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Orangutan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kangaroo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Koala",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Panda",
+    "aliases": [
+     "Giant panda"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hippopotamus",
+    "aliases": [
+     "Hippo"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rhinoceros",
+    "aliases": [
+     "Rhino"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cheetah",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Leopard",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jaguar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hyena",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Camel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Llama",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Alpaca",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Moose",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Elk",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bison",
+    "aliases": [
+     "Buffalo"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Otter",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Beaver",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Raccoon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Skunk",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hedgehog",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Porcupine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Armadillo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sloth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Anteater",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Platypus",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Echidna",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Wombat",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Seal",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Walrus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sea lion",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Meerkat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mongoose",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lemur",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Opossum",
+    "aliases": [
+     "Possum"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Badger",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wolverine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mole",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Shrew",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hamster",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Guinea pig",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chinchilla",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Capybara",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tapir",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Okapi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Aardvark",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pangolin",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Narwhal",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Manatee",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dugong",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lynx",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bobcat",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cougar",
+    "aliases": [
+     "Puma",
+     "Mountain lion"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ocelot",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Wildebeest",
+    "aliases": [
+     "Gnu"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gazelle",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Antelope",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ibex",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Yak",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ferret",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Weasel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mink",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Marten",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gerbil",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Jerboa",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Quokka",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tasmanian devil",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Numbat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Saiga",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fossa",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Binturong",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Aye-aye",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Solenodon",
+    "aliases": [],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Platypus"
+  ],
+  "krillion": "Solenodon"
+ },
+ {
+  "id": "birds",
+  "prompt": "Name a bird",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Eagle",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hawk",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Owl",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Parrot",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Penguin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ostrich",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Emu",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Flamingo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peacock",
+    "aliases": [
+     "Peafowl"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pigeon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dove",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Crow",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Raven",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Robin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sparrow",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Blue jay",
+    "aliases": [
+     "Jay"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cardinal",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hummingbird",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Woodpecker",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Swan",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Duck",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Goose",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chicken",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Turkey",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pelican",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Seagull",
+    "aliases": [
+     "Gull"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Albatross",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Falcon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vulture",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Condor",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Heron",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stork",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Crane",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Kingfisher",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Toucan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Macaw",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cockatoo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Parakeet",
+    "aliases": [
+     "Budgie",
+     "Budgerigar"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Canary",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Finch",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Starling",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Magpie",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Swallow",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Swift",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Wren",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kiwi",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Puffin",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cormorant",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kookaburra",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Roadrunner",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Quail",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pheasant",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Partridge",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Grouse",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ibis",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Egret",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Osprey",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kestrel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nightingale",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lark",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mockingbird",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Oriole",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Warbler",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hoopoe",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hornbill",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cassowary",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rhea",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lyrebird",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bowerbird",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Shoebill",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Kakapo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hoatzin",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Potoo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Frigatebird",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Booby",
+    "aliases": [
+     "Blue-footed booby"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tern",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Loon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Grebe",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Shoebill"
+  ],
+  "krillion": "Hoatzin"
+ },
+ {
+  "id": "fish",
+  "prompt": "Name a type of fish",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Salmon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tuna",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cod",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Trout",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bass",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Catfish",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Goldfish",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Shark",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Clownfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Swordfish",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Carp",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tilapia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Halibut",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mackerel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sardine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Anchovy",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Herring",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Haddock",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pike",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Perch",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Snapper",
+    "aliases": [
+     "Red snapper"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Grouper",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Barracuda",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Marlin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sailfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Eel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stingray",
+    "aliases": [
+     "Ray"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Manta ray",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pufferfish",
+    "aliases": [
+     "Puffer",
+     "Blowfish"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Angelfish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Guppy",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Betta",
+    "aliases": [
+     "Siamese fighting fish"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Koi",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Piranha",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sturgeon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sole",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Flounder",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Plaice",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Turbot",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mahi-mahi",
+    "aliases": [
+     "Dorado"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pollock",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hake",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Whiting",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Monkfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Seahorse",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lionfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tang",
+    "aliases": [
+     "Blue tang"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Wrasse",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Parrotfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sunfish",
+    "aliases": [
+     "Mola"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Oarfish",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Anglerfish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lamprey",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hagfish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Coelacanth",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lungfish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Arapaima",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Gar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bowfin",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Walleye",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Zander",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bream",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Roach",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tench",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Minnow",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Smelt",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sprat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Shad",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tarpon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bonefish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Wahoo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Triggerfish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Grunion",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Goby",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Blobfish",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Stonefish",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Moray eel",
+    "aliases": [
+     "Moray"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Neon tetra",
+    "aliases": [
+     "Tetra"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Molly",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Platy",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Danio",
+    "aliases": [
+     "Zebrafish"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Discus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Oscar",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cichlid",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Blobfish"
+  ],
+  "krillion": "Oarfish"
+ },
+ {
+  "id": "instruments",
+  "prompt": "Name a musical instrument",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Piano",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Guitar",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Violin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Drums",
+    "aliases": [
+     "Drum"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Flute",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Trumpet",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Saxophone",
+    "aliases": [
+     "Sax"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cello",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Clarinet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Harp",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Trombone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tuba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bass guitar",
+    "aliases": [
+     "Bass"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Double bass",
+    "aliases": [
+     "Upright bass"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Viola",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Oboe",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bassoon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "French horn",
+    "aliases": [
+     "Horn"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ukulele",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Banjo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mandolin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Harmonica",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Accordion",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Xylophone",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Marimba",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vibraphone",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Glockenspiel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tambourine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Triangle",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cymbal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bagpipes",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Recorder",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Piccolo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Organ",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Harpsichord",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Synthesizer",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Keyboard",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sitar",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tabla",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Didgeridoo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bongos",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Congas",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Djembe",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kazoo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ocarina",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Theremin",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Lute",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lyre",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Zither",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dulcimer",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hurdy-gurdy",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Erhu",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Koto",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shamisen",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Balalaika",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bouzouki",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Steel drum",
+    "aliases": [
+     "Steelpan"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cowbell",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Timpani",
+    "aliases": [
+     "Kettledrum"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Castanets",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Washboard",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Melodica",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Euphonium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cornet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Flugelhorn",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sousaphone",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Celesta",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Handpan",
+    "aliases": [
+     "Hang"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kalimba",
+    "aliases": [
+     "Thumb piano"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mbira",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Theremin"
+  ],
+  "krillion": "Hurdy-gurdy"
+ },
+ {
+  "id": "sports",
+  "prompt": "Name a sport",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Soccer",
+    "aliases": [
+     "Football",
+     "Association football"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Basketball",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Baseball",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "American football",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tennis",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Golf",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ice hockey",
+    "aliases": [
+     "Hockey"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Volleyball",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cricket",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rugby",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Boxing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Swimming",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cycling",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Track and field",
+    "aliases": [
+     "Athletics"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Wrestling",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Badminton",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Table tennis",
+    "aliases": [
+     "Ping pong"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Skiing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Snowboarding",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Surfing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Skateboarding",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gymnastics",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lacrosse",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Field hockey",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Handball",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Water polo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Softball",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bowling",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Archery",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fencing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Judo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Karate",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Taekwondo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rowing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Canoeing",
+    "aliases": [
+     "Kayaking"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sailing",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Polo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Curling",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Bobsleigh",
+    "aliases": [
+     "Bobsled"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Luge",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Skeleton",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Figure skating",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Speed skating",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Triathlon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Darts",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Snooker",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Billiards",
+    "aliases": [
+     "Pool"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Squash",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Racquetball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pickleball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rock climbing",
+    "aliases": [
+     "Climbing"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Equestrian",
+    "aliases": [
+     "Horse riding"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mixed martial arts",
+    "aliases": [
+     "MMA"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sumo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kabaddi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sepak takraw",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Hurling",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gaelic football",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Australian rules football",
+    "aliases": [
+     "Aussie rules"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Netball",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Korfball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bandy",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Floorball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Jai alai",
+    "aliases": [
+     "Pelota"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Biathlon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pentathlon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Decathlon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ultimate frisbee",
+    "aliases": [
+     "Ultimate"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Disc golf",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dodgeball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kickball",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bocce",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Petanque",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Croquet",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shooting",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Weightlifting",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Powerlifting",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Auto racing",
+    "aliases": [
+     "Motorsport"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Formula One",
+    "aliases": [
+     "F1"
+    ],
+    "tier": "plankton"
+   }
+  ],
+  "too_clever": [
+   "Curling"
+  ],
+  "krillion": "Sepak takraw"
+ },
+ {
+  "id": "colors",
+  "prompt": "Name a color",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Red",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Blue",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Green",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Yellow",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Orange",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Purple",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pink",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Black",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "White",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Brown",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gray",
+    "aliases": [
+     "Grey"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cyan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Magenta",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Turquoise",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Teal",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Navy",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Maroon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Beige",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gold",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Silver",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lavender",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Violet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Indigo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Crimson",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Scarlet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Burgundy",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Coral",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Salmon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peach",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lime",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Olive",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mint",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aqua",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ivory",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cream",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Khaki",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Charcoal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mauve",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lilac",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fuchsia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Chartreuse",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Periwinkle",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ochre",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sienna",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Umber",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Vermilion",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cerulean",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ultramarine",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Taupe",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Puce",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Amber",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Emerald",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sapphire",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ruby",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Amethyst",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Plum",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rust",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mustard",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sepia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cobalt",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Azure",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Eggshell",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Celadon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Viridian",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Gamboge",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Wenge",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Heliotrope",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zaffre",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Puce"
+  ],
+  "krillion": "Gamboge"
+ },
+ {
+  "id": "headwear",
+  "prompt": "Name something you wear on your head",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Hat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Baseball cap",
+    "aliases": [
+     "Cap"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Helmet",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Crown",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Beanie",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Headband",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bandana",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hood",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tiara",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Turban",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hijab",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Beret",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fedora",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cowboy hat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Top hat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bowler hat",
+    "aliases": [
+     "Derby"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sombrero",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Visor",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Headphones",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Glasses",
+    "aliases": [
+     "Eyeglasses",
+     "Spectacles"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sunglasses",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wig",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Toupee",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Veil",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bonnet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Balaclava",
+    "aliases": [
+     "Ski mask"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Earmuffs",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tuque",
+    "aliases": [
+     "Toque"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fez",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kippah",
+    "aliases": [
+     "Yarmulke"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mitre",
+    "aliases": [
+     "Miter"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Headscarf",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hairnet",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hair clip",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bobby pin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Scrunchie",
+    "aliases": [
+     "Hair tie"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Circlet",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Diadem",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bearskin",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Panama hat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Trilby",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pith helmet",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Deerstalker",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bucket hat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Snapback",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Newsboy cap",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shower cap",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Swim cap",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mortarboard",
+    "aliases": [
+     "Graduation cap"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chef's hat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Party hat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Dunce cap",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hard hat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Halo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Headdress",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kufi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Keffiyeh",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kokoshnik",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Fascinator",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Tricorn",
+    "aliases": [
+     "Tricorne"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bicorne",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Busby",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mantilla",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Snood",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Headlamp",
+    "aliases": [],
+    "tier": "rare"
+   }
+  ],
+  "too_clever": [
+   "Fascinator"
+  ],
+  "krillion": "Kokoshnik"
+ },
+ {
+  "id": "board_games",
+  "prompt": "Name a board game",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Monopoly",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chess",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Checkers",
+    "aliases": [
+     "Draughts"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Scrabble",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Clue",
+    "aliases": [
+     "Cluedo"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Risk",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Battleship",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Connect Four",
+    "aliases": [
+     "Connect 4"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Candy Land",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chutes and Ladders",
+    "aliases": [
+     "Snakes and Ladders"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sorry!",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Trivial Pursuit",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Backgammon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Go",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Catan",
+    "aliases": [
+     "Settlers of Catan"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ticket to Ride",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pandemic",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Carcassonne",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "The Game of Life",
+    "aliases": [
+     "Life"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Operation",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mouse Trap",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stratego",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Othello",
+    "aliases": [
+     "Reversi"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mancala",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ludo",
+    "aliases": [
+     "Parcheesi"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pictionary",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Taboo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boggle",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Guess Who?",
+    "aliases": [
+     "Guess Who"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mastermind",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Azul",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Splendor",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Codenames",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dominion",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gloomhaven",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Terraforming Mars",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Wingspan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Twilight Imperium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Agricola",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Puerto Rico",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Power Grid",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Diplomacy",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Axis & Allies",
+    "aliases": [
+     "Axis and Allies"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Scythe",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Brass",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hive",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Blokus",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sequence",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rummikub",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mahjong",
+    "aliases": [
+     "Mahjongg"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shogi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Xiangqi",
+    "aliases": [
+     "Chinese chess"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chinese checkers",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cranium",
+    "aliases": [],
+    "tier": "rare"
+   }
+  ],
+  "too_clever": [
+   "Go"
+  ],
+  "krillion": "Hive"
+ },
+ {
+  "id": "cheeses",
+  "prompt": "Name a cheese",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Cheddar",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mozzarella",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Parmesan",
+    "aliases": [
+     "Parmigiano-Reggiano"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Swiss cheese",
+    "aliases": [
+     "Swiss",
+     "Emmental",
+     "Emmentaler"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Brie",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Camembert",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gouda",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Feta",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Blue cheese",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Gorgonzola",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Roquefort",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stilton",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ricotta",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cottage cheese",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cream cheese",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Provolone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Monterey Jack",
+    "aliases": [
+     "Jack"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pepper Jack",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Colby",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "American cheese",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Havarti",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Muenster",
+    "aliases": [
+     "Munster"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gruyere",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Manchego",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pecorino",
+    "aliases": [
+     "Pecorino Romano"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Halloumi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Paneer",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mascarpone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Burrata",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Asiago",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fontina",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Edam",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Jarlsberg",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Raclette",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Comte",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Taleggio",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Limburger",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Wensleydale",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Red Leicester",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Double Gloucester",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Queso fresco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cotija",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Oaxaca",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Boursin",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chevre",
+    "aliases": [
+     "Goat cheese"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Reblochon",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Epoisses",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pont-l'Eveque",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Port Salut",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tete de Moine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Casu marzu",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Stinking Bishop",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Leerdammer",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Brunost",
+    "aliases": [
+     "Gjetost"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kashkaval",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Labneh",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Casu marzu"
+  ],
+  "krillion": "Stinking Bishop"
+ },
+ {
+  "id": "euro_capitals",
+  "prompt": "Name a capital city in Europe",
+  "kind": "closed",
+  "answers": [
+   {
+    "answer": "London",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Paris",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Berlin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Madrid",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rome",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lisbon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dublin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Amsterdam",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Brussels",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Luxembourg",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bern",
+    "aliases": [
+     "Berne"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vienna",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Prague",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Warsaw",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Budapest",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bratislava",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ljubljana",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zagreb",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sarajevo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Belgrade",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Podgorica",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Skopje",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tirana",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Athens",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sofia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bucharest",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Chisinau",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Kyiv",
+    "aliases": [
+     "Kiev"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Minsk",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vilnius",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Riga",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tallinn",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Helsinki",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stockholm",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Oslo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Copenhagen",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Reykjavik",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Moscow",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Valletta",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nicosia",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Andorra la Vella",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Monaco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "San Marino",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vatican City",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vaduz",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Pristina",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ankara",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tbilisi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Yerevan",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Baku",
+    "aliases": [],
+    "tier": "rare"
+   }
+  ],
+  "too_clever": [
+   "Vaduz"
+  ],
+  "krillion": "Chisinau"
+ },
+ {
+  "id": "prog_langs",
+  "prompt": "Name a programming language",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Python",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "JavaScript",
+    "aliases": [
+     "JS"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Java",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "C",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "C++",
+    "aliases": [
+     "C plus plus",
+     "cpp"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "C#",
+    "aliases": [
+     "C sharp"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Go",
+    "aliases": [
+     "Golang"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rust",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ruby",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "PHP",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Swift",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kotlin",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "TypeScript",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "R",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "MATLAB",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Perl",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Scala",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Haskell",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lua",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dart",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Julia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Elixir",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Erlang",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Clojure",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lisp",
+    "aliases": [
+     "Common Lisp"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Scheme",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Racket",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "F#",
+    "aliases": [
+     "F sharp"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "OCaml",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fortran",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "COBOL",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pascal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Delphi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ada",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Assembly",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "BASIC",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Visual Basic",
+    "aliases": [
+     "VB"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Objective-C",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Groovy",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Prolog",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Smalltalk",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zig",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nim",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Crystal",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Elm",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "PureScript",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Idris",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Agda",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Coq",
+    "aliases": [
+     "Rocq"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "APL",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "J",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Forth",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tcl",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bash",
+    "aliases": [
+     "Shell"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "PowerShell",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "SQL",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Solidity",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Brainfuck",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Malbolge",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Befunge",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Whitespace",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Brainfuck"
+  ],
+  "krillion": "Malbolge"
+ },
+ {
+  "id": "pasta",
+  "prompt": "Name a pasta shape",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Spaghetti",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Penne",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fusilli",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Farfalle",
+    "aliases": [
+     "Bow tie"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Macaroni",
+    "aliases": [
+     "Elbow macaroni"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Linguine",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fettuccine",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rigatoni",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lasagna",
+    "aliases": [
+     "Lasagne"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ravioli",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tortellini",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Orzo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ziti",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rotini",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tagliatelle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pappardelle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gnocchi",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cannelloni",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Manicotti",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Conchiglie",
+    "aliases": [
+     "Shells"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Orecchiette",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Bucatini",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Capellini",
+    "aliases": [
+     "Angel hair"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vermicelli",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ditalini",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gemelli",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Campanelle",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cavatappi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Radiatore",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rotelle",
+    "aliases": [
+     "Wagon wheels"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Paccheri",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mafaldine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Strozzapreti",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Trofie",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Casarecce",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cavatelli",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Agnolotti",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cappelletti",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tortelloni",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Anelli",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Stelline",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Acini di pepe",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fregola",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pici",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lumache",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Calamarata",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Garganelli",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Corzetti",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bigoli",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Busiate",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lorighittas",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Su filindeu",
+    "aliases": [],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Orecchiette"
+  ],
+  "krillion": "Su filindeu"
+ },
+ {
+  "id": "car_brands",
+  "prompt": "Name a car brand",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Toyota",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Honda",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ford",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chevrolet",
+    "aliases": [
+     "Chevy"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "BMW",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mercedes-Benz",
+    "aliases": [
+     "Mercedes"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Audi",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Volkswagen",
+    "aliases": [
+     "VW"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Nissan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hyundai",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tesla",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Subaru",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mazda",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jeep",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Dodge",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ram",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chrysler",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cadillac",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Buick",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "GMC",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lincoln",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lexus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Acura",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Infiniti",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Volvo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Porsche",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ferrari",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lamborghini",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Maserati",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Alfa Romeo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fiat",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jaguar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Land Rover",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mini",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bentley",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rolls-Royce",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aston Martin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "McLaren",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bugatti",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lotus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peugeot",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Renault",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Citroen",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Skoda",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Seat",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Opel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vauxhall",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mitsubishi",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Suzuki",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Genesis",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Polestar",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rivian",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lucid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "BYD",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Geely",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tata",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mahindra",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lada",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dacia",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Koenigsegg",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pagani",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Saab",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pontiac",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saturn",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Oldsmobile",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Plymouth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "DeLorean",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Studebaker",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Trabant",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Spyker",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Rimac",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "DeLorean"
+  ],
+  "krillion": "Trabant"
+ },
+ {
+  "id": "herbs_spices",
+  "prompt": "Name a herb or spice",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Basil",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Oregano",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Thyme",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rosemary",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Parsley",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cilantro",
+    "aliases": [
+     "Coriander"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mint",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Dill",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sage",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Chives",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tarragon",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bay leaf",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Marjoram",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lemongrass",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cinnamon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Nutmeg",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Clove",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ginger",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Turmeric",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cumin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Paprika",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cayenne",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chili powder",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Black pepper",
+    "aliases": [
+     "Pepper"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cardamom",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saffron",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vanilla",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Star anise",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Anise",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Fennel seed",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mustard seed",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Allspice",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mace",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fenugreek",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sumac",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Za'atar",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Garam masala",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Curry powder",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Caraway",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Celery seed",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Juniper",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sichuan pepper",
+    "aliases": [
+     "Szechuan pepper"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Asafoetida",
+    "aliases": [
+     "Hing"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Galangal",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lovage",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Borage",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chervil",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Savory",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Epazote",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Grains of paradise",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Annatto",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nigella",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ajwain",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Long pepper",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mahleb",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Amchur",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Asafoetida"
+  ],
+  "krillion": "Mahleb"
+ },
+ {
+  "id": "dances",
+  "prompt": "Name a dance",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Waltz",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tango",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Salsa",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ballet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hip hop",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tap",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Jazz",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Swing",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Foxtrot",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cha-cha",
+    "aliases": [
+     "Cha cha"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rumba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Samba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mambo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Merengue",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bachata",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Flamenco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Polka",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Line dancing",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Square dance",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Breakdance",
+    "aliases": [
+     "Breaking"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Disco",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Twist",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Macarena",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Moonwalk",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Charleston",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lindy Hop",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jive",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Quickstep",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Paso doble",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bolero",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hula",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Haka",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Bhangra",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kathak",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bharatanatyam",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Belly dance",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Irish dance",
+    "aliases": [
+     "Step dance"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Clogging",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Can-can",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Conga",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Limbo",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Zumba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Krumping",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Voguing",
+    "aliases": [
+     "Vogue"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Twerk",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Electric slide",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Polonaise",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mazurka",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Minuet",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Gavotte",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tarantella",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Capoeira",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kizomba",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zouk",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cumbia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lambada",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hora",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sirtaki",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Morris dance",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Maypole dance",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Butoh",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kecak",
+    "aliases": [],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Haka"
+  ],
+  "krillion": "Kecak"
+ },
+ {
+  "id": "kitchen_utensils",
+  "prompt": "Name a kitchen utensil",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Spoon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fork",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Knife",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Spatula",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Whisk",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ladle",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tongs",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Peeler",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Grater",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Colander",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Strainer",
+    "aliases": [
+     "Sieve"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rolling pin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Measuring cup",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Measuring spoon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Can opener",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bottle opener",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Corkscrew",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cutting board",
+    "aliases": [
+     "Chopping board"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pizza cutter",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Garlic press",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Potato masher",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mortar and pestle",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zester",
+    "aliases": [
+     "Microplane"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mandoline",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Salad spinner",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Funnel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Baster",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Skewer",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kitchen shears",
+    "aliases": [
+     "Scissors"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Thermometer",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mixing bowl",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pot",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Frying pan",
+    "aliases": [
+     "Pan",
+     "Skillet"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wok",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Saucepan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dutch oven",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Baking sheet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Muffin tin",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Oven mitt",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pastry brush",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pastry cutter",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Melon baller",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Apple corer",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Egg slicer",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Nutcracker",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Chopsticks",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mezzaluna",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Spider strainer",
+    "aliases": [
+     "Spider"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bench scraper",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cleaver",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chinois",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Spurtle",
+    "aliases": [],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Mezzaluna"
+  ],
+  "krillion": "Spurtle"
+ },
+ {
+  "id": "gemstones",
+  "prompt": "Name a gemstone",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Diamond",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ruby",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sapphire",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Emerald",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Amethyst",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Topaz",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Opal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pearl",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Garnet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Aquamarine",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jade",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Turquoise",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Onyx",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peridot",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Citrine",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tanzanite",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Tourmaline",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Moonstone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lapis lazuli",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Quartz",
+    "aliases": [
+     "Rose quartz"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Jasper",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Agate",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Amber",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Coral",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Obsidian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Malachite",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Alexandrite",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Spinel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Zircon",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Morganite",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tiger's eye",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bloodstone",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Carnelian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Labradorite",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kunzite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Iolite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Chrysoberyl",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Beryl",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Jet",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sunstone",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Larimar",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Benitoite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Painite",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Taaffeite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Musgravite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Red beryl",
+    "aliases": [
+     "Bixbite"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ammolite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sodalite",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Fluorite",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rhodochrosite",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Tanzanite"
+  ],
+  "krillion": "Painite"
+ },
+ {
+  "id": "trees",
+  "prompt": "Name a type of tree",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Oak",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Maple",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pine",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Birch",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Willow",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Palm",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Elm",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ash",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cedar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Spruce",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Fir",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Redwood",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sequoia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cypress",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cherry",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Apple",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Magnolia",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dogwood",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sycamore",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Poplar",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Aspen",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Beech",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Chestnut",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Walnut",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hickory",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pecan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hemlock",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Larch",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Juniper",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Yew",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Baobab",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Banyan",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Eucalyptus",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Acacia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Mahogany",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Teak",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ebony",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Olive",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Linden",
+    "aliases": [
+     "Lime tree"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hawthorn",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Holly",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rowan",
+    "aliases": [
+     "Mountain ash"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Alder",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hornbeam",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ginkgo",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Jacaranda",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mangrove",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Joshua tree",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Dragon blood tree",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Monkey puzzle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cottonwood",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Sassafras",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Catalpa",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tupelo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Wollemi pine",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Bristlecone pine",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kapok",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sweetgum",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tamarack",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Ginkgo"
+  ],
+  "krillion": "Wollemi pine"
+ },
+ {
+  "id": "insects",
+  "prompt": "Name an insect",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Ant",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bee",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Butterfly",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Moth",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fly",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mosquito",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Beetle",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ladybug",
+    "aliases": [
+     "Ladybird"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Grasshopper",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cricket",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Dragonfly",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Damselfly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cockroach",
+    "aliases": [
+     "Roach"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Termite",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Wasp",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hornet",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Firefly",
+    "aliases": [
+     "Lightning bug"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Flea",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Louse",
+    "aliases": [
+     "Lice"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Bed bug",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Cicada",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Praying mantis",
+    "aliases": [
+     "Mantis"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stick insect",
+    "aliases": [
+     "Walking stick"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Earwig",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Silverfish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Aphid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Weevil",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Locust",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Katydid",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Gnat",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Midge",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Horsefly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Bumblebee",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Yellowjacket",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Stink bug",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Scarab",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dung beetle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Stag beetle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Firebrat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Lacewing",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Mayfly",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Caddisfly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Stonefly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Scorpionfly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Thrips",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Leafhopper",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Treehopper",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Water strider",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Backswimmer",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Antlion",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Botfly",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tsetse fly",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hercules beetle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Goliath beetle",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Atlas moth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Luna moth",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cochineal",
+    "aliases": [],
+    "tier": "rare"
+   }
+  ],
+  "too_clever": [
+   "Stick insect"
+  ],
+  "krillion": "Treehopper"
+ },
+ {
+  "id": "languages",
+  "prompt": "Name a language",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "English",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Spanish",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "French",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "German",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mandarin",
+    "aliases": [
+     "Chinese"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Japanese",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Korean",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Arabic",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Russian",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Portuguese",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Italian",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Hindi",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bengali",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Urdu",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Punjabi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Turkish",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Vietnamese",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Thai",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Indonesian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Malay",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tagalog",
+    "aliases": [
+     "Filipino"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Swahili",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dutch",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Greek",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Polish",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ukrainian",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Persian",
+    "aliases": [
+     "Farsi"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hebrew",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Swedish",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Norwegian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Danish",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Finnish",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Icelandic",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hungarian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Czech",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Romanian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Bulgarian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Serbian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Croatian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Irish",
+    "aliases": [
+     "Irish Gaelic"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Welsh",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Latin",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sanskrit",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tamil",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Telugu",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Marathi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Gujarati",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kannada",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Malayalam",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cantonese",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Yoruba",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Igbo",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zulu",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Xhosa",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Amharic",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Somali",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hausa",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Quechua",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Navajo",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Basque",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Catalan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Esperanto",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Maori",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Hawaiian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tibetan",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Mongolian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Georgian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Armenian",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Albanian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Estonian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Latvian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lithuanian",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Khmer",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lao",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Burmese",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nepali",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Sinhala",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pashto",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kurdish",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Yiddish",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Afrikaans",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Inuktitut",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ainu",
+    "aliases": [],
+    "tier": "krillion"
+   }
+  ],
+  "too_clever": [
+   "Esperanto"
+  ],
+  "krillion": "Ainu"
+ },
+ {
+  "id": "currencies",
+  "prompt": "Name a currency",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Dollar",
+    "aliases": [
+     "US dollar"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Euro",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Pound",
+    "aliases": [
+     "Pound sterling"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Yen",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Yuan",
+    "aliases": [
+     "Renminbi"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rupee",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Peso",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Franc",
+    "aliases": [
+     "Swiss franc"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ruble",
+    "aliases": [
+     "Rouble"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Won",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Real",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Rand",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Krona",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Krone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lira",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dinar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dirham",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Riyal",
+    "aliases": [
+     "Rial"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Shekel",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Baht",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Ringgit",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Rupiah",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Dong",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Zloty",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Forint",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Koruna",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Leu",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Lev",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hryvnia",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lari",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Dram",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Manat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Tenge",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Som",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Somoni",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Taka",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Kyat",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Kip",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Riel",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tugrik",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Naira",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Cedi",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Shilling",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Birr",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Kwacha",
+    "aliases": [],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Kwanza",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Pula",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Loti",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lilangeni",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ariary",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ouguiya",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Dalasi",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Leone",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Bolivar",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sol",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Guarani",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Colon",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lempira",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Quetzal",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cordoba",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Balboa",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Gourde",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ngultrum",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Pa'anga",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Tala",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Vatu",
+    "aliases": [],
+    "tier": "deepcut"
+   }
+  ],
+  "too_clever": [
+   "Kwacha"
+  ],
+  "krillion": "Ngultrum"
+ },
+ {
+  "id": "bones",
+  "prompt": "Name a bone in the human body",
+  "kind": "open",
+  "answers": [
+   {
+    "answer": "Femur",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Tibia",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Fibula",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Patella",
+    "aliases": [
+     "Kneecap"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Humerus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Radius",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Ulna",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Skull",
+    "aliases": [
+     "Cranium"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Mandible",
+    "aliases": [
+     "Jawbone"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Maxilla",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Clavicle",
+    "aliases": [
+     "Collarbone"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Scapula",
+    "aliases": [
+     "Shoulder blade"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sternum",
+    "aliases": [
+     "Breastbone"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Rib",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Vertebra",
+    "aliases": [
+     "Spine"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Pelvis",
+    "aliases": [
+     "Hip bone"
+    ],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Sacrum",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Coccyx",
+    "aliases": [
+     "Tailbone"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Carpal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Metacarpal",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Phalanx",
+    "aliases": [
+     "Phalanges"
+    ],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Tarsal",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Metatarsal",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Calcaneus",
+    "aliases": [
+     "Heel bone"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Talus",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Hyoid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Stapes",
+    "aliases": [
+     "Stirrup"
+    ],
+    "tier": "tooclever"
+   },
+   {
+    "answer": "Incus",
+    "aliases": [
+     "Anvil"
+    ],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Malleus",
+    "aliases": [
+     "Hammer"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ilium",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Ischium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pubis",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Frontal bone",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Parietal bone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Temporal bone",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Occipital bone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Sphenoid",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Ethmoid",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Zygomatic bone",
+    "aliases": [
+     "Cheekbone"
+    ],
+    "tier": "rare"
+   },
+   {
+    "answer": "Nasal bone",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Lacrimal bone",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Vomer",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Palatine bone",
+    "aliases": [],
+    "tier": "schooler"
+   },
+   {
+    "answer": "Atlas",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Axis",
+    "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Scaphoid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Lunate",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Triquetrum",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Pisiform",
+    "aliases": [],
+    "tier": "krillion"
+   },
+   {
+    "answer": "Trapezium",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Trapezoid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Capitate",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Hamate",
+    "aliases": [],
+    "tier": "deepcut"
+   },
+   {
+    "answer": "Cuboid",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Navicular",
+    "aliases": [],
+    "tier": "rare"
+   },
+   {
+    "answer": "Cuneiform",
+    "aliases": [],
+    "tier": "schooler"
+   }
+  ],
+  "too_clever": [
+   "Stapes"
+  ],
+  "krillion": "Pisiform"
+ }
+]

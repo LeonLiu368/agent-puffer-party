@@ -1,0 +1,291 @@
+# Starter category bank (phase 1). Hand-written seed data, not Krillion's lists.
+# Format:
+#   @id | prompt | kind (closed/open) | too_clever=Answer | krillion=Answer
+#   then answers, comma or newline separated. "Canonical|alias|alias".
+# Closed = the list aims to be complete. Open = partial list; expect valid misses.
+
+@countries | Name a country | closed | too_clever=Liechtenstein | krillion=Nauru
+Afghanistan, Albania, Algeria, Andorra, Angola, Antigua and Barbuda, Argentina, Armenia, Australia, Austria,
+Azerbaijan, Bahamas|The Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bhutan,
+Bolivia, Bosnia and Herzegovina|Bosnia, Botswana, Brazil, Brunei, Bulgaria, Burkina Faso, Burundi,
+Cabo Verde|Cape Verde, Cambodia, Cameroon, Canada, Central African Republic, Chad, Chile, China, Colombia,
+Comoros, Republic of the Congo|Congo|Congo-Brazzaville, Democratic Republic of the Congo|DRC|DR Congo|Congo-Kinshasa,
+Costa Rica, Cote d'Ivoire|Ivory Coast, Croatia, Cuba, Cyprus, Czechia|Czech Republic, Denmark, Djibouti,
+Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia,
+Eswatini|Swaziland, Ethiopia, Fiji, Finland, France, Gabon, Gambia|The Gambia, Georgia, Germany, Ghana,
+Greece, Grenada, Guatemala, Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Hungary, Iceland, India,
+Indonesia, Iran, Iraq, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kazakhstan, Kenya, Kiribati, Kosovo,
+Kuwait, Kyrgyzstan, Laos, Latvia, Lebanon, Lesotho, Liberia, Libya, Liechtenstein, Lithuania, Luxembourg,
+Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Marshall Islands, Mauritania, Mauritius, Mexico,
+Micronesia, Moldova, Monaco, Mongolia, Montenegro, Morocco, Mozambique, Myanmar|Burma, Namibia, Nauru, Nepal,
+Netherlands|Holland, New Zealand, Nicaragua, Niger, Nigeria, North Korea, North Macedonia|Macedonia, Norway,
+Oman, Pakistan, Palau, Palestine, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal,
+Qatar, Romania, Russia, Rwanda, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Samoa,
+San Marino, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore,
+Slovakia, Slovenia, Solomon Islands, Somalia, South Africa, South Korea|Korea, South Sudan, Spain, Sri Lanka,
+Sudan, Suriname, Sweden, Switzerland, Syria, Taiwan, Tajikistan, Tanzania, Thailand, Timor-Leste|East Timor,
+Togo, Tonga, Trinidad and Tobago, Tunisia, Turkey|Turkiye, Turkmenistan, Tuvalu, Uganda, Ukraine,
+United Arab Emirates|UAE, United Kingdom|UK|Britain|Great Britain,
+United States|USA|US|America|United States of America, Uruguay, Uzbekistan, Vanuatu,
+Vatican City|Holy See|Vatican, Venezuela, Vietnam, Yemen, Zambia, Zimbabwe
+
+@us_states | Name a US state | closed | too_clever=Delaware | krillion=North Dakota
+Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii,
+Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan,
+Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York,
+North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina,
+South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, Wyoming
+
+@elements | Name a chemical element | closed | too_clever=Tungsten | krillion=Promethium
+Hydrogen, Helium, Lithium, Beryllium, Boron, Carbon, Nitrogen, Oxygen, Fluorine, Neon, Sodium, Magnesium,
+Aluminium|Aluminum, Silicon, Phosphorus, Sulfur|Sulphur, Chlorine, Argon, Potassium, Calcium, Scandium,
+Titanium, Vanadium, Chromium, Manganese, Iron, Cobalt, Nickel, Copper, Zinc, Gallium, Germanium, Arsenic,
+Selenium, Bromine, Krypton, Rubidium, Strontium, Yttrium, Zirconium, Niobium, Molybdenum, Technetium,
+Ruthenium, Rhodium, Palladium, Silver, Cadmium, Indium, Tin, Antimony, Tellurium, Iodine, Xenon,
+Caesium|Cesium, Barium, Lanthanum, Cerium, Praseodymium, Neodymium, Promethium, Samarium, Europium,
+Gadolinium, Terbium, Dysprosium, Holmium, Erbium, Thulium, Ytterbium, Lutetium, Hafnium, Tantalum,
+Tungsten|Wolfram, Rhenium, Osmium, Iridium, Platinum, Gold, Mercury, Thallium, Lead, Bismuth, Polonium,
+Astatine, Radon, Francium, Radium, Actinium, Thorium, Protactinium, Uranium, Neptunium, Plutonium, Americium,
+Curium, Berkelium, Californium, Einsteinium, Fermium, Mendelevium, Nobelium, Lawrencium, Rutherfordium,
+Dubnium, Seaborgium, Bohrium, Hassium, Meitnerium, Darmstadtium, Roentgenium, Copernicium, Nihonium,
+Flerovium, Moscovium, Livermorium, Tennessine, Oganesson
+
+@shakespeare | Name a play by Shakespeare | closed | too_clever=Titus Andronicus | krillion=The Two Noble Kinsmen
+Hamlet, Macbeth, Othello, King Lear, Romeo and Juliet, A Midsummer Night's Dream|Midsummer Night's Dream,
+The Tempest|Tempest, Twelfth Night, Much Ado About Nothing, As You Like It,
+The Merchant of Venice|Merchant of Venice, The Taming of the Shrew|Taming of the Shrew, Julius Caesar,
+Antony and Cleopatra, Coriolanus, Titus Andronicus, Timon of Athens, Troilus and Cressida, Cymbeline,
+The Winter's Tale|Winter's Tale, Pericles, The Comedy of Errors|Comedy of Errors,
+The Two Gentlemen of Verona|Two Gentlemen of Verona, Love's Labour's Lost|Love's Labor's Lost,
+The Merry Wives of Windsor|Merry Wives of Windsor, All's Well That Ends Well, Measure for Measure,
+Richard II, Richard III, King John, Henry IV Part 1|Henry IV, Henry IV Part 2, Henry V,
+Henry VI Part 1|Henry VI, Henry VI Part 2, Henry VI Part 3, Henry VIII,
+The Two Noble Kinsmen|Two Noble Kinsmen
+
+@greek_gods | Name a Greek god or goddess | open | too_clever=Hecate | krillion=Eris
+Zeus, Hera, Poseidon, Demeter, Athena|Athene, Apollo, Artemis, Ares, Aphrodite, Hephaestus|Hephaistos,
+Hermes, Hestia, Dionysus|Dionysos, Hades, Persephone, Eros, Nike, Hecate|Hekate, Pan, Helios, Selene, Eos,
+Gaia|Gaea, Uranus|Ouranos, Cronus|Kronos, Rhea, Nyx, Hypnos, Thanatos, Nemesis, Tyche, Iris, Hebe,
+Asclepius|Asklepios, Morpheus, Aeolus, Triton, Proteus, Nereus, Oceanus, Tethys, Themis, Mnemosyne,
+Hyperion, Atlas, Prometheus, Epimetheus, Eris, Phobos, Deimos, Harmonia, Priapus, Boreas, Zephyrus, Chaos,
+Erebus, Pontus, Amphitrite
+
+@fruits | Name a fruit | open | too_clever=Tomato | krillion=Jabuticaba
+Apple, Banana, Orange, Strawberry, Grape, Pineapple, Mango, Watermelon, Peach, Pear, Cherry, Plum,
+Blueberry, Raspberry, Blackberry, Lemon, Lime, Kiwi|Kiwifruit, Papaya, Coconut, Pomegranate, Grapefruit,
+Apricot, Cantaloupe, Honeydew, Fig, Date, Nectarine, Cranberry, Passion fruit, Guava, Lychee|Litchi,
+Dragon fruit|Pitaya, Persimmon, Tangerine, Clementine, Mandarin, Avocado, Tomato, Durian, Jackfruit,
+Starfruit|Carambola, Kumquat, Quince, Gooseberry, Elderberry, Mulberry, Boysenberry, Rambutan, Mangosteen,
+Feijoa, Loquat, Tamarind, Plantain, Olive, Ackee, Cherimoya, Soursop|Guanabana, Salak|Snake fruit, Yuzu,
+Physalis|Ground cherry, Currant, Huckleberry, Lingonberry, Cloudberry, Medlar, Jabuticaba, Breadfruit, Pawpaw
+
+@vegetables | Name a vegetable | open | too_clever=Romanesco | krillion=Salsify
+Carrot, Potato, Broccoli, Lettuce, Spinach, Onion, Garlic, Cucumber, Bell pepper|Pepper, Celery, Cabbage,
+Cauliflower, Corn|Maize, Pea, Green bean, Zucchini|Courgette, Eggplant|Aubergine, Kale, Asparagus,
+Beet|Beetroot, Radish, Sweet potato, Pumpkin, Squash, Brussels sprout, Artichoke, Leek, Turnip, Parsnip,
+Okra, Bok choy|Pak choi, Arugula|Rocket, Swiss chard|Chard, Collard greens, Rutabaga|Swede, Kohlrabi,
+Fennel, Endive, Radicchio, Watercress, Shallot, Scallion|Green onion|Spring onion, Yam, Cassava|Yuca, Taro,
+Jicama, Daikon, Celeriac, Salsify, Jerusalem artichoke|Sunchoke, Romanesco, Mushroom, Edamame,
+Bamboo shoot, Water chestnut, Lotus root, Fiddlehead
+
+@dog_breeds | Name a dog breed | open | too_clever=Xoloitzcuintli | krillion=Norwegian Lundehund
+Labrador Retriever|Labrador|Lab, Golden Retriever, German Shepherd, Bulldog|English Bulldog,
+French Bulldog|Frenchie, Poodle, Beagle, Rottweiler, Dachshund|Wiener dog, Yorkshire Terrier|Yorkie, Boxer,
+Siberian Husky|Husky, Great Dane, Doberman|Doberman Pinscher, Chihuahua, Pug, Shih Tzu, Border Collie,
+Corgi|Pembroke Welsh Corgi, Australian Shepherd, Cocker Spaniel, Maltese, Pomeranian, Shiba Inu,
+Bernese Mountain Dog, Saint Bernard, Greyhound, Whippet, Dalmatian, Basset Hound, Bloodhound, Chow Chow,
+Akita, Samoyed, Alaskan Malamute|Malamute, Newfoundland, Mastiff, Weimaraner, Vizsla, Pointer, Irish Setter,
+Jack Russell Terrier, Bull Terrier, Pit Bull|American Pit Bull Terrier, Staffordshire Bull Terrier,
+Schnauzer, Shetland Sheepdog|Sheltie, Collie, Cavalier King Charles Spaniel, Bichon Frise, Havanese,
+Papillon, Basenji, Afghan Hound, Borzoi, Saluki, Rhodesian Ridgeback, Great Pyrenees, Old English Sheepdog,
+Komondor, Puli, Xoloitzcuintli|Xolo, Lagotto Romagnolo, Otterhound, Norwegian Lundehund, Bedlington Terrier,
+Scottish Terrier|Scottie, West Highland White Terrier|Westie, Boston Terrier, Shar Pei, Lhasa Apso, Pekingese
+
+@mammals | Name a mammal | open | too_clever=Platypus | krillion=Solenodon
+Dog, Cat, Horse, Cow, Pig, Sheep, Goat, Lion, Tiger, Elephant, Giraffe, Zebra, Bear, Wolf, Fox, Deer,
+Rabbit, Mouse, Rat, Squirrel, Bat, Whale, Dolphin, Monkey, Gorilla, Chimpanzee, Orangutan, Kangaroo, Koala,
+Panda|Giant panda, Hippopotamus|Hippo, Rhinoceros|Rhino, Cheetah, Leopard, Jaguar, Hyena, Camel, Llama,
+Alpaca, Moose, Elk, Bison|Buffalo, Otter, Beaver, Raccoon, Skunk, Hedgehog, Porcupine, Armadillo, Sloth,
+Anteater, Platypus, Echidna, Wombat, Seal, Walrus, Sea lion, Meerkat, Mongoose, Lemur, Opossum|Possum,
+Badger, Wolverine, Mole, Shrew, Hamster, Guinea pig, Chinchilla, Capybara, Tapir, Okapi, Aardvark, Pangolin,
+Narwhal, Manatee, Dugong, Lynx, Bobcat, Cougar|Puma|Mountain lion, Ocelot, Wildebeest|Gnu, Gazelle,
+Antelope, Ibex, Yak, Ferret, Weasel, Mink, Marten, Gerbil, Jerboa, Quokka, Tasmanian devil, Numbat, Saiga,
+Fossa, Binturong, Aye-aye, Solenodon
+
+@birds | Name a bird | open | too_clever=Shoebill | krillion=Hoatzin
+Eagle, Hawk, Owl, Parrot, Penguin, Ostrich, Emu, Flamingo, Peacock|Peafowl, Pigeon, Dove, Crow, Raven,
+Robin, Sparrow, Blue jay|Jay, Cardinal, Hummingbird, Woodpecker, Swan, Duck, Goose, Chicken, Turkey,
+Pelican, Seagull|Gull, Albatross, Falcon, Vulture, Condor, Heron, Stork, Crane, Kingfisher, Toucan, Macaw,
+Cockatoo, Parakeet|Budgie|Budgerigar, Canary, Finch, Starling, Magpie, Swallow, Swift, Wren, Kiwi, Puffin,
+Cormorant, Kookaburra, Roadrunner, Quail, Pheasant, Partridge, Grouse, Ibis, Egret, Osprey, Kestrel,
+Nightingale, Lark, Mockingbird, Oriole, Warbler, Hoopoe, Hornbill, Cassowary, Rhea, Lyrebird, Bowerbird,
+Shoebill, Kakapo, Hoatzin, Potoo, Frigatebird, Booby|Blue-footed booby, Tern, Loon, Grebe
+
+@fish | Name a type of fish | open | too_clever=Blobfish | krillion=Oarfish
+Salmon, Tuna, Cod, Trout, Bass, Catfish, Goldfish, Shark, Clownfish, Swordfish, Carp, Tilapia, Halibut,
+Mackerel, Sardine, Anchovy, Herring, Haddock, Pike, Perch, Snapper|Red snapper, Grouper, Barracuda, Marlin,
+Sailfish, Eel, Stingray|Ray, Manta ray, Pufferfish|Puffer|Blowfish, Angelfish, Guppy,
+Betta|Siamese fighting fish, Koi, Piranha, Sturgeon, Sole, Flounder, Plaice, Turbot, Mahi-mahi|Dorado,
+Pollock, Hake, Whiting, Monkfish, Seahorse, Lionfish, Tang|Blue tang, Wrasse, Parrotfish, Sunfish|Mola,
+Oarfish, Anglerfish, Lamprey, Hagfish, Coelacanth, Lungfish, Arapaima, Gar, Bowfin, Walleye, Zander, Bream,
+Roach, Tench, Minnow, Smelt, Sprat, Shad, Tarpon, Bonefish, Wahoo, Triggerfish, Grunion, Goby, Blobfish,
+Stonefish, Moray eel|Moray, Neon tetra|Tetra, Molly, Platy, Danio|Zebrafish, Discus, Oscar, Cichlid
+
+@instruments | Name a musical instrument | open | too_clever=Theremin | krillion=Hurdy-gurdy
+Piano, Guitar, Violin, Drums|Drum, Flute, Trumpet, Saxophone|Sax, Cello, Clarinet, Harp, Trombone, Tuba,
+Bass guitar|Bass, Double bass|Upright bass, Viola, Oboe, Bassoon, French horn|Horn, Ukulele, Banjo, Mandolin,
+Harmonica, Accordion, Xylophone, Marimba, Vibraphone, Glockenspiel, Tambourine, Triangle, Cymbal, Bagpipes,
+Recorder, Piccolo, Organ, Harpsichord, Synthesizer, Keyboard, Sitar, Tabla, Didgeridoo, Bongos, Congas,
+Djembe, Kazoo, Ocarina, Theremin, Lute, Lyre, Zither, Dulcimer, Hurdy-gurdy, Erhu, Koto, Shamisen,
+Balalaika, Bouzouki, Steel drum|Steelpan, Cowbell, Timpani|Kettledrum, Castanets, Washboard, Melodica,
+Euphonium, Cornet, Flugelhorn, Sousaphone, Celesta, Handpan|Hang, Kalimba|Thumb piano, Mbira
+
+@sports | Name a sport | open | too_clever=Curling | krillion=Sepak takraw
+Soccer|Football|Association football, Basketball, Baseball, American football, Tennis, Golf,
+Ice hockey|Hockey, Volleyball, Cricket, Rugby, Boxing, Swimming, Cycling, Track and field|Athletics,
+Wrestling, Badminton, Table tennis|Ping pong, Skiing, Snowboarding, Surfing, Skateboarding, Gymnastics,
+Lacrosse, Field hockey, Handball, Water polo, Softball, Bowling, Archery, Fencing, Judo, Karate, Taekwondo,
+Rowing, Canoeing|Kayaking, Sailing, Polo, Curling, Bobsleigh|Bobsled, Luge, Skeleton, Figure skating,
+Speed skating, Triathlon, Darts, Snooker, Billiards|Pool, Squash, Racquetball, Pickleball,
+Rock climbing|Climbing, Equestrian|Horse riding, Mixed martial arts|MMA, Sumo, Kabaddi, Sepak takraw,
+Hurling, Gaelic football, Australian rules football|Aussie rules, Netball, Korfball, Bandy, Floorball,
+Jai alai|Pelota, Biathlon, Pentathlon, Decathlon, Ultimate frisbee|Ultimate, Disc golf, Dodgeball, Kickball,
+Bocce, Petanque, Croquet, Shooting, Weightlifting, Powerlifting, Auto racing|Motorsport, Formula One|F1
+
+@colors | Name a color | open | too_clever=Puce | krillion=Gamboge
+Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Gray|Grey, Cyan, Magenta, Turquoise,
+Teal, Navy, Maroon, Beige, Tan, Gold, Silver, Lavender, Violet, Indigo, Crimson, Scarlet, Burgundy, Coral,
+Salmon, Peach, Lime, Olive, Mint, Aqua, Ivory, Cream, Khaki, Charcoal, Mauve, Lilac, Fuchsia, Chartreuse,
+Periwinkle, Ochre, Sienna, Umber, Vermilion, Cerulean, Ultramarine, Taupe, Puce, Amber, Emerald, Sapphire,
+Ruby, Amethyst, Plum, Rust, Mustard, Sepia, Cobalt, Azure, Eggshell, Celadon, Viridian, Gamboge, Wenge,
+Heliotrope, Zaffre
+
+@headwear | Name something you wear on your head | open | too_clever=Fascinator | krillion=Kokoshnik
+Hat, Baseball cap|Cap, Helmet, Crown, Beanie, Headband, Bandana, Hood, Tiara, Turban, Hijab, Beret, Fedora,
+Cowboy hat, Top hat, Bowler hat|Derby, Sombrero, Visor, Headphones, Glasses|Eyeglasses|Spectacles,
+Sunglasses, Wig, Toupee, Veil, Bonnet, Balaclava|Ski mask, Earmuffs, Tuque|Toque, Fez, Kippah|Yarmulke,
+Mitre|Miter, Headscarf, Hairnet, Hair clip, Bobby pin, Scrunchie|Hair tie, Circlet, Diadem, Bearskin,
+Panama hat, Trilby, Pith helmet, Deerstalker, Bucket hat, Snapback, Newsboy cap, Shower cap, Swim cap,
+Mortarboard|Graduation cap, Chef's hat, Party hat, Dunce cap, Hard hat, Halo, Headdress, Kufi, Keffiyeh,
+Kokoshnik, Fascinator, Tricorn|Tricorne, Bicorne, Busby, Mantilla, Snood, Headlamp
+
+@board_games | Name a board game | open | too_clever=Go | krillion=Hive
+Monopoly, Chess, Checkers|Draughts, Scrabble, Clue|Cluedo, Risk, Battleship, Connect Four|Connect 4,
+Candy Land, Chutes and Ladders|Snakes and Ladders, Sorry!, Trivial Pursuit, Backgammon, Go,
+Catan|Settlers of Catan, Ticket to Ride, Pandemic, Carcassonne, The Game of Life|Life, Operation, Mouse Trap,
+Stratego, Othello|Reversi, Mancala, Ludo|Parcheesi, Pictionary, Taboo, Boggle, Guess Who?|Guess Who,
+Mastermind, Azul, Splendor, Codenames, Dominion, Gloomhaven, Terraforming Mars, Wingspan, Twilight Imperium,
+Agricola, Puerto Rico, Power Grid, Diplomacy, Axis & Allies|Axis and Allies, Scythe, Brass, Hive, Blokus,
+Sequence, Rummikub, Mahjong|Mahjongg, Shogi, Xiangqi|Chinese chess, Chinese checkers, Cranium
+
+@cheeses | Name a cheese | open | too_clever=Casu marzu | krillion=Stinking Bishop
+Cheddar, Mozzarella, Parmesan|Parmigiano-Reggiano, Swiss cheese|Swiss|Emmental|Emmentaler, Brie, Camembert,
+Gouda, Feta, Blue cheese, Gorgonzola, Roquefort, Stilton, Ricotta, Cottage cheese, Cream cheese, Provolone,
+Monterey Jack|Jack, Pepper Jack, Colby, American cheese, Havarti, Muenster|Munster, Gruyere, Manchego,
+Pecorino|Pecorino Romano, Halloumi, Paneer, Mascarpone, Burrata, Asiago, Fontina, Edam, Jarlsberg, Raclette,
+Comte, Taleggio, Limburger, Wensleydale, Red Leicester, Double Gloucester, Queso fresco, Cotija, Oaxaca,
+Boursin, Chevre|Goat cheese, Reblochon, Epoisses, Pont-l'Eveque, Port Salut, Tete de Moine, Casu marzu,
+Stinking Bishop, Leerdammer, Brunost|Gjetost, Kashkaval, Labneh
+
+@euro_capitals | Name a capital city in Europe | closed | too_clever=Vaduz | krillion=Chisinau
+London, Paris, Berlin, Madrid, Rome, Lisbon, Dublin, Amsterdam, Brussels, Luxembourg, Bern|Berne, Vienna,
+Prague, Warsaw, Budapest, Bratislava, Ljubljana, Zagreb, Sarajevo, Belgrade, Podgorica, Skopje, Tirana,
+Athens, Sofia, Bucharest, Chisinau, Kyiv|Kiev, Minsk, Vilnius, Riga, Tallinn, Helsinki, Stockholm, Oslo,
+Copenhagen, Reykjavik, Moscow, Valletta, Nicosia, Andorra la Vella, Monaco, San Marino, Vatican City, Vaduz,
+Pristina, Ankara, Tbilisi, Yerevan, Baku
+
+@prog_langs | Name a programming language | open | too_clever=Brainfuck | krillion=Malbolge
+Python, JavaScript|JS, Java, C, C++|C plus plus|cpp, C#|C sharp, Go|Golang, Rust, Ruby, PHP, Swift, Kotlin,
+TypeScript, R, MATLAB, Perl, Scala, Haskell, Lua, Dart, Julia, Elixir, Erlang, Clojure, Lisp|Common Lisp,
+Scheme, Racket, F#|F sharp, OCaml, Fortran, COBOL, Pascal, Delphi, Ada, Assembly, BASIC,
+Visual Basic|VB, Objective-C, Groovy, Prolog, Smalltalk, Zig, Nim, Crystal, Elm, PureScript, Idris, Agda,
+Coq|Rocq, APL, J, Forth, Tcl, Bash|Shell, PowerShell, SQL, Solidity, Brainfuck, Malbolge, Befunge, Whitespace
+
+@pasta | Name a pasta shape | open | too_clever=Orecchiette | krillion=Su filindeu
+Spaghetti, Penne, Fusilli, Farfalle|Bow tie, Macaroni|Elbow macaroni, Linguine, Fettuccine, Rigatoni,
+Lasagna|Lasagne, Ravioli, Tortellini, Orzo, Ziti, Rotini, Tagliatelle, Pappardelle, Gnocchi, Cannelloni,
+Manicotti, Conchiglie|Shells, Orecchiette, Bucatini, Capellini|Angel hair, Vermicelli, Ditalini, Gemelli,
+Campanelle, Cavatappi, Radiatore, Rotelle|Wagon wheels, Paccheri, Mafaldine, Strozzapreti, Trofie,
+Casarecce, Cavatelli, Agnolotti, Cappelletti, Tortelloni, Anelli, Stelline, Acini di pepe, Fregola, Pici,
+Lumache, Calamarata, Garganelli, Corzetti, Bigoli, Busiate, Lorighittas, Su filindeu
+
+@car_brands | Name a car brand | open | too_clever=DeLorean | krillion=Trabant
+Toyota, Honda, Ford, Chevrolet|Chevy, BMW, Mercedes-Benz|Mercedes, Audi, Volkswagen|VW, Nissan, Hyundai,
+Kia, Tesla, Subaru, Mazda, Jeep, Dodge, Ram, Chrysler, Cadillac, Buick, GMC, Lincoln, Lexus, Acura,
+Infiniti, Volvo, Porsche, Ferrari, Lamborghini, Maserati, Alfa Romeo, Fiat, Jaguar, Land Rover, Mini,
+Bentley, Rolls-Royce, Aston Martin, McLaren, Bugatti, Lotus, Peugeot, Renault, Citroen, Skoda, Seat, Opel,
+Vauxhall, Mitsubishi, Suzuki, Genesis, Polestar, Rivian, Lucid, BYD, Geely, Tata, Mahindra, Lada, Dacia,
+Koenigsegg, Pagani, Saab, Pontiac, Saturn, Oldsmobile, Plymouth, DeLorean, Studebaker, Trabant, Spyker, Rimac
+
+@herbs_spices | Name a herb or spice | open | too_clever=Asafoetida | krillion=Mahleb
+Basil, Oregano, Thyme, Rosemary, Parsley, Cilantro|Coriander, Mint, Dill, Sage, Chives, Tarragon, Bay leaf,
+Marjoram, Lemongrass, Cinnamon, Nutmeg, Clove, Ginger, Turmeric, Cumin, Paprika, Cayenne, Chili powder,
+Black pepper|Pepper, Cardamom, Saffron, Vanilla, Star anise, Anise, Fennel seed, Mustard seed, Allspice,
+Mace, Fenugreek, Sumac, Za'atar, Garam masala, Curry powder, Caraway, Celery seed, Juniper,
+Sichuan pepper|Szechuan pepper, Asafoetida|Hing, Galangal, Lovage, Borage, Chervil, Savory, Epazote,
+Grains of paradise, Annatto, Nigella, Ajwain, Long pepper, Mahleb, Amchur
+
+@dances | Name a dance | open | too_clever=Haka | krillion=Kecak
+Waltz, Tango, Salsa, Ballet, Hip hop, Tap, Jazz, Swing, Foxtrot, Cha-cha|Cha cha, Rumba, Samba, Mambo,
+Merengue, Bachata, Flamenco, Polka, Line dancing, Square dance, Breakdance|Breaking, Disco, Twist, Macarena,
+Moonwalk, Charleston, Lindy Hop, Jive, Quickstep, Paso doble, Bolero, Hula, Haka, Bhangra, Kathak,
+Bharatanatyam, Belly dance, Irish dance|Step dance, Clogging, Can-can, Conga, Limbo, Zumba, Krumping,
+Voguing|Vogue, Twerk, Electric slide, Polonaise, Mazurka, Minuet, Gavotte, Tarantella, Capoeira, Kizomba,
+Zouk, Cumbia, Lambada, Hora, Sirtaki, Morris dance, Maypole dance, Butoh, Kecak
+
+@kitchen_utensils | Name a kitchen utensil | open | too_clever=Mezzaluna | krillion=Spurtle
+Spoon, Fork, Knife, Spatula, Whisk, Ladle, Tongs, Peeler, Grater, Colander, Strainer|Sieve, Rolling pin,
+Measuring cup, Measuring spoon, Can opener, Bottle opener, Corkscrew, Cutting board|Chopping board,
+Pizza cutter, Garlic press, Potato masher, Mortar and pestle, Zester|Microplane, Mandoline, Salad spinner,
+Funnel, Baster, Skewer, Kitchen shears|Scissors, Thermometer, Mixing bowl, Pot, Frying pan|Pan|Skillet, Wok,
+Saucepan, Dutch oven, Baking sheet, Muffin tin, Oven mitt, Pastry brush, Pastry cutter, Melon baller,
+Apple corer, Egg slicer, Nutcracker, Chopsticks, Mezzaluna, Spider strainer|Spider, Bench scraper, Cleaver,
+Chinois, Spurtle
+
+@gemstones | Name a gemstone | open | too_clever=Tanzanite | krillion=Painite
+Diamond, Ruby, Sapphire, Emerald, Amethyst, Topaz, Opal, Pearl, Garnet, Aquamarine, Jade, Turquoise, Onyx,
+Peridot, Citrine, Tanzanite, Tourmaline, Moonstone, Lapis lazuli, Quartz|Rose quartz, Jasper, Agate, Amber,
+Coral, Obsidian, Malachite, Alexandrite, Spinel, Zircon, Morganite, Tiger's eye, Bloodstone, Carnelian,
+Labradorite, Kunzite, Iolite, Chrysoberyl, Beryl, Jet, Sunstone, Larimar, Benitoite, Painite, Taaffeite,
+Musgravite, Red beryl|Bixbite, Ammolite, Sodalite, Fluorite, Rhodochrosite
+
+@trees | Name a type of tree | open | too_clever=Ginkgo | krillion=Wollemi pine
+Oak, Maple, Pine, Birch, Willow, Palm, Elm, Ash, Cedar, Spruce, Fir, Redwood, Sequoia, Cypress, Cherry,
+Apple, Magnolia, Dogwood, Sycamore, Poplar, Aspen, Beech, Chestnut, Walnut, Hickory, Pecan, Hemlock, Larch,
+Juniper, Yew, Baobab, Banyan, Eucalyptus, Acacia, Mahogany, Teak, Ebony, Olive, Linden|Lime tree, Hawthorn,
+Holly, Rowan|Mountain ash, Alder, Hornbeam, Ginkgo, Jacaranda, Mangrove, Joshua tree, Dragon blood tree,
+Monkey puzzle, Cottonwood, Sassafras, Catalpa, Tupelo, Wollemi pine, Bristlecone pine, Kapok, Sweetgum, Tamarack
+
+@insects | Name an insect | open | too_clever=Stick insect | krillion=Treehopper
+Ant, Bee, Butterfly, Moth, Fly, Mosquito, Beetle, Ladybug|Ladybird, Grasshopper, Cricket, Dragonfly,
+Damselfly, Cockroach|Roach, Termite, Wasp, Hornet, Firefly|Lightning bug, Flea, Louse|Lice, Bed bug, Cicada,
+Praying mantis|Mantis, Stick insect|Walking stick, Earwig, Silverfish, Aphid, Weevil, Locust, Katydid, Gnat,
+Midge, Horsefly, Bumblebee, Yellowjacket, Stink bug, Scarab, Dung beetle, Stag beetle, Firebrat, Lacewing,
+Mayfly, Caddisfly, Stonefly, Scorpionfly, Thrips, Leafhopper, Treehopper, Water strider, Backswimmer,
+Antlion, Botfly, Tsetse fly, Hercules beetle, Goliath beetle, Atlas moth, Luna moth, Cochineal
+
+@languages | Name a language | open | too_clever=Esperanto | krillion=Ainu
+English, Spanish, French, German, Mandarin|Chinese, Japanese, Korean, Arabic, Russian, Portuguese, Italian,
+Hindi, Bengali, Urdu, Punjabi, Turkish, Vietnamese, Thai, Indonesian, Malay, Tagalog|Filipino, Swahili,
+Dutch, Greek, Polish, Ukrainian, Persian|Farsi, Hebrew, Swedish, Norwegian, Danish, Finnish, Icelandic,
+Hungarian, Czech, Romanian, Bulgarian, Serbian, Croatian, Irish|Irish Gaelic, Welsh, Latin, Sanskrit, Tamil,
+Telugu, Marathi, Gujarati, Kannada, Malayalam, Cantonese, Yoruba, Igbo, Zulu, Xhosa, Amharic, Somali, Hausa,
+Quechua, Navajo, Basque, Catalan, Esperanto, Maori, Hawaiian, Tibetan, Mongolian, Georgian, Armenian,
+Albanian, Estonian, Latvian, Lithuanian, Khmer, Lao, Burmese, Nepali, Sinhala, Pashto, Kurdish, Yiddish,
+Afrikaans, Inuktitut, Ainu
+
+@currencies | Name a currency | open | too_clever=Kwacha | krillion=Ngultrum
+Dollar|US dollar, Euro, Pound|Pound sterling, Yen, Yuan|Renminbi, Rupee, Peso, Franc|Swiss franc,
+Ruble|Rouble, Won, Real, Rand, Krona, Krone, Lira, Dinar, Dirham, Riyal|Rial, Shekel, Baht, Ringgit, Rupiah,
+Dong, Zloty, Forint, Koruna, Leu, Lev, Hryvnia, Lari, Dram, Manat, Tenge, Som, Somoni, Taka, Kyat, Kip, Riel,
+Tugrik, Naira, Cedi, Shilling, Birr, Kwacha, Kwanza, Pula, Loti, Lilangeni, Ariary, Ouguiya, Dalasi, Leone,
+Bolivar, Sol, Guarani, Colon, Lempira, Quetzal, Cordoba, Balboa, Gourde, Ngultrum, Pa'anga, Tala, Vatu
+
+@bones | Name a bone in the human body | open | too_clever=Stapes | krillion=Pisiform
+Femur, Tibia, Fibula, Patella|Kneecap, Humerus, Radius, Ulna, Skull|Cranium, Mandible|Jawbone, Maxilla,
+Clavicle|Collarbone, Scapula|Shoulder blade, Sternum|Breastbone, Rib, Vertebra|Spine, Pelvis|Hip bone,
+Sacrum, Coccyx|Tailbone, Carpal, Metacarpal, Phalanx|Phalanges, Tarsal, Metatarsal, Calcaneus|Heel bone,
+Talus, Hyoid, Stapes|Stirrup, Incus|Anvil, Malleus|Hammer, Ilium, Ischium, Pubis, Frontal bone,
+Parietal bone, Temporal bone, Occipital bone, Sphenoid, Ethmoid, Zygomatic bone|Cheekbone, Nasal bone,
+Lacrimal bone, Vomer, Palatine bone, Atlas, Axis, Scaphoid, Lunate, Triquetrum, Pisiform, Trapezium,
+Trapezoid, Capitate, Hamate, Cuboid, Navicular, Cuneiform

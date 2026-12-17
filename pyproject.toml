@@ -1,0 +1,20 @@
+[project]
+name = "puffer-party-bench"
+version = "0.1.0"
+description = "Benchmark AI agents on Puffer Party (Krillion's multiplayer category game)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+tiers = ["wordfreq>=3.0"]
+dev = ["pytest>=8", "wordfreq>=3.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["puffer_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

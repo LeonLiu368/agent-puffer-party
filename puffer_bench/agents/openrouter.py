@@ -1,0 +1,182 @@
+"""OpenRouter adapter: one client for every model.
+
+Uses OpenRouter's OpenAI-compatible chat completions endpoint. The API key
+is read from the OPENROUTER_API_KEY environment variable and is never logged.
+
+Virtual time for one attempt = base_ms + ms_per_token * completion tokens
+(reasoning tokens are part of completion tokens). Retries after rate limits
+or server errors are not charged to the agent; they are counted in usage.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass, field
+from typing import Callable
+
+from .base import Action, Agent, Observation
+
+URL = "https://openrouter.ai/api/v1/chat/completions"
+MAX_ANSWER_CHARS = 60
+RETRY_STATUS = {408, 429, 500, 502, 503, 504}
+
+SYSTEM_PROMPT = """You are playing Puffer Party, a fast party word game.
+Rules:
+- You hold the puffer. Name ONE answer that fits the category.
+- Answers already used for this question are not allowed.
+- A wrong answer is rejected and you can try again, but time keeps running.
+- A hidden fuse (10-30 seconds) is shared by the room. If it pops while you hold the puffer, you lose a heart.
+- Rarer valid answers fill your meter faster. A full meter gives you an extra heart.
+- Thinking takes time. Be quick.
+Reply with only your answer: a word or short name. No explanation, no punctuation."""
+
+# transport(url, headers, body) -> (status_code, parsed_json_or_None)
+Transport = Callable[[str, dict, dict], "tuple[int, dict | None]"]
+
+
+class AdapterError(RuntimeError):
+    """The API could not be reached after all retries. Not the agent's fault."""
+
+
+def urllib_transport(url: str, headers: dict, body: dict, timeout: float = 60.0) -> tuple[int, dict | None]:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, json.loads(resp.read().decode())
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode())
+        except Exception:
+            return e.code, None
+
+
+def parse_answer(text: str) -> str:
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if line:
+            break
+    else:
+        return ""
+    line = re.sub(r"^(final answer|answer)\s*[:\-]\s*", "", line, flags=re.I)
+    line = line.strip().strip("\"'`*").strip()
+    line = line.rstrip(".!")
+    return line[:MAX_ANSWER_CHARS]
+
+
+def build_user_message(obs: Observation) -> str:
+    used = ", ".join(obs.used_answers) if obs.used_answers else "(none yet)"
+    lines = [
+        f"Category: {obs.category}",
+        f"Already used (not allowed): {used}",
+        f"Your hearts: {obs.my_hearts}. Your meter: {obs.my_meter}/{obs.meter_target}.",
+        f"You have held the puffer for {obs.held_for_ms / 1000:.1f} s.",
+    ]
+    if obs.last_reject:
+        why = "already used" if obs.last_reject_reason == "repeat" else "not accepted"
+        lines.append(f"Your last answer \"{obs.last_reject}\" was {why}. Try a different one.")
+    alive = sum(1 for p in obs.players if p.alive)
+    lines.append(f"Players still in: {alive}.")
+    return "\n".join(lines)
+
+
+@dataclass
+class OpenRouterAgent(Agent):
+    model: str                                  # OpenRouter model ID, e.g. "<provider>/<model>"
+    label: str | None = None                    # name on the leaderboard (default: model ID)
+    provider_order: list[str] | None = None     # pin providers, e.g. ["anthropic"]
+    allow_fallbacks: bool = False
+    temperature: float = 0.7
+    max_tokens: int = 64
+    reasoning: dict | None = None               # passed through, e.g. {"effort": "low"}
+    base_ms: float = 400.0                      # fixed cost per call
+    ms_per_token: float = 20.0                  # 50 output tokens per second
+    max_retries: int = 4
+    backoff_s: float = 1.0
+    api_key: str | None = None
+    transport: Transport | None = None
+    sleep: Callable[[float], None] = time.sleep
+    simulated_time: bool = True                 # elapsed_ms is the token-based time model
+    _stats: dict = field(default_factory=dict, repr=False)
+
+    @property
+    def name(self) -> str:  # type: ignore[override]
+        return self.label or self.model
+
+    def _headers(self) -> dict:
+        key = self.api_key or os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            raise AdapterError("OPENROUTER_API_KEY is not set")
+        return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+    def request_body(self, obs: Observation) -> dict:
+        body: dict = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": build_user_message(obs)},
+            ],
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
+            "usage": {"include": True},
+        }
+        if self.provider_order:
+            body["provider"] = {"order": list(self.provider_order), "allow_fallbacks": self.allow_fallbacks}
+        if self.reasoning is not None:
+            body["reasoning"] = self.reasoning
+        return body
+
+    def act(self, obs: Observation) -> Action:
+        body = self.request_body(obs)
+        headers = self._headers()
+        send = self.transport or urllib_transport
+        retries = 0
+        last = ""
+        while True:
+            try:
+                status, data = send(URL, headers, body)
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                status, data, last = -1, None, f"network: {type(e).__name__}"
+            if status == 200 and data and data.get("choices"):
+                break
+            if status != -1:
+                last = f"http {status}: {(data or {}).get('error', {}).get('message', '')}"[:200]
+            if status not in RETRY_STATUS and status != -1:
+                raise AdapterError(f"{self.model}: {last}")
+            if retries >= self.max_retries:
+                raise AdapterError(f"{self.model}: gave up after {retries} retries ({last})")
+            retries += 1
+            self.sleep(self.backoff_s * 2 ** (retries - 1))
+
+        msg = data["choices"][0].get("message") or {}
+        text = msg.get("content") or ""
+        usage = data.get("usage") or {}
+        out_tokens = usage.get("completion_tokens")
+        if out_tokens is None:
+            out_tokens = max(1, len(text) // 4)
+        reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0
+        elapsed = self.base_ms + self.ms_per_token * out_tokens
+        return Action(
+            answer=parse_answer(text),
+            elapsed_ms=elapsed,
+            usage={
+                "model": data.get("model", self.model),
+                "provider": data.get("provider"),
+                "prompt_tokens": usage.get("prompt_tokens"),
+                "completion_tokens": out_tokens,
+                "reasoning_tokens": reasoning_tokens,
+                "cost_usd": usage.get("cost"),
+                "retries": retries,
+                "raw_text": text[:200],
+            },
+        )
+
+
+def parse_spec(spec: str) -> OpenRouterAgent:
+    """'openrouter:<model>[@provider1,provider2]' -> agent."""
+    rest = spec.split(":", 1)[1]
+    model, _, prov = rest.partition("@")
+    return OpenRouterAgent(model=model, provider_order=prov.split(",") if prov else None)

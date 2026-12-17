@@ -1,0 +1,104 @@
+import pytest
+
+from puffer_bench.agents.base import Observation, PlayerView
+from puffer_bench.agents.openrouter import (AdapterError, OpenRouterAgent, URL, parse_answer,
+                                            parse_spec)
+
+
+def obs(**kw):
+    base = dict(category="Name a fish", category_id="fish", used_answers=["Salmon"], my_seat=0,
+                my_hearts=2, my_meter=40, meter_target=600, held_for_ms=1200.0,
+                last_reject="tunna", last_reject_reason="invalid", attempts_this_turn=1,
+                players=[PlayerView(0, "me", 2, True), PlayerView(1, "bot", 1, True)])
+    base.update(kw)
+    return Observation(**base)
+
+
+def ok_response(text="Pufferfish", completion=12, reasoning=0, cost=0.0001):
+    return 200, {
+        "model": "test/model", "provider": "TestProvider",
+        "choices": [{"message": {"role": "assistant", "content": text}}],
+        "usage": {"prompt_tokens": 150, "completion_tokens": completion, "cost": cost,
+                  "completion_tokens_details": {"reasoning_tokens": reasoning}},
+    }
+
+
+class FakeTransport:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def __call__(self, url, headers, body):
+        self.calls.append((url, headers, body))
+        return self.responses.pop(0)
+
+
+def agent(transport, **kw):
+    return OpenRouterAgent(model="test/model", api_key="sk-test", transport=transport,
+                           sleep=lambda s: None, **kw)
+
+
+def test_request_shape_and_provider_pin():
+    t = FakeTransport([ok_response()])
+    a = agent(t, provider_order=["anthropic"], reasoning={"effort": "low"})
+    act = a.act(obs())
+    url, headers, body = t.calls[0]
+    assert url == URL
+    assert headers["Authorization"] == "Bearer sk-test"
+    assert body["model"] == "test/model"
+    assert body["provider"] == {"order": ["anthropic"], "allow_fallbacks": False}
+    assert body["reasoning"] == {"effort": "low"}
+    assert body["usage"] == {"include": True}
+    user = body["messages"][1]["content"]
+    assert "Name a fish" in user and "Salmon" in user and "tunna" in user
+    assert "fuse" not in user.lower()      # no hidden information leaks
+    assert act.answer == "Pufferfish"
+
+
+def test_virtual_time_and_usage():
+    t = FakeTransport([ok_response(completion=50, reasoning=30, cost=0.002)])
+    act = agent(t, base_ms=400, ms_per_token=20).act(obs())
+    assert act.elapsed_ms == 400 + 20 * 50
+    assert act.usage["reasoning_tokens"] == 30
+    assert act.usage["cost_usd"] == 0.002
+    assert act.usage["provider"] == "TestProvider"
+
+
+def test_retries_then_success_not_charged():
+    t = FakeTransport([(429, {"error": {"message": "rate"}}), (503, None), ok_response()])
+    act = agent(t).act(obs())
+    assert act.usage["retries"] == 2
+    assert act.elapsed_ms == 400 + 20 * 12
+
+
+def test_gives_up_after_retries():
+    t = FakeTransport([(503, None)] * 10)
+    with pytest.raises(AdapterError):
+        agent(t, max_retries=2).act(obs())
+
+
+def test_bad_request_is_not_retried():
+    t = FakeTransport([(400, {"error": {"message": "bad model"}})])
+    with pytest.raises(AdapterError):
+        agent(t).act(obs())
+    assert len(t.calls) == 1
+
+
+def test_missing_key(monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    a = OpenRouterAgent(model="x/y", transport=FakeTransport([ok_response()]))
+    with pytest.raises(AdapterError):
+        a.act(obs())
+
+
+def test_parse_answer():
+    assert parse_answer("Answer: Pufferfish.") == "Pufferfish"
+    assert parse_answer('"Koi"\nbecause it is a fish') == "Koi"
+    assert parse_answer("") == ""
+
+
+def test_parse_spec():
+    a = parse_spec("openrouter:anthropic/some-model@anthropic,amazon-bedrock")
+    assert a.model == "anthropic/some-model"
+    assert a.provider_order == ["anthropic", "amazon-bedrock"]
+    assert parse_spec("openrouter:meta/x:free").model == "meta/x:free"

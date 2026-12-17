@@ -1,0 +1,180 @@
+"""Run matches and report metrics.
+
+    python -m puffer_bench.runner --players bot:plankton bot:deep bot:plankton \
+        --games 100 --seed 1 --out runs/demo
+
+Player specs:
+    bot:plankton | bot:deep
+    openrouter:<model id>[@provider1,provider2]   (needs OPENROUTER_API_KEY)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from .agents.base import Agent
+from .agents.bots import make_bot
+from .agents.openrouter import parse_spec
+from .categories import DEFAULT_BANK, Category, load_bank
+from .rules import Settings
+from .simulator import Game, GameResult
+from .swap import make_policy
+
+
+def make_agent(spec: str, bank: dict[str, Category]) -> Agent:
+    if spec.startswith("bot:"):
+        return make_bot(spec[4:], bank)
+    if spec.startswith("openrouter:"):
+        return parse_spec(spec)
+    raise ValueError(f"unknown player spec {spec!r}")
+
+
+def run_games(specs: list[str], categories: list[Category], games: int, seed: int,
+              swap: str = "pool_or_pops", settings: Settings | None = None) -> list[GameResult]:
+    bank = {c.id: c for c in categories}
+    master = random.Random(seed)
+    results = []
+    for _ in range(games):
+        game_seed = master.randrange(2**31)
+        order = list(specs)
+        random.Random(game_seed).shuffle(order)          # fair seats
+        agents = [make_agent(s, bank) for s in order]    # fresh agents each game
+        results.append(Game(agents, categories, game_seed, make_policy(swap), settings).play())
+    return results
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def pct(xs: list[float], q: float) -> float:
+    if not xs:
+        return float("nan")
+    xs = sorted(xs)
+    i = min(len(xs) - 1, max(0, math.ceil(q * len(xs)) - 1))
+    return xs[i]
+
+
+def summarize(results: list[GameResult]) -> dict[str, dict]:
+    acc: dict[str, dict] = defaultdict(lambda: defaultdict(float))
+    turn_ms: dict[str, list[float]] = defaultdict(list)
+    for r in results:
+        if r.status == "aborted":
+            continue
+        n = len(r.places)
+        for seat, name in r.names.items():
+            a = acc[name]
+            a["seats"] += 1
+            a["wins"] += 1 if r.places[seat] == 1 else 0
+            a["place_norm"] += (r.places[seat] - 1) / (n - 1)
+        for e in r.events:
+            if "seat" not in e:
+                continue
+            a = acc[r.names[e["seat"]]]
+            if e["event"] == "attempt":
+                a["attempts"] += 1
+                a[e["result"]] += 1
+                if e["result"] == "valid":
+                    a["points"] += e["points"]
+                    a["hearts_gained"] += 1 if e["heart_gained"] else 0
+                cost = (e.get("usage") or {}).get("cost_usd")
+                if cost:
+                    a["cost_usd"] += cost
+            elif e["event"] == "turn_end":
+                a["turns"] += 1
+                a["pops"] += 1 if e["outcome"] == "pop" else 0
+                turn_ms[r.names[e["seat"]]].append(e["held_ms"])
+    out = {}
+    for name, a in acc.items():
+        seats, turns, valid = a["seats"], max(1, a["turns"]), a["valid"]
+        lo, hi = wilson(int(a["wins"]), int(seats))
+        answered = a["valid"] + a["invalid"] + a["repeat"]
+        out[name] = {
+            "games": int(seats),
+            "win_rate": a["wins"] / seats if seats else 0.0,
+            "win_rate_ci95": [round(lo, 3), round(hi, 3)],
+            "avg_place_norm": a["place_norm"] / seats if seats else 0.0,
+            "valid_rate": valid / answered if answered else 0.0,
+            "repeats_per_100_turns": 100 * a["repeat"] / turns,
+            "pops_per_100_turns": 100 * a["pops"] / turns,
+            "meter_rate": a["points"] / valid if valid else 0.0,
+            "hearts_earned_per_game": a["hearts_gained"] / seats if seats else 0.0,
+            "turn_ms_p50": pct(turn_ms[name], 0.5),
+            "turn_ms_p95": pct(turn_ms[name], 0.95),
+            "cost_usd_per_game": a["cost_usd"] / seats if seats else 0.0,
+        }
+    return out
+
+
+def print_table(summary: dict[str, dict], results: list[GameResult]) -> None:
+    done = sum(r.status == "done" for r in results)
+    print(f"\n{len(results)} games ({done} done, "
+          f"{sum(r.status == 'aborted' for r in results)} aborted, "
+          f"{sum(r.status == 'max_turns' for r in results)} hit max turns)\n")
+    cols = [("agent", 22), ("games", 6), ("win%", 6), ("win 95% CI", 12), ("place", 6), ("valid%", 7),
+            ("rep/100", 8), ("pop/100", 8), ("meter", 6), ("hearts+", 8), ("turn p50", 9), ("$/game", 7)]
+    print(" ".join(h.ljust(w) for h, w in cols))
+    for name, m in sorted(summary.items(), key=lambda kv: -kv[1]["win_rate"]):
+        row = [name[:21], m["games"], f"{100 * m['win_rate']:.1f}",
+               f"{100 * m['win_rate_ci95'][0]:.0f}-{100 * m['win_rate_ci95'][1]:.0f}",
+               f"{m['avg_place_norm']:.2f}", f"{100 * m['valid_rate']:.1f}",
+               f"{m['repeats_per_100_turns']:.1f}", f"{m['pops_per_100_turns']:.1f}",
+               f"{m['meter_rate']:.0f}", f"{m['hearts_earned_per_game']:.2f}",
+               f"{m['turn_ms_p50'] / 1000:.1f}s", f"{m['cost_usd_per_game']:.4f}"]
+        print(" ".join(str(v).ljust(w) for v, (_, w) in zip(row, cols)))
+    print("\nplace: 0 = always first, 1 = always last. meter: points per valid answer.")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--players", nargs="+", required=True)
+    ap.add_argument("--games", type=int, default=100)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--swap", default="pool_or_pops", help="always | never | pool:F | pops:N | random:P | pool_or_pops:F:N")
+    ap.add_argument("--timing", default="virtual", choices=["virtual", "wall"])
+    ap.add_argument("--max-turns", type=int, default=Settings.max_turns,
+                    help="end a game after this many turns; places then go by hearts, then meter")
+    ap.add_argument("--bank", default=str(DEFAULT_BANK))
+    ap.add_argument("--out", default=None, help="folder for events.jsonl + summary.json")
+    ap.add_argument("--check-replay", action="store_true", help="play every game twice and compare logs")
+    args = ap.parse_args(argv)
+
+    cats = load_bank(args.bank)
+    settings = Settings(timing=args.timing, max_turns=args.max_turns)
+    results = run_games(args.players, cats, args.games, args.seed, args.swap, settings)
+    summary = summarize(results)
+    print_table(summary, results)
+
+    if args.check_replay:
+        again = run_games(args.players, cats, args.games, args.seed, args.swap, settings)
+        same = all(a.events == b.events for a, b in zip(results, again))
+        print(f"\nreplay check: {'PASS, all games identical' if same else 'FAIL, logs differ'}")
+        if not same:
+            sys.exit(1)
+
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        with (out / "events.jsonl").open("w") as f:
+            for r in results:
+                for e in r.events:
+                    f.write(json.dumps({"game_seed": r.seed, **e}) + "\n")
+        (out / "summary.json").write_text(json.dumps({
+            "config": vars(args), "games": len(results), "agents": summary}, indent=2))
+        print(f"\nwrote {out / 'events.jsonl'} and {out / 'summary.json'}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,216 @@
+"""The Puffer Party game loop.
+
+One shared hidden fuse. The holder answers; a valid new answer passes the
+puffer to the next seat, who inherits the time left (at least min_turn_ms).
+A wrong answer only costs time. If the fuse runs out, the holder loses a
+heart, a new random fuse starts, and the swap policy may change the category.
+Last player with hearts wins. Every game is set by its seed.
+"""
+from __future__ import annotations
+
+import random
+import time
+from dataclasses import dataclass, field
+
+from .agents.base import Action, Agent, Observation, PlayerView
+from .agents.openrouter import AdapterError
+from .categories import Category
+from .rules import TIER_POINTS, Settings
+from .swap import SwapPolicy, SwapState
+
+
+@dataclass
+class Player:
+    seat: int
+    agent: Agent
+    hearts: int
+    meter: int = 0
+    place: int | None = None
+
+    @property
+    def alive(self) -> bool:
+        return self.hearts > 0
+
+
+@dataclass
+class GameResult:
+    seed: int
+    status: str                      # "done", "aborted" (API failure) or "max_turns"
+    places: dict[int, int]           # seat -> finish place (1 = winner)
+    names: dict[int, str]
+    events: list[dict] = field(default_factory=list)
+    error: str | None = None
+
+
+class Game:
+    def __init__(self, agents: list[Agent], categories: list[Category], seed: int,
+                 swap: SwapPolicy, settings: Settings | None = None):
+        if len(agents) < 2:
+            raise ValueError("need at least 2 players")
+        self.s = settings or Settings()
+        self.rng = random.Random(seed)
+        self.seed = seed
+        self.swap = swap
+        self.players = [Player(i, a, self.s.lives) for i, a in enumerate(agents)]
+        self.all_categories = list(categories)
+        self.queue = list(categories)
+        self.rng.shuffle(self.queue)
+        self.events: list[dict] = []
+        self.clock_ms = 0.0
+        for p in self.players:
+            p.agent.reset(p.seat, random.Random(self.rng.random()))
+
+    # ---- helpers -------------------------------------------------------
+    def _log(self, kind: str, **kw) -> None:
+        self.events.append({"t_ms": round(self.clock_ms, 1), "event": kind, **kw})
+
+    def _new_fuse(self) -> float:
+        return self.rng.uniform(self.s.fuse_min_ms, self.s.fuse_max_ms)
+
+    def _next_alive(self, seat: int) -> int:
+        n = len(self.players)
+        for k in range(1, n + 1):
+            p = self.players[(seat + k) % n]
+            if p.alive:
+                return p.seat
+        return seat
+
+    def _alive(self) -> list[Player]:
+        return [p for p in self.players if p.alive]
+
+    def _next_category(self, current: Category | None = None) -> Category:
+        if not self.queue:   # every category used once this game: start over
+            self.queue = ([c for c in self.all_categories if c is not current]
+                          or list(self.all_categories))
+            self.rng.shuffle(self.queue)
+            self._log("bank_recycled")
+        return self.queue.pop()
+
+    def _view(self, p: Player, cat: Category, used: list[str], held: float,
+              reject: tuple[str, str] | None, attempts: int) -> Observation:
+        return Observation(
+            category=cat.prompt, category_id=cat.id, used_answers=list(used),
+            my_seat=p.seat, my_hearts=p.hearts, my_meter=p.meter,
+            meter_target=self.s.meter_target, held_for_ms=held,
+            last_reject=reject[0] if reject else None,
+            last_reject_reason=reject[1] if reject else None,
+            attempts_this_turn=attempts,
+            players=[PlayerView(q.seat, q.agent.name, q.hearts, q.alive) for q in self.players],
+        )
+
+    def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float]:
+        t0 = time.perf_counter()
+        act = agent.act(obs)
+        wall = (time.perf_counter() - t0) * 1000
+        if self.s.timing == "virtual":
+            spent = act.elapsed_ms
+        else:  # wall clock: real time, plus the bot's own time model if it has one
+            spent = wall + (act.elapsed_ms if agent.simulated_time else 0.0)
+        return act, max(self.s.attempt_floor_ms, spent)
+
+    # ---- main loop -----------------------------------------------------
+    def play(self) -> GameResult:
+        names = {p.seat: p.agent.name for p in self.players}
+        cat = self._next_category()
+        used: list[str] = []
+        pops_on_cat = 0
+        fuse = self._new_fuse()
+        holder = self.rng.choice(self.players).seat
+        self._log("game_start", seed=self.seed, players=names, category=cat.id)
+        turns = 0
+        status, error = "done", None
+
+        while len(self._alive()) > 1:
+            turns += 1
+            if turns > self.s.max_turns:
+                status = "max_turns"
+                break
+            p = self.players[holder]
+            if fuse < self.s.min_turn_ms:
+                fuse = float(self.s.min_turn_ms)
+            held, attempts, reject = 0.0, 0, None
+            passed = False
+            while attempts < self.s.max_attempts_per_turn:
+                obs = self._view(p, cat, used, held, reject, attempts)
+                try:
+                    act, spent = self._timed_act(p.agent, obs)
+                except AdapterError as e:
+                    status, error = "aborted", str(e)
+                    break
+                attempts += 1
+                if spent >= fuse:          # the puffer pops before the answer lands
+                    self.clock_ms += fuse
+                    held += fuse
+                    fuse = 0.0
+                    self._log("attempt", seat=p.seat, text=act.answer, result="too_late",
+                              spent_ms=round(spent, 1), usage=act.usage)
+                    break
+                fuse -= spent
+                held += spent
+                self.clock_ms += spent
+                m = cat.validator.check(act.answer) if act.answer else None
+                if m is None or m.canonical is None:
+                    reject = (act.answer, "invalid")
+                    self._log("attempt", seat=p.seat, text=act.answer, result="invalid",
+                              spent_ms=round(spent, 1), usage=act.usage)
+                    continue
+                if m.canonical in used:
+                    reject = (act.answer, "repeat")
+                    self._log("attempt", seat=p.seat, text=act.answer, result="repeat",
+                              canonical=m.canonical, spent_ms=round(spent, 1), usage=act.usage)
+                    continue
+                # valid new answer
+                tier = cat.tier(m.canonical)
+                pts = TIER_POINTS[tier]
+                used.append(m.canonical)
+                p.meter += pts
+                gained = False
+                if p.meter >= self.s.meter_target:
+                    if p.hearts < self.s.max_lives:
+                        p.hearts += 1
+                        gained = True
+                    p.meter = p.meter - self.s.meter_target if self.s.meter_overflow_carries else 0
+                self._log("attempt", seat=p.seat, text=act.answer, result="valid",
+                          canonical=m.canonical, match=m.kind, tier=tier, points=pts,
+                          meter=p.meter, heart_gained=gained, hearts=p.hearts,
+                          spent_ms=round(spent, 1), usage=act.usage)
+                passed = True
+                break
+            if status == "aborted":
+                break
+            self._log("turn_end", seat=p.seat, outcome="pass" if passed else "pop",
+                      held_ms=round(held, 1), attempts=attempts)
+            if passed:
+                holder = self._next_alive(p.seat)
+                continue
+            if attempts >= self.s.max_attempts_per_turn and fuse > 0:
+                self.clock_ms += fuse   # stuck agent: let the fuse run out
+                fuse = 0.0
+            # pop
+            p.hearts -= 1
+            pops_on_cat += 1
+            self._log("pop", seat=p.seat, hearts=p.hearts, category=cat.id)
+            if not p.alive:
+                p.place = len(self._alive()) + 1
+                self._log("out", seat=p.seat, place=p.place)
+            if len(self._alive()) <= 1:
+                break
+            swap_state = SwapState(pops_on_cat, len(used), len(cat.answers))
+            if self.swap.decide(swap_state, self.rng):
+                cat = self._next_category(cat)
+                used, pops_on_cat = [], 0
+                self._log("category", category=cat.id)
+            fuse = self._new_fuse()
+            holder = p.seat if (self.s.start_after_pop == "same" and p.alive) else self._next_alive(p.seat)
+
+        alive = self._alive()
+        if status == "done" and len(alive) == 1:
+            alive[0].place = 1
+        else:  # unfinished: rank the rest by hearts, then meter
+            rest = sorted((q for q in self.players if q.place is None),
+                          key=lambda q: (-q.hearts, -q.meter))
+            for i, q in enumerate(rest, start=1):
+                q.place = i
+        places = {q.seat: q.place for q in self.players}
+        self._log("game_end", status=status, places=places, error=error)
+        return GameResult(self.seed, status, places, names, self.events, error)
