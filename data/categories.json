@@ -7,7 +7,7 @@
    {
     "answer": "Afghanistan",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Albania",
@@ -37,12 +37,12 @@
    {
     "answer": "Argentina",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Armenia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Australia",
@@ -52,7 +52,7 @@
    {
     "answer": "Austria",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Azerbaijan",
@@ -79,7 +79,7 @@
    {
     "answer": "Barbados",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Belarus",
@@ -89,7 +89,7 @@
    {
     "answer": "Belgium",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Belize",
@@ -109,19 +109,19 @@
    {
     "answer": "Bolivia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bosnia and Herzegovina",
     "aliases": [
      "Bosnia"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Botswana",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Brazil",
@@ -136,7 +136,7 @@
    {
     "answer": "Bulgaria",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Burkina Faso",
@@ -163,7 +163,7 @@
    {
     "answer": "Cameroon",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Canada",
@@ -178,12 +178,12 @@
    {
     "answer": "Chad",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Chile",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "China",
@@ -193,7 +193,7 @@
    {
     "answer": "Colombia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Comoros",
@@ -215,7 +215,7 @@
      "DR Congo",
      "Congo-Kinshasa"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Costa Rica",
@@ -227,7 +227,7 @@
     "aliases": [
      "Ivory Coast"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Croatia",
@@ -237,7 +237,7 @@
    {
     "answer": "Cuba",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cyprus",
@@ -254,7 +254,7 @@
    {
     "answer": "Denmark",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Djibouti",
@@ -279,12 +279,12 @@
    {
     "answer": "Egypt",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "El Salvador",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Equatorial Guinea",
@@ -299,7 +299,7 @@
    {
     "answer": "Estonia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Eswatini",
@@ -311,7 +311,7 @@
    {
     "answer": "Ethiopia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fiji",
@@ -321,7 +321,7 @@
    {
     "answer": "Finland",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "France",
@@ -358,7 +358,7 @@
    {
     "answer": "Greece",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Grenada",
@@ -368,7 +368,7 @@
    {
     "answer": "Guatemala",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Guinea",
@@ -403,7 +403,7 @@
    {
     "answer": "Iceland",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "India",
@@ -413,12 +413,12 @@
    {
     "answer": "Indonesia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Iran",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Iraq",
@@ -428,12 +428,12 @@
    {
     "answer": "Ireland",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Israel",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Italy",
@@ -443,7 +443,7 @@
    {
     "answer": "Jamaica",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Japan",
@@ -458,12 +458,12 @@
    {
     "answer": "Kazakhstan",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Kenya",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Kiribati",
@@ -548,12 +548,12 @@
    {
     "answer": "Maldives",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Mali",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Malta",
@@ -647,7 +647,7 @@
    {
     "answer": "New Zealand",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Nicaragua",
@@ -704,7 +704,7 @@
    {
     "answer": "Panama",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Papua New Guinea",
@@ -749,7 +749,7 @@
    {
     "answer": "Russia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rwanda",
@@ -814,7 +814,7 @@
    {
     "answer": "Singapore",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Slovakia",
@@ -839,14 +839,14 @@
    {
     "answer": "South Africa",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "South Korea",
     "aliases": [
      "Korea"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "South Sudan",
@@ -856,7 +856,7 @@
    {
     "answer": "Spain",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sri Lanka",
@@ -866,7 +866,7 @@
    {
     "answer": "Sudan",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Suriname",
@@ -891,7 +891,7 @@
    {
     "answer": "Taiwan",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tajikistan",
@@ -1050,7 +1050,7 @@
    {
     "answer": "Alabama",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Alaska",
@@ -1060,7 +1060,7 @@
    {
     "answer": "Arizona",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Arkansas",
@@ -1075,7 +1075,7 @@
    {
     "answer": "Colorado",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Connecticut",
@@ -1095,7 +1095,7 @@
    {
     "answer": "Georgia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hawaii",
@@ -1110,12 +1110,12 @@
    {
     "answer": "Illinois",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Indiana",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Iowa",
@@ -1125,17 +1125,17 @@
    {
     "answer": "Kansas",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Kentucky",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Louisiana",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Maine",
@@ -1150,17 +1150,17 @@
    {
     "answer": "Massachusetts",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Michigan",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Minnesota",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mississippi",
@@ -1170,7 +1170,7 @@
    {
     "answer": "Missouri",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Montana",
@@ -1185,7 +1185,7 @@
    {
     "answer": "Nevada",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "New Hampshire",
@@ -1195,7 +1195,7 @@
    {
     "answer": "New Jersey",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "New Mexico",
@@ -1210,7 +1210,7 @@
    {
     "answer": "North Carolina",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "North Dakota",
@@ -1220,22 +1220,22 @@
    {
     "answer": "Ohio",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Oklahoma",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Oregon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pennsylvania",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rhode Island",
@@ -1250,12 +1250,12 @@
    {
     "answer": "South Dakota",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tennessee",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Texas",
@@ -1265,7 +1265,7 @@
    {
     "answer": "Utah",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Vermont",
@@ -1275,12 +1275,12 @@
    {
     "answer": "Virginia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Washington",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "West Virginia",
@@ -1290,7 +1290,7 @@
    {
     "answer": "Wisconsin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Wyoming",
@@ -1321,7 +1321,7 @@
    {
     "answer": "Lithium",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Beryllium",
@@ -1341,7 +1341,7 @@
    {
     "answer": "Nitrogen",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Oxygen",
@@ -1356,24 +1356,24 @@
    {
     "answer": "Neon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sodium",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Magnesium",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Aluminium",
     "aliases": [
      "Aluminum"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Silicon",
@@ -1395,7 +1395,7 @@
    {
     "answer": "Chlorine",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Argon",
@@ -1410,7 +1410,7 @@
    {
     "answer": "Calcium",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Scandium",
@@ -1430,7 +1430,7 @@
    {
     "answer": "Chromium",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Manganese",
@@ -1445,7 +1445,7 @@
    {
     "answer": "Cobalt",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Nickel",
@@ -1455,7 +1455,7 @@
    {
     "answer": "Copper",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Zinc",
@@ -1545,7 +1545,7 @@
    {
     "answer": "Silver",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cadmium",
@@ -1560,7 +1560,7 @@
    {
     "answer": "Tin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Antimony",
@@ -1575,7 +1575,7 @@
    {
     "answer": "Iodine",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Xenon",
@@ -1714,7 +1714,7 @@
    {
     "answer": "Mercury",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Thallium",
@@ -1724,7 +1724,7 @@
    {
     "answer": "Lead",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bismuth",
@@ -1954,46 +1954,46 @@
     "aliases": [
      "Tempest"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Twelfth Night",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Much Ado About Nothing",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "As You Like It",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "The Merchant of Venice",
     "aliases": [
      "Merchant of Venice"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "The Taming of the Shrew",
     "aliases": [
      "Taming of the Shrew"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Julius Caesar",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Antony and Cleopatra",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Coriolanus",
@@ -2058,7 +2058,7 @@
     "aliases": [
      "Merry Wives of Windsor"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "All's Well That Ends Well",
@@ -2160,7 +2160,7 @@
    {
     "answer": "Demeter",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Athena",
@@ -2183,12 +2183,12 @@
    {
     "answer": "Artemis",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ares",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Aphrodite",
@@ -2202,7 +2202,7 @@
     "aliases": [
      "Hephaistos"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hermes",
@@ -2212,14 +2212,14 @@
    {
     "answer": "Hestia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Dionysus",
     "aliases": [
      "Dionysos"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hades",
@@ -2227,7 +2227,7 @@
      "Aides",
      "Aidoneus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Persephone",
@@ -2235,17 +2235,17 @@
      "Despoina",
      "Kore"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Eros",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Nike",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hecate",
@@ -2264,7 +2264,7 @@
    {
     "answer": "Helios",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Selene",
@@ -2300,7 +2300,7 @@
    {
     "answer": "Rhea",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Nyx",
@@ -2342,7 +2342,7 @@
     "aliases": [
      "Asklepios"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Morpheus",
@@ -2447,7 +2447,7 @@
    {
     "answer": "Chaos",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Erebus",
@@ -2668,7 +2668,7 @@
    {
     "answer": "Mango",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Watermelon",
@@ -2678,32 +2678,32 @@
    {
     "answer": "Peach",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pear",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cherry",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Plum",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Blueberry",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Raspberry",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Blackberry",
@@ -2713,12 +2713,12 @@
    {
     "answer": "Lemon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lime",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Kiwi",
@@ -2727,7 +2727,7 @@
      "kiwi fruit",
      "Chinese gooseberry"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Papaya",
@@ -2737,7 +2737,7 @@
    {
     "answer": "Coconut",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pomegranate",
@@ -2747,7 +2747,7 @@
    {
     "answer": "Grapefruit",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Apricot",
@@ -2766,7 +2766,7 @@
     "aliases": [
      "honeydew melon"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Fig",
@@ -2781,7 +2781,7 @@
    {
     "answer": "Nectarine",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cranberry",
@@ -2791,7 +2791,7 @@
    {
     "answer": "Passion fruit",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Guava",
@@ -3667,7 +3667,7 @@
    {
     "answer": "Granny Smith",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Stayman Winesap",
@@ -3820,7 +3820,7 @@
    {
     "answer": "Spinach",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Onion",
@@ -3830,48 +3830,48 @@
    {
     "answer": "Garlic",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cucumber",
     "aliases": [
      "cuke"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bell pepper",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Celery",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cabbage",
     "aliases": [
      "chou"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cauliflower",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Corn",
     "aliases": [
      "Maize"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pea",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Green bean",
@@ -3886,14 +3886,14 @@
      "monggo",
      "green soy"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Zucchini",
     "aliases": [
      "Courgette"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Eggplant",
@@ -3901,7 +3901,7 @@
      "Aubergine",
      "mad apple"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Kale",
@@ -3952,7 +3952,7 @@
     "aliases": [
      "globe artichoke"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Leek",
@@ -3962,7 +3962,7 @@
    {
     "answer": "Turnip",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Parsnip",
@@ -4366,7 +4366,7 @@
      "fries",
      "chips"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Baked potato",
@@ -4394,7 +4394,7 @@
    {
     "answer": "Cherry tomato",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Plum tomato",
@@ -4409,7 +4409,7 @@
    {
     "answer": "Pepper",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hot pepper",
@@ -4669,7 +4669,7 @@
     "aliases": [
      "edible bean"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Soy",
@@ -4845,38 +4845,38 @@
      "German police dog",
      "alsatian"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bulldog",
     "aliases": [
      "English Bulldog"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "French Bulldog",
     "aliases": [
      "Frenchie"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Poodle",
     "aliases": [
      "poodle dog"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Beagle",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rottweiler",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dachshund",
@@ -4885,7 +4885,7 @@
      "dachsie",
      "badger dog"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Yorkshire Terrier",
@@ -4904,12 +4904,12 @@
     "aliases": [
      "Husky"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Great Dane",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Doberman",
@@ -4921,14 +4921,14 @@
    {
     "answer": "Chihuahua",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pug",
     "aliases": [
      "pug-dog"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Shih Tzu",
@@ -4951,7 +4951,7 @@
    {
     "answer": "Australian Shepherd",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cocker Spaniel",
@@ -4977,12 +4977,12 @@
    {
     "answer": "Shiba Inu",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bernese Mountain Dog",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Saint Bernard",
@@ -5007,7 +5007,7 @@
      "coach dog",
      "carriage dog"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Basset Hound",
@@ -5060,7 +5060,7 @@
    {
     "answer": "Mastiff",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Weimaraner",
@@ -5091,7 +5091,7 @@
    {
     "answer": "Jack Russell Terrier",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bull Terrier",
@@ -5117,7 +5117,7 @@
    {
     "answer": "Schnauzer",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Shetland Sheepdog",
@@ -5130,7 +5130,7 @@
    {
     "answer": "Collie",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cavalier King Charles Spaniel",
@@ -5421,7 +5421,7 @@
    {
     "answer": "Spaniel",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Water spaniel",
@@ -5500,7 +5500,7 @@
    {
     "answer": "Retriever",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Chesapeake Bay retriever",
@@ -5520,7 +5520,7 @@
    {
     "answer": "Terrier",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Soft-coated wheaten terrier",
@@ -5739,7 +5739,7 @@
    {
     "answer": "Irish wolfhound",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Redbone",
@@ -5860,7 +5860,7 @@
      "Homo",
      "human being"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cat",
@@ -5891,19 +5891,19 @@
      "grunter",
      "squealer"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sheep",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Goat",
     "aliases": [
      "caprine animal"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lion",
@@ -5918,7 +5918,7 @@
     "aliases": [
      "Panthera tigris"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Elephant",
@@ -5931,44 +5931,44 @@
      "camelopard",
      "Giraffa camelopardalis"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Zebra",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bear",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Wolf",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fox",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Deer",
     "aliases": [
      "cervid"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rabbit",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mouse",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rat",
@@ -5978,29 +5978,29 @@
    {
     "answer": "Squirrel",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bat",
     "aliases": [
      "chiropteran"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Whale",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dolphin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Monkey",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Gorilla",
@@ -6024,12 +6024,12 @@
      "orangutang",
      "Pongo pygmaeus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Kangaroo",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Koala",
@@ -6039,7 +6039,7 @@
      "native bear",
      "Phascolarctos cinereus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Panda",
@@ -6054,7 +6054,7 @@
      "cat bear",
      "Ailurus fulgens"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hippopotamus",
@@ -6063,7 +6063,7 @@
      "river horse",
      "Hippopotamus amphibius"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rhinoceros",
@@ -6100,7 +6100,7 @@
     "aliases": [
      "hyaena"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Camel",
@@ -6110,7 +6110,7 @@
    {
     "answer": "Llama",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Alpaca",
@@ -6134,14 +6134,14 @@
      "Red deer",
      "Cervus elaphus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bison",
     "aliases": [
      "Buffalo"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Otter",
@@ -6151,7 +6151,7 @@
    {
     "answer": "Beaver",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Raccoon",
@@ -6173,7 +6173,7 @@
      "Erinaceus europaeus",
      "Erinaceus europeaeus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Porcupine",
@@ -6190,7 +6190,7 @@
     "aliases": [
      "tree sloth"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Anteater",
@@ -6539,7 +6539,7 @@
     "aliases": [
      "mastodont"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "American mastodon",
@@ -6557,7 +6557,7 @@
    {
     "answer": "Mammoth",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Imperial mammoth",
@@ -6580,21 +6580,21 @@
      "northern mammoth",
      "Mammuthus primigenius"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "African elephant",
     "aliases": [
      "Loxodonta africana"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Indian elephant",
     "aliases": [
      "Elephas maximus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Flying lemur",
@@ -6607,7 +6607,7 @@
    {
     "answer": "Tree shrew",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pentail",
@@ -6619,7 +6619,7 @@
    {
     "answer": "Tarsier",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Woolly indris",
@@ -6724,7 +6724,7 @@
     "aliases": [
      "howler"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Douroucouli",
@@ -6739,12 +6739,12 @@
      "ringtail",
      "Cebus capucinus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Marmoset",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tamarin",
@@ -6819,7 +6819,7 @@
    {
     "answer": "Macaque",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Crab-eating macaque",
@@ -7039,7 +7039,7 @@
    {
     "answer": "Ape",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Siamang",
@@ -7155,7 +7155,7 @@
      "unai",
      "Choloepus hoffmanni"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Three-toed sloth",
@@ -7820,7 +7820,7 @@
     "aliases": [
      "Ovis aries"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Rambouillet",
@@ -7872,7 +7872,7 @@
    {
     "answer": "Black sheep",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Wether",
@@ -8097,7 +8097,7 @@
    {
     "answer": "Bull",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bullock",
@@ -8212,7 +8212,7 @@
    {
     "answer": "Boar",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Porker",
@@ -8283,7 +8283,7 @@
      "Burchell's zebra",
      "Equus Burchelli"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hinny",
@@ -8400,7 +8400,7 @@
    {
     "answer": "Pony",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Thoroughbred",
@@ -9401,7 +9401,7 @@
     "aliases": [
      "Mus musculus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pika",
@@ -9523,7 +9523,7 @@
      "Old World rabbit",
      "Oryctolagus cuniculus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bunny",
@@ -10474,7 +10474,7 @@
     "aliases": [
      "Canis dingo"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Jackal",
@@ -10683,7 +10683,7 @@
      "sea wolf",
      "Orcinus orca"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Grampus",
@@ -10795,7 +10795,7 @@
      "sulfur bottom",
      "Balaenoptera musculus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lesser rorqual",
@@ -11119,7 +11119,7 @@
    {
     "answer": "Bandicoot",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Rabbit-eared bandicoot",
@@ -11174,7 +11174,7 @@
    {
     "answer": "Hawk",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Owl",
@@ -11183,12 +11183,12 @@
      "bird of night",
      "hooter"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Parrot",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Penguin",
@@ -11200,7 +11200,7 @@
     "aliases": [
      "Struthio camelus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Emu",
@@ -11213,34 +11213,34 @@
    {
     "answer": "Flamingo",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Peacock",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pigeon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dove",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Crow",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Raven",
     "aliases": [
      "Corvus corax"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Robin",
@@ -11250,7 +11250,7 @@
      "Old World robin",
      "Erithacus rubecola"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sparrow",
@@ -11260,7 +11260,7 @@
      "dunnock",
      "Prunella modularis"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Blue jay",
@@ -11282,7 +11282,7 @@
    {
     "answer": "Hummingbird",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Woodpecker",
@@ -11295,7 +11295,7 @@
    {
     "answer": "Swan",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Duck",
@@ -11305,12 +11305,12 @@
    {
     "answer": "Goose",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Chicken",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Turkey",
@@ -11330,7 +11330,7 @@
      "Gull",
      "sea gull"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Albatross",
@@ -11352,17 +11352,17 @@
    {
     "answer": "Condor",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Heron",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Stork",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Crane",
@@ -11382,12 +11382,12 @@
    {
     "answer": "Macaw",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cockatoo",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Parakeet",
@@ -11399,7 +11399,7 @@
      "paroquet",
      "parroquet"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Canary",
@@ -11411,7 +11411,7 @@
    {
     "answer": "Finch",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Starling",
@@ -11426,7 +11426,7 @@
    {
     "answer": "Swallow",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Swift",
@@ -11445,7 +11445,7 @@
     "aliases": [
      "apteryx"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Puffin",
@@ -11893,7 +11893,7 @@
     "aliases": [
      "Fratercula arctica"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Auk",
@@ -12455,7 +12455,7 @@
    {
     "answer": "Plover",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Turnstone",
@@ -13116,7 +13116,7 @@
      "wood widgeon",
      "Aix sponsa"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Wood drake",
@@ -13281,7 +13281,7 @@
     "aliases": [
      "Anas platyrhynchos"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Duckling",
@@ -13584,7 +13584,7 @@
    {
     "answer": "Cuckoo",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Coucal",
@@ -14111,7 +14111,7 @@
     "aliases": [
      "Raphus cucullatus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Maleo",
@@ -14280,7 +14280,7 @@
    {
     "answer": "Chick",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cochin",
@@ -14316,7 +14316,7 @@
     "aliases": [
      "Tyto alba"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Laughing owl",
@@ -14512,7 +14512,7 @@
      "American eagle",
      "Haliaeetus leucocephalus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tawny eagle",
@@ -14526,7 +14526,7 @@
     "aliases": [
      "Aquila chrysaetos"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Ringtail",
@@ -15486,7 +15486,7 @@
     "aliases": [
      "Agelaius phoeniceus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cowbird",
@@ -15756,7 +15756,7 @@
    {
     "answer": "Bluebird",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Wheatear",
@@ -16183,7 +16183,7 @@
     "aliases": [
      "Carduelis carduelis"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Brambling",
@@ -16216,7 +16216,7 @@
     "aliases": [
      "Alauda arvensis"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Accentor",
@@ -16336,7 +16336,7 @@
    {
     "answer": "Bass",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Catfish",
@@ -16345,7 +16345,7 @@
      "wolf fish",
      "siluriform fish"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Goldfish",
@@ -16362,24 +16362,24 @@
    {
     "answer": "Clownfish",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Swordfish",
     "aliases": [
      "Xiphias gladius"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Carp",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tilapia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Halibut",
@@ -16391,7 +16391,7 @@
    {
     "answer": "Mackerel",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sardine",
@@ -16399,12 +16399,12 @@
      "Pilchard",
      "Sardina pilchardus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Anchovy",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Herring",
@@ -16455,12 +16455,12 @@
    {
     "answer": "Sailfish",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Eel",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Stingray",
@@ -16512,7 +16512,7 @@
    {
     "answer": "Koi",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Piranha",
@@ -16520,7 +16520,7 @@
      "pirana",
      "caribe"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sturgeon",
@@ -16530,7 +16530,7 @@
    {
     "answer": "Sole",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Flounder",
@@ -16556,7 +16556,7 @@
     "aliases": [
      "Dorado"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pollock",
@@ -16589,12 +16589,12 @@
     "aliases": [
      "sea horse"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lionfish",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tang",
@@ -16732,7 +16732,7 @@
     "aliases": [
      "Phoxinus phoxinus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Smelt",
@@ -18591,7 +18591,7 @@
      "striper",
      "Roccus saxatilis"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Black sea bass",
@@ -18936,7 +18936,7 @@
    {
     "answer": "Flying fish",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Biplane flying fish",
@@ -19154,14 +19154,14 @@
      "salmon trout",
      "Salvelinus namaycush"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Rainbow trout",
     "aliases": [
      "Salmo gairdneri"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Brown trout",
@@ -19367,14 +19367,14 @@
      "Alaska cod",
      "Gadus macrocephalus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Atlantic cod",
     "aliases": [
      "Gadus morhua"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Codling",
@@ -19413,7 +19413,7 @@
      "channel cat",
      "Ictalurus punctatus"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Blue catfish",
@@ -19804,7 +19804,7 @@
     "aliases": [
      "hammerhead shark"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Shovelhead",
@@ -19832,7 +19832,7 @@
    {
     "answer": "Dogfish",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Spiny dogfish",
@@ -19901,7 +19901,7 @@
     "aliases": [
      "Galeocerdo cuvieri"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Blue shark",
@@ -19945,7 +19945,7 @@
      "cub shark",
      "Carcharhinus leucas"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cat shark",
@@ -19957,7 +19957,7 @@
     "aliases": [
      "Rhincodon typus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sand tiger",
@@ -20127,41 +20127,41 @@
     "aliases": [
      "transverse flute"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Trumpet",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Saxophone",
     "aliases": [
      "Sax"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cello",
     "aliases": [
      "violoncello"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Clarinet",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Harp",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Trombone",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tuba",
@@ -20171,7 +20171,7 @@
    {
     "answer": "Bass guitar",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Double bass",
@@ -20278,12 +20278,12 @@
    {
     "answer": "Cymbal",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bagpipes",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Recorder",
@@ -20346,7 +20346,7 @@
    {
     "answer": "Bongos",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Congas",
@@ -20618,7 +20618,7 @@
    {
     "answer": "Pipe",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pitch pipe",
@@ -20631,7 +20631,7 @@
      "pandean pipe",
      "syrinx"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pennywhistle",
@@ -20745,7 +20745,7 @@
    {
     "answer": "Concertina",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Anglo-German concertina",
@@ -20837,7 +20837,7 @@
    {
     "answer": "Grand piano",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Concert grand",
@@ -20865,7 +20865,7 @@
    {
     "answer": "Electric guitar",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cittern",
@@ -20961,7 +20961,7 @@
     "aliases": [
      "tam-tam"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Drum",
@@ -20998,7 +20998,7 @@
     "aliases": [
      "side drum"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bongo",
@@ -21136,19 +21136,19 @@
      "Hockey",
      "hockey game"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Volleyball",
     "aliases": [
      "volleyball game"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cricket",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rugby",
@@ -21156,7 +21156,7 @@
      "rugby football",
      "rugger"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Boxing",
@@ -21164,19 +21164,19 @@
      "pugilism",
      "fisticuffs"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Swimming",
     "aliases": [
      "swim"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cycling",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Track and field",
@@ -21191,12 +21191,12 @@
      "rassling",
      "grappling"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Badminton",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Table tennis",
@@ -21208,7 +21208,7 @@
    {
     "answer": "Skiing",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Snowboarding",
@@ -21233,7 +21233,7 @@
     "aliases": [
      "gymnastic exercise"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lacrosse",
@@ -21265,12 +21265,12 @@
    {
     "answer": "Bowling",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Archery",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Fencing",
@@ -21280,7 +21280,7 @@
    {
     "answer": "Judo",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Karate",
@@ -21307,7 +21307,7 @@
    {
     "answer": "Sailing",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Polo",
@@ -21366,7 +21366,7 @@
     "aliases": [
      "Pool"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Squash",
@@ -21405,7 +21405,7 @@
     "aliases": [
      "MMA"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Sumo",
@@ -21496,7 +21496,7 @@
    {
     "answer": "Dodgeball",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Kickball",
@@ -21546,7 +21546,7 @@
     "aliases": [
      "F1"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pallone",
@@ -21598,7 +21598,7 @@
     "aliases": [
      "football game"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Touch football",
@@ -21629,7 +21629,7 @@
    {
     "answer": "Paintball",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Clock golf",
@@ -21639,17 +21639,17 @@
    {
     "answer": "Miniature golf",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tetherball",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Hunting",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pigsticking",
@@ -21712,12 +21712,12 @@
    {
     "answer": "Motorcycling",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bicycling",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Riding",
@@ -21754,7 +21754,7 @@
    {
     "answer": "Horse racing",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Thoroughbred racing",
@@ -21764,7 +21764,7 @@
    {
     "answer": "Greyhound racing",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Camel racing",
@@ -21799,7 +21799,7 @@
    {
     "answer": "Ice skating",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sledding",
@@ -21829,7 +21829,7 @@
    {
     "answer": "Water-skiing",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Skin diving",
@@ -21848,7 +21848,7 @@
    {
     "answer": "Scuba diving",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ski jumping",
@@ -21870,14 +21870,14 @@
     "aliases": [
      "long jump"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Track",
     "aliases": [
      "running"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Acrobatics",
@@ -21891,7 +21891,7 @@
     "aliases": [
      "sportfishing"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Angling",
@@ -21906,7 +21906,7 @@
    {
     "answer": "Fly-fishing",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Greco-Roman wrestling",
@@ -21991,7 +21991,7 @@
    {
     "answer": "Pink",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Black",
@@ -22013,7 +22013,7 @@
     "aliases": [
      "brownness"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Gray",
@@ -22022,7 +22022,7 @@
      "grayness",
      "greyness"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cyan",
@@ -22058,21 +22058,21 @@
    {
     "answer": "Maroon",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Beige",
     "aliases": [
      "ecru"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tan",
     "aliases": [
      "topaz"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Gold",
@@ -22092,14 +22092,14 @@
    {
     "answer": "Lavender",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Violet",
     "aliases": [
      "reddish blue"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Indigo",
@@ -22111,7 +22111,7 @@
     "aliases": [
      "deep red"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Scarlet",
@@ -22608,7 +22608,7 @@
    {
     "answer": "Dark red",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Wine",
@@ -22736,24 +22736,24 @@
    {
     "answer": "Helmet",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Crown",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Beanie",
     "aliases": [
      "beany"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Headband",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bandana",
@@ -22763,7 +22763,7 @@
    {
     "answer": "Hood",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tiara",
@@ -22775,7 +22775,7 @@
     "aliases": [
      "Pillbox"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Hijab",
@@ -22785,7 +22785,7 @@
    {
     "answer": "Beret",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Fedora",
@@ -22832,12 +22832,12 @@
    {
     "answer": "Visor",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Headphones",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Glasses",
@@ -22845,12 +22845,12 @@
      "Eyeglasses",
      "Spectacles"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sunglasses",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Wig",
@@ -22865,14 +22865,14 @@
    {
     "answer": "Veil",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bonnet",
     "aliases": [
      "poke bonnet"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Balaclava",
@@ -22914,7 +22914,7 @@
    {
     "answer": "Headscarf",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Hairnet",
@@ -22989,7 +22989,7 @@
    {
     "answer": "Bucket hat",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Snapback",
@@ -23030,7 +23030,7 @@
    {
     "answer": "Party hat",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Dunce cap",
@@ -23169,7 +23169,7 @@
    {
     "answer": "Football helmet",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Crash helmet",
@@ -23208,7 +23208,7 @@
     "aliases": [
      "sun hat"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Sunbonnet",
@@ -23282,7 +23282,7 @@
    {
     "answer": "Cap",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Wishing cap",
@@ -23327,7 +23327,7 @@
      "toboggan cap",
      "toboggan"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sailor cap",
@@ -23470,34 +23470,34 @@
     "aliases": [
      "Cluedo"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Risk",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Battleship",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Connect Four",
     "aliases": [
      "Connect 4"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Candy Land",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Chutes and Ladders",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sorry!",
@@ -23507,12 +23507,12 @@
    {
     "answer": "Trivial Pursuit",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Backgammon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Go",
@@ -23526,7 +23526,7 @@
     "aliases": [
      "Settlers of Catan"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ticket to Ride",
@@ -23536,7 +23536,7 @@
    {
     "answer": "Pandemic",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Carcassonne",
@@ -23548,7 +23548,7 @@
     "aliases": [
      "Life"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Operation",
@@ -23699,7 +23699,7 @@
    {
     "answer": "Sequence",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Rummikub",
@@ -23712,7 +23712,7 @@
      "Mahjongg",
      "Mah-Jongg"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Shogi",
@@ -23731,7 +23731,7 @@
     "aliases": [
      "Chinese chequers"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cranium",
@@ -23750,7 +23750,7 @@
    {
     "answer": "Snakes and ladders",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Shovel board",
@@ -23835,26 +23835,26 @@
    {
     "answer": "Camembert",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Gouda",
     "aliases": [
      "Gouda cheese"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Feta",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Blue cheese",
     "aliases": [
      "Bleu"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Gorgonzola",
@@ -23864,12 +23864,12 @@
    {
     "answer": "Roquefort",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Stilton",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Ricotta",
@@ -23883,12 +23883,12 @@
      "farm cheese",
      "farmer's cheese"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cream cheese",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Provolone",
@@ -23905,7 +23905,7 @@
    {
     "answer": "Pepper Jack",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Colby",
@@ -23915,41 +23915,41 @@
    {
     "answer": "American cheese",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Havarti",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Muenster",
     "aliases": [
      "Munster"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Gruyere",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Manchego",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Pecorino",
     "aliases": [
      "Pecorino Romano"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Halloumi",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Paneer",
@@ -23959,12 +23959,12 @@
    {
     "answer": "Mascarpone",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Burrata",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Asiago",
@@ -23979,7 +23979,7 @@
    {
     "answer": "Edam",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Jarlsberg",
@@ -24208,54 +24208,54 @@
    {
     "answer": "Lisbon",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dublin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Amsterdam",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Brussels",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Luxembourg",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bern",
     "aliases": [
      "Berne"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Vienna",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Prague",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Warsaw",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Budapest",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bratislava",
@@ -24275,7 +24275,7 @@
    {
     "answer": "Sarajevo",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Belgrade",
@@ -24300,7 +24300,7 @@
    {
     "answer": "Athens",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sofia",
@@ -24310,7 +24310,7 @@
    {
     "answer": "Bucharest",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Chisinau",
@@ -24332,12 +24332,12 @@
    {
     "answer": "Vilnius",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Riga",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Tallinn",
@@ -24352,7 +24352,7 @@
    {
     "answer": "Stockholm",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Oslo",
@@ -24362,7 +24362,7 @@
    {
     "answer": "Copenhagen",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Reykjavik",
@@ -24372,7 +24372,7 @@
    {
     "answer": "Moscow",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Valletta",
@@ -24402,7 +24402,7 @@
    {
     "answer": "Vatican City",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Vaduz",
@@ -24465,7 +24465,7 @@
    {
     "answer": "C",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "C++",
@@ -24473,14 +24473,14 @@
      "C plus plus",
      "cpp"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "C#",
     "aliases": [
      "C sharp"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Go",
@@ -24512,7 +24512,7 @@
    {
     "answer": "Kotlin",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "TypeScript",
@@ -24522,7 +24522,7 @@
    {
     "answer": "R",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "MATLAB",
@@ -24802,7 +24802,7 @@
    {
     "answer": "Fusilli",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Farfalle",
@@ -24825,36 +24825,36 @@
     "aliases": [
      "linguini"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fettuccine",
     "aliases": [
      "fettuccini"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rigatoni",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lasagna",
     "aliases": [
      "Lasagne"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ravioli",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tortellini",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Orzo",
@@ -24879,7 +24879,7 @@
    {
     "answer": "Pappardelle",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Gnocchi",
@@ -24894,7 +24894,7 @@
    {
     "answer": "Manicotti",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Conchiglie",
@@ -25135,7 +25135,7 @@
    {
     "answer": "Audi",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Volkswagen",
@@ -25152,37 +25152,37 @@
    {
     "answer": "Hyundai",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Kia",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tesla",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Subaru",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mazda",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Jeep",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dodge",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ram",
@@ -25192,12 +25192,12 @@
    {
     "answer": "Chrysler",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cadillac",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Buick",
@@ -25217,7 +25217,7 @@
    {
     "answer": "Lexus",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Acura",
@@ -25227,37 +25227,37 @@
    {
     "answer": "Infiniti",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Volvo",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Porsche",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ferrari",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Lamborghini",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Maserati",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Alfa Romeo",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Fiat",
@@ -25267,7 +25267,7 @@
    {
     "answer": "Jaguar",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Land Rover",
@@ -25297,7 +25297,7 @@
    {
     "answer": "McLaren",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bugatti",
@@ -25307,7 +25307,7 @@
    {
     "answer": "Lotus",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Peugeot",
@@ -25347,7 +25347,7 @@
    {
     "answer": "Mitsubishi",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Suzuki",
@@ -25422,7 +25422,7 @@
    {
     "answer": "Pontiac",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Saturn",
@@ -25508,7 +25508,7 @@
      "Coriander",
      "Chinese parsley"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mint",
@@ -25520,7 +25520,7 @@
     "aliases": [
      "dill weed"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sage",
@@ -25530,7 +25530,7 @@
    {
     "answer": "Chives",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tarragon",
@@ -25542,7 +25542,7 @@
    {
     "answer": "Bay leaf",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Marjoram",
@@ -25552,7 +25552,7 @@
    {
     "answer": "Lemongrass",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cinnamon",
@@ -25567,7 +25567,7 @@
    {
     "answer": "Clove",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ginger",
@@ -25579,34 +25579,34 @@
    {
     "answer": "Turmeric",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cumin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Paprika",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cayenne",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Chili powder",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Black pepper",
     "aliases": [
      "Pepper"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cardamom",
@@ -25621,7 +25621,7 @@
    {
     "answer": "Vanilla",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Star anise",
@@ -25871,7 +25871,7 @@
    {
     "answer": "Hustle",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Hornpipe",
@@ -25933,24 +25933,24 @@
    {
     "answer": "Tap",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Jazz",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Swing",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Foxtrot",
     "aliases": [
      "Fox-trot"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cha-cha",
@@ -25958,19 +25958,19 @@
      "Cha cha",
      "cha-cha-cha"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rumba",
     "aliases": [
      "rhumba"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Samba",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mambo",
@@ -25992,36 +25992,36 @@
     "aliases": [
      "gypsy dancing"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Polka",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Line dancing",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Square dance",
     "aliases": [
      "square dancing"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Breakdance",
     "aliases": [
      "Breaking"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Disco",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Twist",
@@ -26036,7 +26036,7 @@
    {
     "answer": "Moonwalk",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Charleston",
@@ -26058,12 +26058,12 @@
    {
     "answer": "Quickstep",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Paso doble",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bolero",
@@ -26076,7 +26076,7 @@
      "hula-hula",
      "Hawaiian dancing"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Haka",
@@ -26126,7 +26126,7 @@
    {
     "answer": "Conga",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Limbo",
@@ -26153,12 +26153,12 @@
    {
     "answer": "Twerk",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Electric slide",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Polonaise",
@@ -26173,7 +26173,7 @@
    {
     "answer": "Minuet",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Gavotte",
@@ -26336,7 +26336,7 @@
    {
     "answer": "Highland fling",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Longways",
@@ -26469,7 +26469,7 @@
     "aliases": [
      "tap dance"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Clog dance",
@@ -26534,7 +26534,7 @@
     "aliases": [
      "break dance"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    }
   ],
   "too_clever": [
@@ -26565,32 +26565,32 @@
    {
     "answer": "Spatula",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Whisk",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ladle",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Tongs",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Peeler",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Grater",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Colander",
@@ -26607,12 +26607,12 @@
    {
     "answer": "Rolling pin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Measuring cup",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Measuring spoon",
@@ -26622,12 +26622,12 @@
    {
     "answer": "Can opener",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bottle opener",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Corkscrew",
@@ -26639,7 +26639,7 @@
     "aliases": [
      "Chopping board"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pizza cutter",
@@ -26649,7 +26649,7 @@
    {
     "answer": "Garlic press",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Potato masher",
@@ -26659,7 +26659,7 @@
    {
     "answer": "Mortar and pestle",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Zester",
@@ -26681,7 +26681,7 @@
    {
     "answer": "Funnel",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Baster",
@@ -26703,7 +26703,7 @@
    {
     "answer": "Thermometer",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Mixing bowl",
@@ -26731,7 +26731,7 @@
    {
     "answer": "Saucepan",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dutch oven",
@@ -26806,7 +26806,7 @@
    {
     "answer": "Cleaver",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Chinois",
@@ -27002,7 +27002,7 @@
     "aliases": [
      "cooking pan"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Stewing pan",
@@ -27082,7 +27082,7 @@
    {
     "answer": "Cookie cutter",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cheese cutter",
@@ -27125,27 +27125,27 @@
    {
     "answer": "Amethyst",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Topaz",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Opal",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Pearl",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Garnet",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Aquamarine",
@@ -27157,12 +27157,12 @@
     "aliases": [
      "jadestone"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Turquoise",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Onyx",
@@ -27187,7 +27187,7 @@
    {
     "answer": "Tourmaline",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Moonstone",
@@ -27199,7 +27199,7 @@
     "aliases": [
      "lazuli"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Quartz",
@@ -27216,7 +27216,7 @@
    {
     "answer": "Agate",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Amber",
@@ -27229,7 +27229,7 @@
      "red coral",
      "precious coral"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Obsidian",
@@ -27565,26 +27565,26 @@
     "aliases": [
      "elm tree"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ash",
     "aliases": [
      "ash tree"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cedar",
     "aliases": [
      "cedar tree"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Spruce",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fir",
@@ -27592,12 +27592,12 @@
      "fir tree",
      "true fir"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Redwood",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sequoia",
@@ -27616,7 +27616,7 @@
     "aliases": [
      "cherry tree"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Apple",
@@ -27624,7 +27624,7 @@
      "orchard apple tree",
      "Malus pumila"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Magnolia",
@@ -27637,7 +27637,7 @@
      "dogwood tree",
      "cornel"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Sycamore",
@@ -27681,7 +27681,7 @@
     "aliases": [
      "walnut tree"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hickory",
@@ -27697,7 +27697,7 @@
      "Carya illinoensis",
      "Carya illinoinsis"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Hemlock",
@@ -27721,7 +27721,7 @@
    {
     "answer": "Yew",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Baobab",
@@ -27729,7 +27729,7 @@
      "monkey-bread tree",
      "Adansonia digitata"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Banyan",
@@ -27741,7 +27741,7 @@
      "East Indian fig tree",
      "Ficus bengalensis"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Eucalyptus",
@@ -27754,7 +27754,7 @@
    {
     "answer": "Acacia",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Mahogany",
@@ -27855,7 +27855,7 @@
    {
     "answer": "Joshua tree",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Dragon blood tree",
@@ -28464,7 +28464,7 @@
      "swamp maple",
      "Acer rubrum"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Sugar maple",
@@ -28472,7 +28472,7 @@
      "rock maple",
      "Acer saccharum"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Silver maple",
@@ -28941,7 +28941,7 @@
     "aliases": [
      "orange tree"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Temple orange",
@@ -29270,7 +29270,7 @@
     "aliases": [
      "plum tree"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Sierra plum",
@@ -29394,7 +29394,7 @@
    {
     "answer": "Apple tree",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Crab apple",
@@ -32906,7 +32906,7 @@
    {
     "answer": "Fig tree",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Port Jackson fig",
@@ -33769,7 +33769,7 @@
    {
     "answer": "Red oak",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Shumard oak",
@@ -34690,22 +34690,22 @@
    {
     "answer": "Moth",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fly",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mosquito",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Beetle",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ladybug",
@@ -34715,19 +34715,19 @@
      "lady beetle",
      "ladybird beetle"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Grasshopper",
     "aliases": [
      "hopper"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Cricket",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dragonfly",
@@ -34740,7 +34740,7 @@
      "mosquito hawk",
      "skeeter hawk"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Damselfly",
@@ -34752,7 +34752,7 @@
     "aliases": [
      "Roach"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Termite",
@@ -34764,7 +34764,7 @@
    {
     "answer": "Wasp",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Hornet",
@@ -34778,7 +34778,7 @@
      "fire beetle",
      "Pyrophorus noctiluca"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Flea",
@@ -34794,7 +34794,7 @@
      "biting louse",
      "sucking louse"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bed bug",
@@ -34818,7 +34818,7 @@
      "praying mantid",
      "Mantis religioso"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Stick insect",
@@ -34831,7 +34831,7 @@
    {
     "answer": "Earwig",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Silverfish",
@@ -34863,7 +34863,7 @@
    {
     "answer": "Gnat",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Midge",
@@ -34878,14 +34878,14 @@
      "cleg",
      "horse fly"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bumblebee",
     "aliases": [
      "humblebee"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Yellowjacket",
@@ -34895,7 +34895,7 @@
    {
     "answer": "Stink bug",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Scarab",
@@ -34913,7 +34913,7 @@
    {
     "answer": "Stag beetle",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Firebrat",
@@ -35434,7 +35434,7 @@
      "milkweed butterfly",
      "Danaus plexippus"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ringlet",
@@ -35519,7 +35519,7 @@
     "aliases": [
      "Vanessa atalanta"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Admiral",
@@ -36021,7 +36021,7 @@
     "aliases": [
      "mantid"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Giant cockroach",
@@ -36324,7 +36324,7 @@
      "yellow hornet",
      "Vespula maculifrons"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Bald-faced hornet",
@@ -36518,7 +36518,7 @@
     "aliases": [
      "pomace fly"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Vinegar fly",
@@ -37046,7 +37046,7 @@
    {
     "answer": "Tiger beetle",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Proturan",
@@ -37142,7 +37142,7 @@
    {
     "answer": "Korean",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Arabic",
@@ -37159,7 +37159,7 @@
    {
     "answer": "Portuguese",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Italian",
@@ -37169,7 +37169,7 @@
    {
     "answer": "Hindi",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Bengali",
@@ -37193,7 +37193,7 @@
    {
     "answer": "Turkish",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Vietnamese",
@@ -37217,7 +37217,7 @@
      "Bahasa Indonesia",
      "Bahasa"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Malay",
@@ -37239,7 +37239,7 @@
    {
     "answer": "Dutch",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Greek",
@@ -37247,7 +37247,7 @@
      "Hellenic",
      "Hellenic language"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Polish",
@@ -37284,14 +37284,14 @@
    {
     "answer": "Danish",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Finnish",
     "aliases": [
      "Suomi"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Icelandic",
@@ -37349,7 +37349,7 @@
    {
     "answer": "Latin",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sanskrit",
@@ -39370,7 +39370,7 @@
     "aliases": [
      "Esquimau"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Penutian",
@@ -39694,7 +39694,7 @@
      "Mayan",
      "Mayan language"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cakchiquel",
@@ -40147,7 +40147,7 @@
     "aliases": [
      "Greek drachma"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Mark",
@@ -40156,7 +40156,7 @@
      "German mark",
      "Deutschmark"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Escudo",
@@ -40164,14 +40164,14 @@
      "Portuguese escudo",
      "Cape Verde escudo"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Peseta",
     "aliases": [
      "Spanish peseta"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Guilder",
@@ -40179,7 +40179,7 @@
      "gulden",
      "florin"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Dollar",
@@ -40222,7 +40222,7 @@
      "Renminbi",
      "kwai"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rupee",
@@ -40234,7 +40234,7 @@
      "Pakistani rupee",
      "Indian rupee"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Peso",
@@ -40248,19 +40248,19 @@
      "Colombian peso",
      "Chilean peso"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Franc",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Ruble",
     "aliases": [
      "Rouble"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Won",
@@ -40268,7 +40268,7 @@
      "South Korean won",
      "North Korean won"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Real",
@@ -40301,7 +40301,7 @@
     "aliases": [
      "Maltese lira"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Dinar",
@@ -40328,7 +40328,7 @@
      "Libyan dirham",
      "Kuwaiti dirham"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Riyal",
@@ -40337,7 +40337,7 @@
      "Saudi Arabian riyal",
      "Qatari riyal"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Shekel",
@@ -40369,7 +40369,7 @@
    {
     "answer": "Zloty",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Forint",
@@ -40456,7 +40456,7 @@
    {
     "answer": "Naira",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Cedi",
@@ -40472,7 +40472,7 @@
      "Kenyan shilling",
      "British shilling"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Birr",
@@ -41201,7 +41201,7 @@
    {
     "answer": "New Zealand dollar",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Liberian dollar",
@@ -41221,7 +41221,7 @@
    {
     "answer": "Hong Kong dollar",
     "aliases": [],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Guyana dollar",
@@ -41243,7 +41243,7 @@
     "aliases": [
      "loonie"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Brunei dollar",
@@ -41300,7 +41300,7 @@
      "shinbone",
      "shin bone"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Fibula",
@@ -41315,12 +41315,12 @@
      "Kneecap",
      "kneepan"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Humerus",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Radius",
@@ -41337,7 +41337,7 @@
    {
     "answer": "Skull",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Mandible",
@@ -41351,7 +41351,7 @@
      "jowl",
      "mandibular"
     ],
-    "tier": "schooler"
+    "tier": "rare"
    },
    {
     "answer": "Maxilla",
@@ -41367,7 +41367,7 @@
     "aliases": [
      "Collarbone"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Scapula",
@@ -41382,12 +41382,12 @@
     "aliases": [
      "Breastbone"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Rib",
     "aliases": [],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Vertebra",
@@ -41401,7 +41401,7 @@
     "aliases": [
      "Hip bone"
     ],
-    "tier": "plankton"
+    "tier": "schooler"
    },
    {
     "answer": "Sacrum",

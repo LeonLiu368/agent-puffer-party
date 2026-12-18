@@ -156,8 +156,9 @@ def assign_tiers_by_mass(cat: Category, views: dict[str, float],
 
 
 # Tiers from an LLM rating: how many of 100 adults would name the answer.
-# Fixed cut points, so list length does not matter.
-RATING_CUTS: list[tuple[str, int]] = [("plankton", 40), ("schooler", 15), ("rare", 3), ("deepcut", 0)]
+# Fixed cut points, so list length does not matter. Fitted to Krillion's own
+# daily-dive tiers on 22 matching prompts (README: "Compared with Krillion").
+RATING_CUTS: list[tuple[str, int]] = [("plankton", 80), ("schooler", 20), ("rare", 3), ("deepcut", 0)]
 
 
 def assign_tiers_by_rating(cat: Category, n: dict[str, int],

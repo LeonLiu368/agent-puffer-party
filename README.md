@@ -101,13 +101,14 @@ How it is built:
    players* (default `anthropic/claude-haiku-5.5`): "of 100 adults with one minute, how many
    would name this?" It also flags grown answers a fair judge would reject (generic words like
    "contact sport"); those are dropped. Full bank: ~$0.15.
-4. **Tier** (`build_tiers.py`), fixed cut points so list length does not matter:
+4. **Tier** (`build_tiers.py`), fixed cut points so list length does not matter. The cut
+   points were fitted to Krillion's own tiers (see "Compared with Krillion"):
 
 | Tier | Rated n of 100 | Example (mammals) |
 | --- | --- | --- |
-| plankton | 40+ | Dog 95, Lion 80 |
-| schooler | 15–39 | Gibbon 30, Otter 20 |
-| rare | 3–14 | Pika 5 |
+| plankton | 80+ | Dog 95, Lion 80 |
+| schooler | 20–79 | Giraffe 65, Gibbon 30, Otter 20 |
+| rare | 3–19 | Sloth 15, Pika 5 |
 | deep cut | 0–2 | Kinkajou 2, Okapi 1 |
 | too clever / krillion | set by hand | Platypus / Solenodon |
 
@@ -136,6 +137,24 @@ WordNet 3.0 © 2006 Princeton University, used under the
 | Tier order, same rater run twice | rank correlation 0.89–0.92 |
 | Same tier on a re-run | ~65% (all but 1% within one tier) |
 | Second rater (Mistral Large 4) | same order (0.87), but rates ~2× higher, so cut points are rater-specific |
+
+### Compared with Krillion (checked 2026-12-18, locally)
+
+A third-party dataset ([Microhx/krillion-answers](https://github.com/Microhx/krillion-answers))
+has Krillion's official daily-dive answer sheets with tiers up to 2026-11-30. 22 of its prompts
+match our categories ("Name a dog breed", "Name a type of cheese", ...). The data is
+Krillion's content and is not copied into this repository; only the comparison is.
+
+| | Result |
+| --- | --- |
+| Answers in both lists | 1,693 |
+| Same tier as Krillion | 55% (old cut points 40/15/3) → **63%** (80/20/3) |
+| Within one tier | 94% → **96%** |
+| Lean | old: we rated 546 answers more common than Krillion, 213 rarer. Now 331 vs 303 |
+| Held-out check (fit on 11 categories, test on the other 11, 5 splits) | ~55% → ~60% same tier |
+| Coverage of Krillion's list | high for closed or short lists (US states 100%, bones 98%, insects 96%), low for huge ones (fruits 13%, instruments 6%, car brands 1% of 7,938) |
+
+Krillion's tiers per prompt (median): 4 plankton, 14 schooler, 38 rare, 139 deep cut.
 
 So: accept/reject is good; the order of rarity is stable; the exact tier near a cut point is
 noisy. The bank is fixed, so every model is scored by the same tiers.
