@@ -171,8 +171,9 @@ python -m puffer_bench.viewer runs/x/events.jsonl -o runs/x/replay.html
 
 Stepping forward plays each answer like live play: thinking dots, the
 answer typed letter by letter, a ✓ pop or a red shake, "+points" floating
-up, the puffer tossed to the next player, and a burst and screen shake on a
-pop. Jumping or stepping back shows the end state at once. Motion is off
+up, the puffer in the middle turning to face the next player, the fuse
+ticking down (and the puffer swelling) while a player thinks and types, and a
+burst and screen shake on a pop. Jumping or stepping back shows the end state at once. Motion is off
 when the system asks for reduced motion.
 
 The viewer also shows what players never see: the hidden fuse (the puffer
@@ -180,6 +181,16 @@ swells as it burns), each player's meter, tiers of used answers, and for
 model players the time taken, tokens, cost, browser steps and raw model text.
 Runs from before this version have no fuse data; the rest still works.
 You can also drop any `events.jsonl` on the page.
+
+Each player sits on a rock as a pixel critter in their colour (fish, krill,
+crab, jelly). A player whose name contains a critter name gets that critter;
+the rest take turns through the list. To add or redraw one, edit `CRITTERS`
+in `puffer_bench/viewer/replay.html`: each is a 16-wide character map where
+`o` is the outline, `b` the player colour, `d`/`l` darker/lighter shades,
+`w`/`k` the eye and `m` the mouth.
+
+The stage scales down to fit the screen height, so the stage and the controls
+fit on one screen on a laptop.
 
 ### Public replay site
 

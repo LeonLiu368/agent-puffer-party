@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game replay</title>
-<meta name="claude:search" content="A replay viewer for benchmark games of a fast party word game played by AI agents and bots. Step forward and back through every answer, play it back at different speeds, scrub a timeline, and jump to pops and category changes. Players sit around an underwater table while a drawn puffer fish passes between them and swells as the hidden fuse burns down.">
+<meta name="claude:search" content="A replay viewer for benchmark games of a fast party word game played by AI agents and bots. Step forward and back through every answer, play it back at different speeds, scrub a timeline, and jump to pops and category changes. Players sit around an underwater table while a drawn puffer fish in the middle turns to face whoever's turn it is and swells as the hidden fuse burns down.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap">
 <style>
@@ -19,26 +19,27 @@ html{background:var(--deep)}
 html,body{min-height:100%}
 body{margin:0;background:linear-gradient(180deg,#0e4566 0,var(--bg) 45%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
-h1{font:700 clamp(24px,3.2vw,36px)/1.05 var(--pix);margin:0}
+h1{font:700 clamp(20px,2.2vw,28px)/1.05 var(--pix);margin:0}
 h2{font:600 17px/1.2 var(--pix);margin:16px 0 6px;color:var(--mut)}
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px max(16px,3vw) 8px;max-width:1400px;margin:0 auto}
-header .meta{color:var(--mut);font-size:14px;margin-top:4px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px max(16px,3vw) 4px;max-width:1400px;margin:0 auto}
+header .meta{color:var(--mut);font-size:13px;margin-top:2px}
 .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;padding:6px 10px;min-height:44px;font-size:16px}
+select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;padding:4px 10px;min-height:40px;font-size:15px}
 .file{display:inline-flex;align-items:center;cursor:pointer;font-family:var(--pix)}
 .file input{display:none}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:8px max(16px,3vw) 20px;max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;padding:6px max(16px,3vw) 20px;max-width:1400px;margin:0 auto}
 @media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* info tiles */
-.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
-.tile{background:rgba(4,24,42,.75);clip-path:var(--cut);padding:6px 14px;text-align:center;min-width:86px;border-bottom:3px solid var(--line)}
-.tile b{display:block;font:600 20px/1.2 var(--pix)}
-.tile small{color:var(--mut);font-size:13px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 6px}
+.tile{background:rgba(4,24,42,.75);clip-path:var(--cut);padding:3px 12px 4px;text-align:center;min-width:78px;border-bottom:3px solid var(--line);display:flex;gap:6px;align-items:baseline;justify-content:center}
+.tile b{font:600 17px/1.2 var(--pix)}
+.tile small{color:var(--mut);font-size:12px}
 .tile.hot b{color:var(--gold)}
 
 /* the scene */
 .stage{position:relative;height:420px;margin:0 auto;width:100%;overflow:hidden;clip-path:var(--cut);background:linear-gradient(180deg,#0f4f70 0,#0b3a57 60%,#082c44 100%)}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bubbles i{position:absolute;bottom:6%;width:8px;height:8px;border:2px solid rgba(190,230,255,.45);animation:rise 9s linear infinite}
 .bubbles i:nth-child(1){left:7%;animation-delay:-1s}.bubbles i:nth-child(2){left:23%;animation-delay:-5s;width:6px;height:6px}
@@ -47,8 +48,13 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 @keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:1}to{transform:translateY(-560px);opacity:0}}
 .center{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(78%,560px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;z-index:1}
 .slot{width:var(--P);height:var(--P);flex:none}
-.center .slot{margin:0 auto 4px}
-.seat .slot{height:calc(var(--P) * 1.2)}
+.center .slot{width:var(--Q);height:calc(var(--Q) * 1.4);margin:0 auto}
+.critter{width:calc(var(--P) * 1.15);line-height:0;animation:bob 1.6s ease-in-out infinite}
+.critter svg{width:100%;height:auto;display:block}
+.seat:nth-child(odd) .critter{animation-delay:-.8s}
+.seat.hold .critter{animation-duration:.5s;filter:drop-shadow(0 0 4px rgba(255,207,63,.9))}
+.seat.out .critter{animation:none;filter:grayscale(1)}
+@keyframes bob{50%{translate:0 -3px}}
 #prompt{font:700 clamp(17px,2.7vw,32px)/1.1 var(--pix);text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 #floor{display:inline-block;margin-top:6px;font:600 14px/1.3 var(--pix);padding:2px 10px;background:var(--gold);color:#3a2a00;clip-path:var(--cut)}
 #floor:empty{display:none}
@@ -58,7 +64,7 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 
 /* seats: [answer bubble] [puffer spot] [rock] [name tag] */
 .seat{position:absolute;transform:translateX(-50%);width:var(--sw,140px);display:flex;flex-direction:column;align-items:center;z-index:2;transition:opacity .3s}
-.bw{position:relative;height:36px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-start}
+.bw{position:relative;height:34px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-start}
 .bub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f4fbff;color:#08263a;font:600 15px/1.2 var(--pix);
   padding:4px 9px;border:3px solid var(--ok);box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .tail{position:absolute;left:50%;top:30px;width:8px;height:6px;transform:translateX(-50%);background:#f4fbff;clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -67,20 +73,23 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .bub.typing,.bub.think{border-color:var(--mut);text-decoration:none}
 .bub.old{opacity:.45}
 .bub.old+.tail{opacity:.45}
-.rock{width:min(80%,104px);line-height:0}
+.rock{width:min(70%,88px);line-height:0}
 .rock svg{width:100%;height:auto;display:block}
 .seat.hold .rock svg{filter:drop-shadow(0 0 6px rgba(255,207,63,.85))}
-.tag{position:relative;margin-top:2px;width:100%;background:rgba(4,24,42,.85);clip-path:var(--cut);border-bottom:3px solid var(--c,var(--line));padding:4px 6px 6px;text-align:center}
+.tag{position:relative;margin-top:2px;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;background:rgba(4,24,42,.85);clip-path:var(--cut);border-bottom:3px solid var(--c,var(--line));padding:3px 7px 5px;text-align:center}
 .nm{font:600 clamp(13px,1.5vw,16px)/1.15 var(--pix);overflow-wrap:anywhere;color:var(--c,var(--ink))}
-.hp{min-height:16px;margin-top:2px;line-height:0}
-.hp svg{width:14px;height:12px;margin:0 1px}
+.hp{min-height:14px;line-height:0;white-space:nowrap}
+.hp svg{width:12px;height:10px;margin:0 1px}
 .hp em{font:500 13px/16px var(--pix);color:var(--mut);font-style:normal}
-.mt{height:6px;background:#062033;margin-top:4px}
+.mt{flex:0 0 100%;height:5px;background:#062033;margin-top:3px}
 .mt div{height:100%;background:var(--ok);transition:width .5s}
 .seat.hold .tag{background:rgba(40,34,6,.9)}
 .seat.out{opacity:.4}
-.place{position:absolute;top:2px;right:4px;font:700 13px/1 var(--pix);color:var(--gold)}
-#puffer{position:absolute;left:0;top:0;width:var(--P);height:var(--P);pointer-events:none;z-index:3}
+.place{font:700 13px/1 var(--pix);color:var(--gold)}
+#puffer{position:absolute;left:0;top:0;width:var(--Q);height:var(--Q);pointer-events:none;z-index:3;transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}
+#pflip{width:100%;height:100%}
+#pflip.danger{animation:jit .12s steps(2) infinite}
+@keyframes jit{50%{translate:1px -1px}}
 #pz{width:100%;height:100%;transition:transform .3s}
 #pz svg,#burst svg{width:100%;height:100%;display:block}
 #burst{position:absolute;inset:-35%;opacity:0;transition:opacity .2s}
@@ -89,22 +98,23 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .float{position:absolute;transform:translate(-50%,-50%);font:700 clamp(18px,2.4vw,26px)/1 var(--pix);pointer-events:none;z-index:4;text-shadow:0 3px 0 rgba(0,0,0,.5);white-space:nowrap}
 
 /* caption, controls, used answers */
-#cap{font:600 clamp(18px,2.2vw,24px)/1.25 var(--pix);text-align:center;min-height:1.3em;margin:12px 0 2px;text-wrap:balance}
+#cap{font:600 clamp(17px,1.8vw,21px)/1.25 var(--pix);text-align:center;min-height:1.3em;margin:6px 0 0;text-wrap:balance}
 #cap .ok{color:var(--ok)} #cap .no{color:var(--bad)} #cap .pop{color:var(--coral)}
-#sub{text-align:center;color:var(--mut);font-size:14px;min-height:1.5em}
-.ctl{margin-top:8px;padding:8px 12px 10px;background:rgba(4,24,42,.7);clip-path:var(--cut)}
-.track{position:relative;height:44px}
-#scrub{width:100%;height:44px;margin:0;accent-color:var(--gold);cursor:pointer}
+#sub{text-align:center;color:var(--mut);font-size:13px;min-height:1.4em}
+.ctl{margin-top:4px;padding:2px 12px 6px;background:rgba(4,24,42,.7);clip-path:var(--cut)}
+.track{position:relative;height:30px}
+#scrub{width:100%;height:30px;margin:0;accent-color:var(--gold);cursor:pointer}
 .marks{position:absolute;left:8px;right:8px;top:0;height:8px;pointer-events:none}
 .marks b{position:absolute;width:4px;height:8px;transform:translateX(-50%)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-.btns button{min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:0;background:var(--sea);cursor:pointer;font:600 16px var(--pix);box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.btns button{min-width:40px;min-height:38px;padding:0 12px;border:0;border-radius:0;background:var(--sea);cursor:pointer;font:600 16px var(--pix);box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
 .btns button:hover{background:var(--sea2)}
 .btns button:active{box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
 .btns #play{background:var(--gold);color:#3a2a00;min-width:96px}
 #count{color:var(--mut);font-size:14px;min-width:110px;text-align:center}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hint{color:var(--mut);font-size:13px;text-align:center;margin-top:6px}
+.hint{color:var(--mut);font-size:12px;text-align:center;margin-top:3px}
+@media(max-height:820px) and (min-width:921px){.hint{display:none}}
 .used{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .used span{font:500 14px/1.3 var(--pix);padding:2px 8px 2px 6px;background:rgba(4,24,42,.75);clip-path:var(--cut)}
 .used span i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:0}
@@ -113,8 +123,9 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .tiers i{display:inline-block;width:8px;height:8px;margin-right:5px}
 
 /* side panel */
-aside{display:flex;flex-direction:column;gap:14px}
-.card{background:rgba(4,24,42,.7);clip-path:var(--cut);padding:12px 14px}
+aside{display:flex;flex-direction:column;gap:12px}
+@media(min-width:921px){aside{position:sticky;top:8px;max-height:calc(100vh - 16px)}aside>.card:has(#log){flex:1 1 auto;min-height:160px;display:flex;flex-direction:column}aside>.card #log{flex:1;max-height:none}}
+.card{background:rgba(4,24,42,.7);clip-path:var(--cut);padding:10px 14px}
 .card h2{margin-top:0}
 #log{max-height:min(56vh,620px);overflow-y:auto;margin:0;padding:0;list-style:none}
 #log li{display:flex;gap:8px;padding:6px 8px;cursor:pointer;font-size:14px;line-height:1.3}
@@ -137,7 +148,7 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 footer{max-width:1400px;margin:0 auto;padding:8px max(16px,3vw) 28px;color:var(--mut);font-size:14px}
 footer a{color:var(--gold)}
 @media(max-width:600px){.bub{font-size:14px;padding:3px 6px}.center{width:92%}.tile{min-width:0;flex:1 1 28%;padding:4px 6px}}
-@media(prefers-reduced-motion:reduce){#pz,.fuse .bar div,.mt div{transition:none}.bubbles{display:none}}
+@media(prefers-reduced-motion:reduce){.critter{animation:none}#puffer,#pflip,#pz,.fuse .bar div,.mt div{transition:none}.bubbles{display:none}}
 </style>
 </head>
 <body>
@@ -159,7 +170,7 @@ footer a{color:var(--gold)}
 <div class="wrap" id="main">
   <section>
     <div class="tiles" id="tiles"></div>
-    <div class="stage" id="stage">
+    <div class="stage" id="stage"><div id="world">
       <svg id="scene" aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="none"></svg>
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="center">
@@ -168,8 +179,8 @@ footer a{color:var(--gold)}
         <div id="floor"></div>
         <div class="fuse"><span id="fuseTxt"></span><div class="bar"><div id="fuseBar"></div></div></div>
       </div>
-      <div id="puffer" aria-hidden="true"><div id="pz"></div><div id="burst"></div></div>
-    </div>
+      <div id="puffer" aria-hidden="true"><div id="pflip"><div id="pz"></div></div><div id="burst"></div></div>
+    </div></div>
     <div id="cap"></div>
     <div id="sub"></div>
 <div class="ctl" id="ctl">
@@ -218,7 +229,7 @@ let DB = null;
 try { const txt = $("data").textContent.trim(); DB = txt && !txt.startsWith("/*") ? JSON.parse(txt) : null; } catch (e) { DB = null; }
 
 let G = null, i = 0, timer = null;
-let anim = 0, animMs = 0, puffPos = null;   // animation token, length of the current step's animation, puffer spot
+let anim = 0, animMs = 0;   // animation token, length of the current step's animation
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const speed = () => Number($("speed").value) || 1;
 const COLORS = ["#ff8fa3", "#5ec8e5", "#ffcf3f", "#b48cff", "#ff9f5a", "#7fd7ff", "#ffa8e0", "#c3e88d", "#f6f7a5", "#9fb3ff"];
@@ -278,6 +289,22 @@ function burstRows() {
 const BURST = sprite(burstRows(), {w: "#fffbe0", y: "#ffcf3f", c: "#ff6b4a"});
 function rng(seed) { let t = (seed + 1) * 2654435761 >>> 0; return () => ((t = (t ^ (t << 13)) >>> 0, t = (t ^ (t >>> 17)) >>> 0, t = (t ^ (t << 5)) >>> 0) % 1000) / 1000; }
 // every seat gets its own boulder, with a little moss on top
+const CRITTERS = {"fish": ["......ooooo.....", "....oobbbbboo...", "o..obbbbbbbbbbo.", "oo.obdbbbbbwkbbo", "obooobdbbbbwkbbo", "obbbbbdbbbbbbbmo", "obooobdbbbbbbbbo", "oo.obbdlllllbbo.", "o..obblllllbbo..", "....oobbbbboo...", "......ooooo....."],
+  "krill": ["..........o...o.", "...........o.o..", "......oooooooo..", "....oobdbdbdbbo.", "..oobdbdbdbdbwko", ".obbdbdbdbdbbbbo", "obbooooooooooo..", "oo..d.d.d.d.d...", "o..d.d.d.d.d....", "................"],
+  "crab": [".oo..........oo.", "obbo........obbo", "ob.o..k..k..o.bo", ".oo...o..o...oo.", "..oooooooooooo..", ".obbbbbbbbbbbbo.", "obbbdbbbbbbdbbbo", ".obbblllllbbbbo.", "..oooooooooooo..", ".o.o.o....o.o.o.", "o.o.o......o.o.o"],
+  "jelly": [".....oooooo.....", "...oobbbbbboo...", "..obblbbbbbbbo..", ".obllbbbbbbbbbo.", ".obbbbwkbbwkbbo.", ".obbbbbbbbbbbbo.", "obbbbbbmmbbbbbbo", "oddddddddddddddo", ".o.d..d..d..d.o.", "...d..d..d..d...", "..d..d..d..d....", "..d...d..d...d.."]};
+// a player's critter, drawn in their colour (body b, shade d, light l)
+function mix(hex, to, f) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * f));
+  return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
+}
+function critterOf(name, k) {
+  const n = String(name).toLowerCase(), kinds = Object.keys(CRITTERS);
+  return kinds.find(c => n.includes(c)) || kinds[k % kinds.length];
+}
+function critter(kind, color) {
+  return sprite(CRITTERS[kind], {o: "#081a28", b: color, d: mix(color, 0, .35), l: mix(color, 255, .45), w: "#ffffff", k: "#10131c", m: "#5a1f2e"});
+}
 function rock(seed) {
   const R = rng(seed + 7), W = 28, H = 12, cx = 13.5 + R() - .5, cy = 7.2, rows = [];
   const tilt = (R() - .5) * 0.5, bump = 0.6 + R() * 1.2, ph = R() * 6;
@@ -298,7 +325,7 @@ function rock(seed) {
 }
 // sand floor, a central clearing and some kelp, drawn on a grid that matches the stage shape
 function scene() {
-  const st = $("stage"), W = 128, H = Math.max(60, Math.round(W * st.clientHeight / Math.max(1, st.clientWidth)));
+  const st = $("world"), W = 128, H = Math.max(60, Math.round(W * st.offsetHeight / Math.max(1, st.offsetWidth)));
   const g = [...Array(H)].map(() => Array(W).fill("."));
   const cx = W / 2, cy = H * .5, a = W * .44, b = H * .4;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -384,6 +411,8 @@ function build(game) {
         S.holder = null; snap("end", e); break;
     }
   }
+  let r0 = 0;      // the puffer swells over a whole round (pop to pop), as the fuse carries over
+  for (const f of frames) { if (f.kind === "pop" || f.kind === "start") r0 = 0; if (f.fuseStart) r0 = Math.max(r0, f.fuseStart); f.r0 = r0 || null; }
   const color = Object.fromEntries(seats.map((s, k) => [s, COLORS[k % COLORS.length]]));
   const maxHearts = Object.fromEntries(seats.map(s => [s, Math.max(...frames.map(f => f.hearts[s]))]));
   return {seed: game.seed, seats, names, target, frames, promptOf, rules, color, maxHearts,
@@ -394,26 +423,34 @@ function build(game) {
 // two rows around the clearing: seats 0.. left to right on top, the rest right to left
 // on the bottom, so turn order runs clockwise. The centre band sits between the rows,
 // sized for the longest prompt of the game, so nothing can overlap.
-function placeSeats() {
-  const st = $("stage"), W = st.clientWidth, pad = 10, gap = 10;
-  st.style.setProperty("--P", Math.round(Math.max(32, Math.min(50, W * .056))) + "px");
-  if (!G) { st.style.height = Math.round(W * 11 / 16) + "px"; scene(); return; }
+let K = 1;                                   // world → screen scale
+// height the stage may use so stage + caption + controls fit on one screen
+function fitHeight() {
+  const st = $("stage"), sr = st.getBoundingClientRect(), below = $("ctl").getBoundingClientRect().bottom - sr.bottom;
+  const oneCol = innerWidth <= 920, top = oneCol ? 8 : sr.top + scrollY;
+  return Math.max(oneCol ? 300 : 340, innerHeight - top - below - 10);
+}
+function layout(W) {
+  const wd = $("world"), pad = 10, gap = 10;
+  wd.style.width = W + "px";
+  const P = Math.round(Math.max(32, Math.min(46, W * .052)));
+  wd.style.setProperty("--P", P + "px"); wd.style.setProperty("--Q", Math.round(P * 1.45) + "px");
+  if (!G) { const H = Math.round(W * 11 / 16); wd.style.height = H + "px"; return H; }
   const n = G.seats.length, nt = Math.ceil(n / 2), nb = n - nt;
   const colT = (W - 2 * pad) / nt;
-  st.style.setProperty("--sw", Math.round(Math.min(150, colT - gap)) + "px");
-  st.style.setProperty("--bw", Math.round(Math.min(230, colT - gap)) + "px");
+  wd.style.setProperty("--sw", Math.round(Math.min(150, colT - gap)) + "px");
+  wd.style.setProperty("--bw", Math.round(Math.min(230, colT - gap)) + "px");
   const sh = Math.max(...G.seats.map(s => $("seat" + s).offsetHeight));
-  const c = st.querySelector(".center"), pr = $("prompt"), fl = $("floor"), keep = [pr.textContent, fl.textContent];
+  const c = wd.querySelector(".center"), pr = $("prompt"), fl = $("floor"), keep = [pr.textContent, fl.textContent];
   c.style.height = "auto";
   pr.textContent = [...new Set(G.frames.map(f => G.promptOf(f.cat)))].sort((a, b) => b.length - a.length)[0] || keep[0];
   if (G.frames.some(f => f.floor)) fl.textContent = "Dive: Deep cut or rarer";
-  const ch = c.offsetHeight + 8; pr.textContent = keep[0]; fl.textContent = keep[1];
-  const arcT = nt >= 3 ? 14 : 0, arcB = nb >= 3 ? 14 : 0;
+  const ch = c.offsetHeight + 6; pr.textContent = keep[0]; fl.textContent = keep[1];
+  const arcT = nt >= 3 ? 12 : 0, arcB = nb >= 3 ? 12 : 0;
   const y0 = pad + arcT, yc = y0 + sh + gap, y1 = yc + ch + gap;
-  const H = Math.round(y1 + sh + arcB + pad + 7 * W / 128);   // + room for the sand (7 of 128 columns)
-  if (st.clientHeight !== H) st.style.height = H + "px";
+  const H = Math.round(y1 + sh + arcB + pad + 3 * W / 128);  // + a strip of sand
+  wd.style.height = H + "px";
   c.style.top = yc + "px"; c.style.height = ch + "px";
-  scene();
   const row = (list, y, arc, dir) => {
     const m = list.length, col = (W - 2 * pad) / Math.max(1, m);
     list.forEach((s, j) => {
@@ -424,20 +461,35 @@ function placeSeats() {
   };
   row(G.seats.slice(0, nt), y0, arcT, -1);
   row(G.seats.slice(nt).reverse(), y1, arcB, 1);
+  return H;
+}
+// Lay the world out wider than the stage when the screen is short, then scale it
+// down to fit: everything shrinks together, so nothing starts to overlap.
+function placeSeats() {
+  const st = $("stage"), Ws = st.clientWidth, avail = fitHeight();
+  let k = 1, H = layout(Ws);
+  for (let it = 0; it < 4 && H * k > avail + 1; it++) {
+    k = Math.max(.55, Math.min(1, k * avail / (H * k)));
+    H = layout(Ws / k);
+  }
+  K = k;
+  $("world").style.transform = k < 1 ? `scale(${k})` : "";
+  st.style.height = Math.round(H * k) + "px";
+  scene();
 }
 
 function mountGame(game) {
   stop();
   G = build(game);
   runResults(game.run || "");
-  const st = $("stage");
+  const st = $("world");
   st.querySelectorAll(".seat").forEach(n => n.remove());
   G.seats.forEach((s, k) => {
     const d = document.createElement("div");
     d.className = "seat";
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
-    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="slot"></div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
+    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter">${critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
@@ -450,7 +502,6 @@ function mountGame(game) {
   $("meta").textContent = `Seed ${G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
     (won !== undefined ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`);
   try { history.replaceState(null, "", "#game-" + G.seed); } catch (e) {}
-  puffPos = null;
   go(0);
 }
 const mark = (k, c) => `<b style="left:${(100 * k / Math.max(1, G.frames.length - 1)).toFixed(2)}%;background:${c}"></b>`;
@@ -481,10 +532,8 @@ function go(k) {
   $("count").textContent = `step ${i} / ${G.frames.length - 1}`;
   $("prompt").textContent = G.promptOf(f.cat);
   $("floor").textContent = f.floor ? `Dive: ${TIER_NAME[f.floor] || f.floor} or rarer` : "";
-  if (f.fuse !== null && f.fuseStart) {
-    $("fuseTxt").textContent = `Hidden fuse: ${sec(f.fuse)} left`;
-    $("fuseBar").style.width = (100 * f.fuse / f.fuseStart) + "%";
-  } else { $("fuseTxt").textContent = "Hidden fuse"; $("fuseBar").style.width = "0%"; }
+  // an animated answer starts from the fuse before it; effects() ticks it down while they type
+  setFuse(f, fwd && f.kind === "attempt" ? fuseBefore(i) : f.fuse, 0);
 
   for (const s of G.seats) {
     const d = $("seat" + s), out = f.place[s] !== undefined && f.hearts[s] <= 0;
@@ -500,12 +549,9 @@ function go(k) {
     if (bb) { b.textContent = bb.text || "(nothing)"; b.className = "bub" + (bb.ok ? "" : " no") + (bb.turn !== f.turn ? " old" : ""); }
   }
 
-  // puffer: near the holder, swells as the fuse burns; tossed in an arc when it changes hands
+  // puffer: sits in the middle, turns to face whoever holds it
   const pf = $("puffer");
-  const hold = f.kind === "pop" ? e.seat : f.holder;
-  tossTo(hold, fwd);
-  const burn = f.fuseStart ? 1 - (f.fuse ?? f.fuseStart) / f.fuseStart : 0;
-  $("pz").style.transform = `scale(${(0.85 + 0.35 * burn).toFixed(3)})`;
+  aimAt(f.kind === "pop" ? e.seat : f.holder);
   pf.classList.toggle("popped", f.kind === "pop");
   pf.hidden = f.kind === "end";
 
@@ -528,27 +574,56 @@ function usedList(f, e) {
     : `<span style="border-style:dashed;color:var(--mut)">none yet</span>`;
 }
 
-// the puffer sits in the holder's own spot above their rock (or above the prompt between turns)
+// where floating text and the puffer's aim go: the seat's critter (or the middle)
 function slotOf(seat) {
-  return seat !== null && seat !== undefined && G.seats.includes(seat) ? $("seat" + seat).querySelector(".slot") : $("cslot");
+  return seat !== null && seat !== undefined && G.seats.includes(seat) ? $("seat" + seat).querySelector(".critter") : $("cslot");
 }
-function puffSpot(seat) {
-  const r = slotOf(seat).getBoundingClientRect(), sr = $("stage").getBoundingClientRect();
-  return {x: r.left - sr.left, y: r.top - sr.top};
+function mid(el) {     // centre of an element, in world units
+  const r = el.getBoundingClientRect(), wr = $("world").getBoundingClientRect();
+  return {x: (r.left - wr.left + r.width / 2) / K, y: (r.top - wr.top + r.height / 2) / K};
 }
-const T = p => `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
-function tossTo(seat, animate) {
-  const pf = $("puffer"), to = puffSpot(seat), from = puffPos;
-  pf.getAnimations().forEach(a => a.cancel());
-  pf.style.transform = T(to);
-  puffPos = to;
-  if (!animate || !from || Math.hypot(to.x - from.x, to.y - from.y) < 4) return 0;
-  const mid = {x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - $("stage").clientHeight * 0.16};
-  const ms = 520 / speed();
-  pf.animate([{transform: T(from)}, {transform: T(mid) + " rotate(-180deg)"}, {transform: T(to) + " rotate(-360deg)"}],
-             {duration: ms, easing: "cubic-bezier(.4,0,.3,1)"});
-  return ms;
+let aimRot = 0;
+function aimAt(seat) {
+  const pf = $("puffer"), c = mid($("cslot")), Q = pf.offsetWidth;
+  pf.style.left = (c.x - Q / 2) + "px"; pf.style.top = (c.y - Q / 2) + "px";
+  let rot = 0, flip = 1;
+  if (seat !== null && seat !== undefined && G.seats.includes(seat)) {
+    const t = mid(slotOf(seat)), a = Math.atan2(t.y - c.y, t.x - c.x) * 180 / Math.PI;
+    flip = Math.abs(a) > 90 ? -1 : 1;                 // the sprite faces right; mirror it for the left side
+    rot = flip < 0 ? (a > 0 ? a - 180 : a + 180) : a;
+  }
+  aimRot = rot;
+  pf.style.rotate = rot.toFixed(1) + "deg";
+  $("pflip").style.scale = flip + " 1";
 }
+// fuse bar, fuse text and puffer size for a fuse value; ms > 0 eases there (the clock ticking)
+function swell(f, fuse) { const r0 = f.r0 || f.fuseStart; return r0 && fuse !== null ? 0.75 + 0.6 * Math.min(1, Math.max(0, 1 - fuse / r0)) : 0.75; }
+function setFuse(f, fuse, ms) {
+  const bar = $("fuseBar"), pz = $("pz"), has = fuse !== null && f.fuseStart;
+  [bar, pz].forEach(el => { el.style.transition = "none"; });
+  if (ms) void bar.offsetWidth;                  // commit the start value before easing
+  const tr = ms ? `${ms}ms linear` : ".3s";
+  bar.style.transition = `width ${tr}`; pz.style.transition = `transform ${tr}`;
+  bar.style.width = has ? (100 * fuse / f.fuseStart) + "%" : "0%";
+  const sc = swell(f, fuse);
+  pz.style.transform = `scale(${sc.toFixed(3)})`;
+  $("pflip").classList.toggle("danger", sc > 1.2 && !RM);
+  $("fuseTxt").textContent = has ? `Hidden fuse: ${sec(fuse)} left` : "Hidden fuse";
+}
+function fuseBefore(k) {
+  const f = G.frames[k], p = G.frames[k - 1];
+  return p && p.turn === f.turn && p.fuse !== null ? p.fuse : f.fuseStart;
+}
+function tickFuse(f, from, ms) {     // count the fuse down from `from` to f.fuse over ms
+  if (f.fuse === null || from === null) return;
+  setFuse(f, from, 0);
+  requestAnimationFrame(() => setFuse(f, f.fuse, ms));
+  const steps = Math.max(1, Math.floor(ms / 100));
+  for (let j = 1; j <= steps; j++) later(ms * j / steps, () => {
+    $("fuseTxt").textContent = `Hidden fuse: ${sec(from + (f.fuse - from) * j / steps)} left`;
+  });
+}
+
 function floatText(seat, text, color, delay = 0) {
   later(delay, () => {
     const r = slotOf(seat).getBoundingClientRect(), sr = $("stage").getBoundingClientRect(), d = document.createElement("div");
@@ -568,6 +643,7 @@ function effects(f) {
     const think = Math.min(900, Math.max(250, (e.spent_ms || 1500) * 0.12)) / sp;
     const per = Math.max(18, Math.min(75, 700 / Math.max(1, text.length))) / sp;
     const typed = think + per * text.length;
+    tickFuse(f, fuseBefore(i), typed);              // the clock runs while they think and type
     b.hidden = false; b.className = "bub think"; b.textContent = "•••";
     $("cap").innerHTML = `${nm(e.seat)}: “…”`; $("sub").textContent = "thinking…";
     for (let c = 1; c <= text.length; c++) later(think + per * c, () => {
@@ -583,7 +659,7 @@ function effects(f) {
         floatText(e.seat, "+" + e.points, `var(--t-${e.tier})`);
         if (e.heart_gained) floatText(e.seat, "+♥", "var(--coral)", 250 / sp);
         const nx = G.frames[i + 1];      // the answer is in: toss the puffer on right away
-        if (nx && nx.kind === "attempt" && nx.holder !== e.seat) later(380 / sp, () => tossTo(nx.holder, true));
+        if (nx && nx.kind === "attempt" && nx.holder !== e.seat) later(380 / sp, () => aimAt(nx.holder));
       } else {
         b.animate([{translate: "0 0"}, {translate: "-7px 0"}, {translate: "7px 0"}, {translate: "-5px 0"}, {translate: "0 0"}],
                   {duration: 320 / sp});
@@ -595,6 +671,7 @@ function effects(f) {
                        {duration: 420 / sp});
     $("burst").animate([{transform: "scale(.2)"}, {transform: "scale(1.25)"}, {transform: "scale(1)"}], {duration: 380 / sp, easing: "ease-out"});
     floatText(e.seat, f.place[e.seat] ? "OUT" : "−♥", "var(--coral)");
+    $("seat" + e.seat).querySelector(".critter").animate([{rotate: "0deg"}, {rotate: "-14deg"}, {rotate: "12deg"}, {rotate: "-8deg"}, {rotate: "0deg"}], {duration: 520 / sp});
     animMs = 700 / sp;
   } else if (f.kind === "category" || f.kind === "start") {
     $("prompt").animate([{opacity: 0, scale: .7}, {opacity: 1, scale: 1.06}, {scale: 1}], {duration: 520 / sp, easing: "ease-out"});
@@ -706,8 +783,9 @@ addEventListener("keydown", ev => {
   else return;
   ev.preventDefault();
 });
-let lastW = 0;   // only react to width changes: placeSeats sets the height itself
-const ro = new ResizeObserver(() => { const w = $("stage").clientWidth; if (w === lastW) return; lastW = w; placeSeats(); if (G) { puffPos = null; anim++; go(i); } }); ro.observe($("stage"));
+let lastFit = "";   // re-fit when the width or the screen height changes (placeSeats sets the height itself)
+function refit() { const key = $("stage").clientWidth + "x" + innerHeight; if (key === lastFit) return; lastFit = key; placeSeats(); if (G) { anim++; go(i); } }
+new ResizeObserver(refit).observe($("stage")); addEventListener("resize", refit);
 
 // ---------- loading ----------
 function parseJsonl(text) {
