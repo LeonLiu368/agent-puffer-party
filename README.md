@@ -196,7 +196,7 @@ dolphinfish) are dropped.
 lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
 *2 strong + 2 weak bots that answer in about 1 s, 200 games each.
 
-`--min-tier schooler|rare|deepcut` adds the same fixed floor to any preset. Models are told
+Only the `rare` preset turns this on; every other preset has no fixed floor. Models are told
 what it means in plain words ("only answers fewer than about 20 in 100 people would name").
 A common answer is rejected as "too common" and costs the attempt.
 

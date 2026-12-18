@@ -179,3 +179,9 @@ def test_presets_build():
     from puffer_bench.rules import PRESETS
     for p in PRESETS.values():
         Settings(**p)
+
+
+def test_only_the_rare_preset_has_a_fixed_floor():
+    from puffer_bench.rules import PRESETS
+    assert Settings().min_tier is None
+    assert {k for k, v in PRESETS.items() if Settings(**v).min_tier} == {"rare"}
