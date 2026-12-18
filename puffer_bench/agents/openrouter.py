@@ -98,6 +98,25 @@ def auth_headers(api_key: str | None, base_url: str | None = None) -> dict:
     return {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
 
+MAX_REASONING_CHARS = 8_000
+
+
+def reasoning_text(msg: dict) -> str:
+    """The model's thinking, as the provider returns it (OpenRouter: "reasoning", or
+    "reasoning_details" with text or summary parts). Some providers send it only encrypted
+    or not at all: then "". Logged for spectators only; no player ever sees it."""
+    parts = []
+    for d in msg.get("reasoning_details") or []:
+        if isinstance(d, dict):
+            t = d.get("text") or d.get("summary")
+            if isinstance(t, list):
+                t = "\n".join(x.get("text", "") if isinstance(x, dict) else str(x) for x in t)
+            if t:
+                parts.append(str(t))
+    text = "\n".join(parts) or (msg.get("reasoning") if isinstance(msg.get("reasoning"), str) else "") or ""
+    return text[:MAX_REASONING_CHARS]
+
+
 def parse_answer(text: str) -> str:
     for line in (text or "").splitlines():
         line = line.strip()
@@ -222,7 +241,8 @@ class OpenRouterAgent(Agent):
                 "finish_reason": choice.get("finish_reason"),
                 # hit max_tokens before writing an answer (usually while thinking)
                 "cut_off": choice.get("finish_reason") == "length" and not text.strip(),
-                "raw_text": text[:200],
+                "raw_text": text[:1000],
+                "reasoning_text": reasoning_text(msg),
             },
         )
 

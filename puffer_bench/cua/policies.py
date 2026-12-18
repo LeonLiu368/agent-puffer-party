@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from ..agents.base import Agent
-from ..agents.openrouter import Transport, auth_headers, chat_url, post_chat
+from ..agents.openrouter import Transport, auth_headers, chat_url, post_chat, reasoning_text
 from .agent import Decision, Policy, Screen
 
 CUA_SYSTEM_PROMPT = """You are playing a party word game in a web browser. You see a screenshot of your screen.
@@ -137,7 +137,8 @@ class VisionPolicy(Policy):
             url=chat_url(self.base_url), transport=self.transport, max_retries=self.max_retries,
             backoff_s=self.backoff_s, sleep=self.sleep, label=self.model)
         choice = data["choices"][0]
-        text = (choice.get("message") or {}).get("content") or ""
+        msg = choice.get("message") or {}
+        text = msg.get("content") or ""
         if isinstance(text, list):                  # some servers return content parts
             text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
         usage = data.get("usage") or {}
@@ -152,7 +153,8 @@ class VisionPolicy(Policy):
                    "prompt_tokens": usage.get("prompt_tokens"), "completion_tokens": out_tokens,
                    "cost_usd": usage.get("cost"), "retries": retries,
                    "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0,
-                   "cut_off": choice.get("finish_reason") == "length" and not actions},
+                   "cut_off": choice.get("finish_reason") == "length" and not actions,
+                   "reasoning_text": reasoning_text(msg)},
             note=(note + " | " if note else "") + text[:200],
         )
 

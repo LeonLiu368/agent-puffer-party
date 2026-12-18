@@ -1,7 +1,7 @@
 import pytest
 
 from puffer_bench.agents.base import Observation, PlayerView
-from puffer_bench.agents.openrouter import (AdapterError, OpenRouterAgent, URL, parse_answer,
+from puffer_bench.agents.openrouter import (AdapterError, OpenRouterAgent, URL, parse_answer, reasoning_text,
                                             parse_spec)
 
 
@@ -102,3 +102,19 @@ def test_parse_spec():
     assert a.model == "anthropic/some-model"
     assert a.provider_order == ["anthropic", "amazon-bedrock"]
     assert parse_spec("openrouter:meta/x:free").model == "meta/x:free"
+
+
+def test_reasoning_text_is_logged_when_the_provider_sends_it():
+    code, data = ok_response()
+    data["choices"][0]["message"]["reasoning"] = "Salmon is used; pick something rarer."
+    act = agent(FakeTransport([(code, data)])).act(obs())
+    assert act.usage["reasoning_text"] == "Salmon is used; pick something rarer."
+    assert agent(FakeTransport([ok_response()])).act(obs()).usage["reasoning_text"] == ""
+
+
+def test_reasoning_text_reads_details_and_skips_encrypted_parts():
+    msg = {"reasoning_details": [{"type": "reasoning.summary", "summary": "think about rare fish"},
+                                 {"type": "reasoning.encrypted", "data": "xxxx"},
+                                 {"type": "reasoning.text", "text": "Oarfish is rare."}]}
+    assert reasoning_text(msg) == "think about rare fish\nOarfish is rare."
+    assert reasoning_text({"reasoning": "x" * 20_000}) == "x" * 8_000

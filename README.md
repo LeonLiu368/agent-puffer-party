@@ -278,6 +278,16 @@ Set `reasoning` on purpose. Some models think only sometimes; with a small
 cap they run out of tokens before answering. The runner prints a warning
 when this happens in more than 2% of attempts (`cut_off_rate` in summary.json).
 
+Every LLM attempt logs `usage.reasoning_tokens` and, when the provider returns it,
+`usage.reasoning_text` (up to 8,000 characters; spectators only, no player sees it). The
+viewer shows it under "Thinking" in the step panel. Some providers return a summary, or
+nothing.
+
+`reasoning=low` is a ceiling, not a fixed amount: models with adaptive thinking decide
+for themselves. Checked 2026-12-18: Claude Haiku 5.5 at `low` used **0 thinking tokens**
+in 159 game answers; at `high` it thought (~145 tokens) on a "name a rare fish" prompt.
+So compare models by the thinking tokens they actually used, not by the setting.
+
 ### First live run (Claude Haiku 5.5, 4 games, reasoning off; `bench` + rising floor + 3 strikes, a preset since removed)
 
 | | Browser seat | Text seat |
