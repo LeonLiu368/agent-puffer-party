@@ -1,0 +1,362 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name an herb or spice",
+ "date": "2026-07-20",
+ "items": [
+  {
+   "answer": "Mahleb",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Annatto",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Asafoetida",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Borage",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Celery seed",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chervil",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Curry leaf",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Epazote",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Galangal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grains of paradise",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Herbes de Provence",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Juniper berries",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Long pepper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lovage",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mace",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Makrut lime leaves",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nigella",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ras el hanout",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Savory",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shiso",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sorrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Szechuan pepper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Za'atar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Allspice",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Anise",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Caraway",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chipotle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chives",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Fennel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Fenugreek",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Five spice",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Garam masala",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Horseradish",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lemongrass",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Marjoram",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mustard seed",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Onion powder",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Poppy seeds",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sesame seeds",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Star anise",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sumac",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tarragon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Wasabi",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "White pepper",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bay leaf",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cardamom",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cayenne",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Chili powder",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cilantro",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cloves",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cumin",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Curry powder",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Dill",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ginger",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Mint",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Nutmeg",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Oregano",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Paprika",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Parsley",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Red pepper flakes",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Rosemary",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Sage",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Thyme",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Turmeric",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Vanilla",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Saffron",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Basil",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Cinnamon",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Garlic",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Pepper",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Salt",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

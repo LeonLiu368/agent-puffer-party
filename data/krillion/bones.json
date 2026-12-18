@@ -1,0 +1,297 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a bone in the human body",
+ "date": "2026-07-19",
+ "items": [
+  {
+   "answer": "Stapes",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Atlas",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Axis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Capitate",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuboid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuneiforms",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ethmoid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hamate",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hyoid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Incus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Inferior nasal concha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lacrimal bone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lunate",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Malleus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Navicular",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palatine bone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pisiform",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scaphoid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sphenoid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trapezium",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trapezoid bone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Triquetrum",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Vomer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Calcaneus",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Carpals",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Frontal bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ilium",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ischium",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Maxilla",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Metacarpals",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Metatarsals",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nasal bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Occipital bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Parietal bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Phalanges",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pubis",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sacrum",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Talus",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tarsals",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Temporal bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Zygomatic bone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Clavicle",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Fibula",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Humerus",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Mandible",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Patella",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pelvis",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Radius",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Scapula",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Sternum",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Tibia",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ulna",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Vertebra",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Coccyx",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Femur",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Rib",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Skull",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Spine",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

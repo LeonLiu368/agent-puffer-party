@@ -1,0 +1,267 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name an insect",
+ "date": "2026-07-26",
+ "items": [
+  {
+   "answer": "Treehopper",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Antlion",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Assassin bug",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Botfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Caddisfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Damselfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dung beetle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hoverfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lacewing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leaf insect",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leafhopper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mayfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Midge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sawfly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stonefly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tsetse fly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Water strider",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Weevil",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aphid",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bed bug",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bumblebee",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cicada",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Earwig",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Fruit fly",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hornet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Horsefly",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "June bug",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Katydid",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Louse",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mantis",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Silverfish",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Stink bug",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Termite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Beetle",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Caterpillar",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cockroach",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cricket",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Dragonfly",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Firefly",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Flea",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Gnat",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Grasshopper",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ladybug",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Locust",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Moth",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Wasp",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Stick insect",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Ant",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Bee",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Butterfly",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Fly",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Mosquito",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

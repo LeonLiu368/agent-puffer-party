@@ -1,0 +1,4287 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a type of living bird (general types; species names are grouped)",
+ "date": "2026-10-02",
+ "items": [
+  {
+   "answer": "Hoatzin",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Oilbird",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Accentor",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Adjutant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Akalat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Akepa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Alauahio",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Alethe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Amakihi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Amazon parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ani",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ant tanager",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antpecker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antpipit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antpitta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antthrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antvireo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Antwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Apalis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aracari",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Argus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Asity",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Astrapia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Attila",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Auklet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Avadavat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Babax",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bamboo partridge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bamboo tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Banded pitta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Barbet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Barbtail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Barbthroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bare-eye",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Barred woodcreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Barwing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Batis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bay owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Baywing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Baza",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bean goose",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bearded greenbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Beardless tyrannulet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Becard",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bellbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bentbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Berryeater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Berryhunter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Berrypecker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bishop",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Black cockatoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Black hawk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Black tit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Black tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Black-capped babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blackcap",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bleeding-heart",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blossomcrown",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blue flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blue magpie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blue pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluebonnet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluetail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boatbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boobook",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boubou",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bristle tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bristlebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bristlebird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bristlefront",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bristlehead",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Broadbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bronze cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bronze-naped pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bronzewing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brown dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brownbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brush cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brush warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brushfinch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brushturkey",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buffalo weaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bulbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush chat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush lark",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush quail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush sparrow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bush-hen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bushbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bushshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bushtit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bustard",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Butcherbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buttonquail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cacholote",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cacique",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cactus finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Caique",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Camaroptera",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Canary-flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Canastero",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Capercaillie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Caracara",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Casiornis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chachalaca",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chanting goshawk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chat-tanager",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chat-tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chatterer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chiffchaff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chlorophonia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chlorospingus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chough",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cicadabird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cinclodes",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cisticola",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Citril",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cliff swallow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cnemoscopus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cochoa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cock-of-the-rock",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Collared dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Conebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Conure",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cordon-bleu",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Corella",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cotinga",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Coua",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Coucal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Courser",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crab-plover",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crag martin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crake",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crescentchest",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crested guineafowl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crested tern",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crested tinamou",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crimsonwing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crocias",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crombec",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crowned crane",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crowned pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuckoo-dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuckoo-hawk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuckoo-roller",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cuckooshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cupwing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Curassow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Currawong",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cutia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dacnis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Daggerbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dapple-throat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dipper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Diving petrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dollarbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Donacobius",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Doradito",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dotterel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Double-collared sunbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dowitcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Drongo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Drongo-cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dwarf kingfisher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eagle owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eared nightjar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eared pheasant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Earthcreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eclectus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Elachura",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Elaenia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Elepaio",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Emerald dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Emerald-toucanet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Emu-wren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Emutail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eremomela",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Euphonia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fairy-bluebird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fairywren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Falconet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fantail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fieldwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fig parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Figbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Finchbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Finfoot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fire-eye",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fireback",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Firecrest",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Firecrown",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Firefinch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Firetail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fiscal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fish eagle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fish owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fishing owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flameback",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flatbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Florican",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flowerpecker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flowerpiercer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flufftail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flycatcher-shrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flyrobin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fody",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Foliage-gleaner",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forest falcon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forest flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forest rail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forest robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forktail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Francolin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Friarbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fruit dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fruitcrow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fruiteater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fulmar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fulvetta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gallinule",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gallito",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gerygone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Giant honeyeater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Giant petrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gnatcatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gnateater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gnatwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Go-away-bird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Godwit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Golden bulbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Golden plover",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Golden weaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Goldeneye",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Goldenthroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gonolek",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grass finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grass owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grassbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grasshopper warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grassquit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grasswren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Green magpie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Green pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greenbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greenlet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greenshank",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grey hornbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grey shrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greytail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grosbeak-canary",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground hornbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground jay",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground roller",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground sparrow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ground warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Guan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hamerkop",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hanging parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Harrier-hawk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hawk owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hawk-cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hawk-eagle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Heathwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Heleia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Helmetcrest",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Helmetshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hemispingus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hill myna",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hillstar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hobby",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honey buzzard",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honeybird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honeyguide",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hoopoe-lark",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hornero",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Houbara",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Huet-huet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hwamei",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hylia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hyliota",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hylocitrea",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hypocolius",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ibisbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ifrita",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Illadopsis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Imperial pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Inca finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Indigobird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Inezia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Iora",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jacamar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jayshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jery",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jewel-babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kagu",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "King parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kingbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kinglet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kiskadee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kittiwake",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Knot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Koel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Korhaan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lancebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Laniisoma",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Laughingthrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leaf warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leafbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leaftosser",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leiothrix",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Limestone babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Limpkin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Liocichla",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lizard cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Logrunner",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Long-billed lark",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Long-tailed cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Long-tailed woodcreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Longbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Longclaw",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Longspur",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lophorina",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lory",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Magpie-jay",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Magpie-robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Malimbe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Malkoha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manakin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manucode",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Marsh harrier",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Marshbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Masked owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Masked weaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Megapode",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Melampitta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Melidectes",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mesite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Metaltail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Minivet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Minla",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Monal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Monal-partridge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Monarch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Monjita",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Motmot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mountain greenbul",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mountain pigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mountain toucan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mountain-gem",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mourner",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mouse-warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mousebird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mudnester",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Munia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Murrelet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Myiobius",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Myza",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Myzomela",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Native hen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Needletail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Newtonia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nicator",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nightingale-thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nightingale-wren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nigrita",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Niltava",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Noddy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nothura",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nunbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nunlet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nutcracker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oliveback",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Openbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oropendola",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ovenbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Owlet-nightjar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Painted-snipe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palm crow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palm swift",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palm thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palm-tanager",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palmchat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paradigalla",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paradise flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paradise kingfisher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paradise whydah",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paradise-crow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pardalote",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parisoma",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parotia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parrotbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parrotfinch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parrotlet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parula",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peacock-pheasant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peltops",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Penduline tit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peppershrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pewee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Phalarope",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Philentoma",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piculet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pied babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pied fantail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piedtail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pinktail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pintail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pionus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piping guan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pipit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piprites",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pitohui",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pitta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Plains-wanderer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Plantain-eater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Plantcutter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ploughbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Plovercrest",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Plumeleteer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pochard",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pond heron",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Poorwill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pratincole",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Prinia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Prion",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Puffback",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Puffbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Puffleg",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Purpletuft",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy goose",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pygmy woodpecker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pytilia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Quail-dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Quail-thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Quelea",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Racket-tail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rail-babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rayadito",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Recurvebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Red cotinga",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Red-billed hornbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Redshank",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Reed warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Reedhaunter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Reedling",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Reef heron",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rhabdornis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Riflebird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Robin-chat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rock chat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rock thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rockfowl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rockjumper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rockwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Roller",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rosefinch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rosy finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rubythroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rufous fantail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rufous warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sabrewing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Saddleback",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sage-grouse",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Saltator",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sand plover",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sandgrouse",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sapayoa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Satinbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Saw-wing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scaup",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Schiffornis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scimitar babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scimitarbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scops owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scoter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Screamer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrub flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrub robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrub tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrubbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrubfowl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scrubwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scythebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seed finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seedcracker",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seedeater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seedsnipe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seriema",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Serin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Serpent eagle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shag",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shama",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sharpbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sheartail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sheathbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shelduck",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shining parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shortwing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shoveler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrike-babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrike-flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrike-tanager",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrike-tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrike-vireo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrikebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shrikethrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shriketit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sibia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sicklebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Silktail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Silky-flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Silverbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sirystes",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Siskin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sittella",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Skimmer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Slaty antshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Snake eagle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Snowcock",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Snowfinch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Social weaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Softtail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Solitaire",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Songlark",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sooty boubou",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spadebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sparrow-lark",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sparrow-weaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Speirops",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spiderhunter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spindalis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spinebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spinetail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spotted eagle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spurfowl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Squirrel-cuckoo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Starfrontlet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Starthroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Steamer duck",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stilt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stint",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stipplethroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stitchbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stone-curlew",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stonechat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Storm petrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Straightbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Streaked antwren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Streaked fantail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Streamertail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Striped babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stubtail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sugarbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunangel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunbird-asity",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunbittern",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Swamphen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Swiftlet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tachuri",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tailorbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tapaculo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tattler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tchagra",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tesia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tetraka",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thicket fantail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thicketbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thistletail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thornbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thornbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thorntail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thrush-tanager",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tiger heron",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tiger parrot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tinamou",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tinkerbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tit-babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tit-flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tit-spinetail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tit-tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tit-warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tityra",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tody",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tody-flycatcher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tody-tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Toucanet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tragopan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trainbearer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tree finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Treecreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Treehunter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Treepie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Treerunner",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Treeswift",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trembler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Triller",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trogon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tropicbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Troupial",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Trumpeter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tuftedcheek",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Turaco",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Turnstone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Twinspot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Twistwing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tyrannulet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tyrant-manakin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Umbrellabird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Vanga",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Violetear",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Visorbearer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wagtail-tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wallcreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Warbler-finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Warbling antbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Water tyrant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Waterthrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wattle-eye",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wattlebird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wattled honeyeater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Waxbill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wedgebill",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wheatear",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whimbrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whipbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whistler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whistling duck",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whistling thrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "White-eye",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whiteface",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whitehead",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whitestart",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whitethroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whitetip",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whydah",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Widowbird",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wigeon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood hoopoe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood owl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood partridge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood pewee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood quail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood rail",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wood wren",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodcreeper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodhaunter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodhen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodland warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodnymph",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodshrike",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodstar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Woodswallow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wren-babbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wren-warbler",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wrenthrush",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wryneck",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xenops",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellow finch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellow robin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellowlegs",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellownape",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellowthroat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yuhina",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Anhinga",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Auk",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Avocet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Barn owl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bee-eater",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bird-of-paradise",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bittern",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bobwhite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Booby",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bowerbird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bullfinch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bunting",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cassowary",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Catbird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chaffinch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Coot",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cormorant",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cowbird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Crossbill",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Curlew",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Egret",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Eider",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Flicker",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Flycatcher",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Frigatebird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Frogmouth",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Gannet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Goldfinch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Goshawk",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Grackle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Grebe",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Greenfinch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Grosbeak",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Grouse",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Guillemot",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Guinea fowl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Harrier",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Honeycreeper",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Honeyeater",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hoopoe",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hornbill",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "House martin",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ibis",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jacana",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jackdaw",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Junco",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Junglefowl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Kestrel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Kite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Kookaburra",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lapwing",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lark",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Linnet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Loon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lorikeet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lovebird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lyrebird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Martin",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Meadowlark",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Merganser",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Moorhen",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Murre",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mynah",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Night heron",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nighthawk",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nightjar",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nuthatch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Oriole",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Osprey",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Oxpecker",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Oystercatcher",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Partridge",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Petrel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Phoebe",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Plover",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Potoo",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Prairie-chicken",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ptarmigan",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Quetzal",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rail",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Redstart",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rhea",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rockhopper penguin",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rosella",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sandpiper",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sapsucker",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Screech owl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Scrub jay",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sea eagle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Secretarybird",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Shearwater",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Shoebill",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Shrike",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Skua",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Skylark",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Snipe",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sparrowhawk",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Spoonbill",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Swift",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tanager",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Teal",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tern",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Thrasher",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Thrush",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tit",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Titmouse",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Towhee",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Turtle dove",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Vireo",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Wagtail",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Warbler",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Waxwing",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Weaver",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Whip-poor-will",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Woodcock",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Albatross",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Blackbird",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Bluebird",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Buzzard",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Canary",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cardinal",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Chickadee",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cockatoo",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Condor",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Crane",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cuckoo",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Dove",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Emu",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Falcon",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Flamingo",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Goose",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Heron",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Horned owl",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Jay",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Kingfisher",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Kiwi",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Macaw",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Magpie",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Mockingbird",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Nightingale",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ostrich",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Parakeet",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Peacock",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pelican",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pheasant",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Puffin",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Quail",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Raven",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Roadrunner",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Starling",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Stork",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Swallow",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Toucan",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Vulture",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Wren",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Chicken",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Crow",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Duck",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Eagle",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Finch",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Hawk",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Hummingbird",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Owl",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Parrot",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Penguin",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Pigeon",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Robin",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Seagull",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Sparrow",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Swan",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Turkey",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Woodpecker",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

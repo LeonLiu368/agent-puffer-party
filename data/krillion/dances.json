@@ -1,0 +1,467 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a style of dance",
+ "date": "2026-07-23",
+ "items": [
+  {
+   "answer": "Tarantella",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Bharatanatyam",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bolero",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boogaloo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boogie-woogie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Burlesque",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Butoh",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Contra dance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Csardas",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cueca",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dabke",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dancehall",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fandango",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forro",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Garba",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Haka",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Highland dance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hopak",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hora",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "House dance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kathak",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kathakali",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kizomba",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kolo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kuchipudi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lambada",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manipuri",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mazurka",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mexican hat dance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Milonga",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mohiniyattam",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Morris dance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Odissi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Polonaise",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Robot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sardana",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shag",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shuffle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sirtaki",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sufi whirling",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tinikling",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tutting",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Waacking",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "West Coast Swing",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zouk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bachata",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bhangra",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bollywood",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Can-can",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Charleston",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Clogging",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cumbia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hula",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hustle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Irish step dance",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jitterbug",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jive",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Krumping",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Locking",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mambo",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Merengue",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Paso doble",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pole dance",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Polka",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Popping",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Quickstep",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Reggaeton",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Twerking",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Two-step",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Zumba",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ballroom",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Belly dance",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Breakdancing",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cha-cha",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Contemporary",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Disco",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Flamenco",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Foxtrot",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Jazz",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Line dancing",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Rumba",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Samba",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Square dance",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Swing",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Tango",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Waltz",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Lindy hop",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Voguing",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Ballet",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Hip hop",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Salsa",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Tap",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

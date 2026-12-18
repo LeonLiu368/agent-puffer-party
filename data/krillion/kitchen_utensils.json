@@ -1,0 +1,292 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a kitchen utensil",
+ "date": "2026-07-26",
+ "items": [
+  {
+   "answer": "Larding needle",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Apple corer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bench scraper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cheese slicer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cherry pitter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Citrus reamer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Egg beater",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Egg separator",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Egg slicer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Funnel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honey dipper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kitchen scale",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pastry cutter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piping bag",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pizza peel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ricer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Skewer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Skimmer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spider strainer",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chopsticks",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cookie cutter",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Garlic press",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ice cream scoop",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Meat tenderizer",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Melon baller",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mortar and pestle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nutcracker",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pastry brush",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pizza cutter",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Potato masher",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Salad spinner",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sifter",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Slotted spoon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Strainer",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Thermometer",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Turkey baster",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Zester",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bottle opener",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Can opener",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Colander",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Corkscrew",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cutting board",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Grater",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Kitchen shears",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Measuring cups",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Measuring spoons",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Peeler",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Rolling pin",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Wooden spoon",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Mandoline",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Fork",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Knife",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Ladle",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Spatula",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Spoon",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Tongs",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Whisk",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

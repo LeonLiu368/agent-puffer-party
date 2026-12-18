@@ -5,7 +5,7 @@ from puffer_bench.categories import Category, assign_tiers_by_mass
 from puffer_bench.rules import TIER_RANK
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from build_tiers import merge_extra, short_aliases  # noqa: E402
+from build_tiers import krillion_tiers, merge_extra, short_aliases, use_krillion_tiers  # noqa: E402
 from puffer_bench.categories import assign_tiers_by_rating  # noqa: E402
 
 
@@ -73,3 +73,24 @@ def test_common_word_aliases_are_dropped():
     short_aliases(t, z)
     assert t.validator.check("katsura").canonical == "Katsura tree"
     assert t.validator.check("tulip").canonical is None
+
+
+def test_krillion_sheet_tiers_win_over_rating():
+    c = cat()
+    sheet = {"items": [{"answer": "Cat (house)", "aliases": ["Kitty"], "tier": "rare"},
+                       {"answer": "Okapi", "aliases": [], "tier": "deepcut"},
+                       {"answer": "Aye-aye", "aliases": [], "tier": "deepcut"}]}
+    merge_extra(c, sheet, grow_closed=True)
+    assign_tiers_by_rating(c, {"Dog": 95, "Cat": 90, "Okapi": 1, "Aye-aye": 1})
+    kt = krillion_tiers(c, sheet)
+    assert kt["Cat"] == "rare" and "Dog" not in kt     # matched through the alias
+    use_krillion_tiers(c, kt)
+    assert c.tiers["Cat"] == "rare"                     # Krillion beats our rating (90 -> plankton)
+    assert c.tiers["Dog"] == "plankton"                 # not on the sheet: our rating stays
+    assert c.tiers["Okapi"] == "krillion"               # hand-set tier stays
+
+
+def test_official_sheet_can_grow_a_closed_list():
+    c = cat("closed")
+    merge_extra(c, {"items": [{"answer": "Aye-aye", "aliases": [], "tier": "deepcut"}]}, grow_closed=True)
+    assert "Aye-aye" in c.answers

@@ -1,0 +1,2697 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a one-word color",
+ "date": "2026-11-20",
+ "items": [
+  {
+   "answer": "Bluetiful",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Acorn",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aero",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Agouti",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Alabaster",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Alizarin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Almond",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Amaranth",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Amazon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Anthracite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Argent",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Artichoke",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Asparagus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Asphalt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Atrous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aureolin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aventurine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Azalea",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Azurite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Banana",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bay",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bazaar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Beaver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Begonia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bice",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Biscuit",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bisque",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bistre",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bittersweet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blackberry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blae",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blossom",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluebell",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Blueberry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluebonnet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bole",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bordeaux",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bourbon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Boysenberry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brass",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bubbles",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buckskin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Burlywood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Burple",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Butter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buttercream",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Buttercup",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Butterscotch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Byzantine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Byzantium",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cabernet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cactus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cadet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Caesious",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Calamansi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Camellia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cantaloupe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cappuccino",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Capri",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cardinal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Carmine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Carnation",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Carnelian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Carob",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Castaneous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Catawba",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cayenne",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ceil",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Celadon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Celery",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Celeste",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cement",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cerise",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chai",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chamois",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chamoisee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chardonnay",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chianti",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cinereous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cinnabar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cinnamon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Citrine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Citron",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Claret",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Claybank",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Clementine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cloud",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Clover",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cochineal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Coconut",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cognac",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Concrete",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Coquelicot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cordovan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cork",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Corn",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cornflower",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cornsilk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cramoisy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cranberry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crayellow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crocus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Curry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Custard",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cyanean",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cyclamen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Daffodil",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dahlia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Damask",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Damson",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dandelion",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Desert",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dirt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Doeskin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dove",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Drab",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Driftwood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dubonnet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dun",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eggnog",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Eminence",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Erin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Espresso",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Evergreen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fallow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fandango",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fawn",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Feijoa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Feldgrau",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fern",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ferruginous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fig",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Filemot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Finn",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Firebrick",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flame",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flamingo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flavescent",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flavous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flax",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flesh",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flirt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Florid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Folly",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Foxy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Frost",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Frostbite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fuchsine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fuliginous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fulvous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fuscous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gainsboro",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gamboge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gentian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Geranium",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Glaucous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grape",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Graphite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greenery",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Greige",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grenadine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gridelin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grizzle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Guava",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gules",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Harlequin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hazelnut",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Heather",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Heliotrope",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hematite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Henna",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hickory",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hoary",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honeydew",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Honeysuckle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hyacinth",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Hydrangea",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ianthine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ice",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Iceberg",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Icterine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Incarnadine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Incarnate",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Inchworm",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Independence",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Iris",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Irresistible",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Isabelline",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jasmine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jasper",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Jonquil",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kale",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kelp",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Keppel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kiwi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kobe",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kobi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kobicha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lake",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lampblack",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lapis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Latte",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Laurel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lava",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leaden",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Liberty",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Licorice",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Limerick",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Linen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lion",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Liver",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Livid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Loden",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lovat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lumber",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lupine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lurid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Lust",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Luteous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Madder",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Magnolia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Malachite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manatee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mandarin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mango",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manhattan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Manila",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mantis",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Maple",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Marengo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Marigold",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Marsala",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Matcha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mauveine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mauvelous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mazarine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Melon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Merlot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mignonette",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mimosa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mindaro",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ming",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mink",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Moccasin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Moonstone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Morello",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mousy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mulberry",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Murrey",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mushroom",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Myrtle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mystic",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nacarat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nacre",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nankeen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nickel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nougat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nutmeg",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nyanza",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oak",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oatmeal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Obsidian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Olivine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Opal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Or",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Orpiment",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oxblood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Oyster",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palatinate",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palmetto",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Palomino",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pansy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Papaya",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paprika",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Parchment",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Patriarch",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Paua",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pear",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pecan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peony",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peridot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Perse",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Persimmon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Peru",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pesto",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Petunia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pewter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Phlox",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piceous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pimento",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pistachio",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Poppy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Popstar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Porraceous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Praline",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Prasinous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Primrose",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Prune",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Puniceous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Purpure",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Purpureus",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Putty",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rackley",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Raisin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rajah",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Raven",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Razzmatazz",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Redwood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Reseda",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rhubarb",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rhythm",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Roan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rosebud",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rosewood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ruber",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rubicund",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rubric",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ruddy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rufous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Russet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sable",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sallow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sandalwood",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sangria",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sanguine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sarcoline",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seance",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Seashell",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Secret",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Serenity",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shadow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shamrock",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sinopia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sinople",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Skobeloff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Smalt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Smaragdine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Smitten",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Smoke",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Snow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Solferino",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Soot",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sorrel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Spadiceous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stammel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Stone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Straw",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sulphur",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunglow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunlight",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunray",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunset",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Swarthy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tangelo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tanzanite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tartrazine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tawny",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Teak",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Technobotanica",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Telemagenta",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tenné",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tennesienna",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Testaceous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Thistle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tigerlily",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Timberwolf",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Titian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tobacco",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Toffee",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tomato",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Topaz",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tourmaline",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Truffle",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tumbleweed",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tundora",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Turmeric",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tuscan",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tuscany",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tyrian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ube",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Urobilin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Vanilla",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Verdant",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Verdigris",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Veronica",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Vert",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Virid",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Viridian",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Volt",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Walnut",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wasabi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Watchet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Watermelon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Waterspout",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wenge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wheat",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Whiskey",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Williamsburgundy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Willow",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wintergreen",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wisteria",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xanadu",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xander",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xanthic",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xanthous",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xumo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Yellowstone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zaffre",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zarqa",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zeal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zinfandel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zinnia",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zinzolin",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zomp",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zydeco",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Amber",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Amethyst",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Apricot",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Aquamarine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ash",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Aubergine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Auburn",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Avocado",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Azure",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Blond",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Blush",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Brick",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bronze",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Brunette",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bubblegum",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Camel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Canary",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Caramel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cerulean",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Champagne",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Charcoal",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chartreuse",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cherry",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chestnut",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chocolate",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cobalt",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cocoa",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Coffee",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Copper",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Coral",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cream",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Denim",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ebony",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ecru",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Eggplant",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Eggshell",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Emerald",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Fuchsia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Garnet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ginger",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Goldenrod",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Gunmetal",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hazel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Honey",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ivory",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jade",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Khaki",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lemon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lilac",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lime",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mahogany",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Maize",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mauve",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Midnight",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mint",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mocha",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Moss",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mustard",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nude",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ochre",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Olive",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Onyx",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Orchid",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pearl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Periwinkle",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Platinum",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Plum",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Puce",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pumpkin",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Raspberry",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rose",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ruby",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rust",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Saffron",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sage",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Salmon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sand",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sapphire",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Seafoam",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sepia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Sienna",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Slate",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Steel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Strawberry",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tangerine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Taupe",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Terracotta",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Ultramarine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Umber",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Vermilion",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Wine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Aqua",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Beige",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Burgundy",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Crimson",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cyan",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Gold",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Indigo",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Lavender",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Magenta",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Maroon",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Navy",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Peach",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Scarlet",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Silver",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Tan",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Teal",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Turquoise",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Violet",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Black",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Blue",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Brown",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Gray",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Green",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Orange",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Pink",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Purple",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Red",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "White",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Yellow",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

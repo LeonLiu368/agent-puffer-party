@@ -189,7 +189,7 @@ Boursin, Chevre|Goat cheese, Reblochon, Epoisses, Pont-l'Eveque, Port Salut, Tet
 Stinking Bishop, Leerdammer, Brunost|Gjetost, Kashkaval, Labneh
 
 @euro_capitals | Name a capital city in Europe | closed | too_clever=Vaduz | krillion=Chisinau
-London, Paris, Berlin, Madrid, Rome, Lisbon, Dublin, Amsterdam, Brussels, Luxembourg, Bern|Berne, Vienna,
+London, Paris, Berlin, Madrid, Rome, Lisbon, Dublin, Amsterdam, Brussels, Luxembourg|Luxembourg City, Bern|Berne, Vienna,
 Prague, Warsaw, Budapest, Bratislava, Ljubljana, Zagreb, Sarajevo, Belgrade, Podgorica, Skopje, Tirana,
 Athens, Sofia, Bucharest, Chisinau, Kyiv|Kiev, Minsk, Vilnius, Riga, Tallinn, Helsinki, Stockholm, Oslo,
 Copenhagen, Reykjavik, Moscow, Valletta, Nicosia, Andorra la Vella, Monaco, San Marino, Vatican City, Vaduz,

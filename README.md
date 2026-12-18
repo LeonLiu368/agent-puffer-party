@@ -42,8 +42,9 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | --- | --- |
 | `data/categories.txt` | 30 categories, hand-written seed answers: `Answer\|alias\|alias`, plus hand-set tiers |
 | `tools/wordnet_answers.py` | grows open categories from WordNet → `data/extra/<category>.json` |
+| `tools/krillion_import.py` | Krillion's official daily-dive answers + tiers for 22 matching prompts → `data/krillion/<category>.json` |
 | `tools/rate_familiarity.py` | an LLM rates how many of 100 adults would name each answer → `data/ratings.json` |
-| `tools/build_tiers.py` | merges seed + extra answers, sets the 6 tiers → `data/categories.json` |
+| `tools/build_tiers.py` | merges seed + Krillion + WordNet answers, sets the 6 tiers → `data/categories.json` |
 | `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (same first letter) |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
@@ -89,20 +90,24 @@ turns output tokens into time, and reports results at several time pressures.
 | | Count |
 | --- | --- |
 | Categories | 30 (5 closed lists, 25 open) |
-| Answers | 6,485 (2,110 hand-written + 4,375 from WordNet) |
+| Answers | 19,333 (2,110 hand-written, rest from Krillion's sheets and WordNet) |
+| Answers with Krillion's own tier | 14,395, in 22 categories |
 
 How it is built:
 
 1. **Seed**: `data/categories.txt`, written by hand. Seed answers are always kept.
-2. **Grow**: `tools/wordnet_answers.py` takes every noun under a category's WordNet sense
+2. **Krillion**: `tools/krillion_import.py` takes Krillion's official answer sheet for the 22
+   prompts that match ours (newest sheet per prompt, up to 2026-11-30). Its answers are
+   added, even to closed lists (Edward III as a Shakespeare play), and **its tier wins**.
+3. **Grow**: `tools/wordnet_answers.py` takes every noun under a category's WordNet sense
    (e.g. everything under *mammal*), minus noisy branches (teeth under *bone*). Closed
    categories (countries, US states, elements, Shakespeare, European capitals) are not grown.
-3. **Rate**: `tools/rate_familiarity.py` asks a rater model, *not one of the benchmarked
+4. **Rate**: `tools/rate_familiarity.py` asks a rater model, *not one of the benchmarked
    players* (default `anthropic/claude-haiku-5.5`): "of 100 adults with one minute, how many
    would name this?" It also flags grown answers a fair judge would reject (generic words like
-   "contact sport"); those are dropped. Full bank: ~$0.15.
-4. **Tier** (`build_tiers.py`), fixed cut points so list length does not matter. The cut
-   points were fitted to Krillion's own tiers (see "Compared with Krillion"):
+   "contact sport"); those are dropped unless Krillion accepts them. Full bank: ~$0.15.
+5. **Tier** (`build_tiers.py`). Order: hand-set tiers → Krillion's tier → rating. Ratings
+   use fixed cut points, so list length does not matter. The cut points were fitted to Krillion's own tiers (see "Compared with Krillion"):
 
 | Tier | Rated n of 100 | Example (mammals) |
 | --- | --- | --- |
@@ -110,12 +115,14 @@ How it is built:
 | schooler | 20–79 | Giraffe 65, Gibbon 30, Otter 20 |
 | rare | 3–19 | Sloth 15, Pika 5 |
 | deep cut | 0–2 | Kinkajou 2, Okapi 1 |
-| too clever / krillion | set by hand | Platypus / Solenodon |
+| too clever / krillion | set by hand, or Krillion's | Platypus / Solenodon |
 
 Without `data/ratings.json`, tiers fall back to `wordfreq`, which is weak on names made of
 common words ("Hand cheese" scores above "Cheddar"). Rebuild:
 
 ```bash
+git clone https://github.com/Microhx/krillion-answers
+python tools/krillion_import.py krillion-answers
 npm pack wordnet-db && tar xzf wordnet-db-*.tgz     # WordNet 3.0 files
 python tools/wordnet_answers.py package/dict
 python tools/build_tiers.py
@@ -130,9 +137,9 @@ WordNet 3.0 © 2006 Princeton University, used under the
 
 | Check | Result |
 | --- | --- |
-| Model answers from 1,229 test-game turns that count | 83% (old bank) → **92%** |
+| Model answers from 1,229 test-game turns that count | 83% (old bank) → 92% (WordNet) → **95%** (+ Krillion) |
 | Answers rejected by the old bank that now count | 110 of 214 |
-| Trap answers wrongly accepted (Dolphin as a fish, Tulip as a tree) | **1 of 108** (Coal → Coral, a typo match) |
+| Trap answers wrongly accepted (Dolphin as a fish, Tulip as a tree) | **1 of 108** (Coal → Coral, a typo match). With Krillion's lists: 0 of 96 (Salt as a spice now counts, as in Krillion) |
 | Hand check of 89 random grown answers | ~83 fine, 6 borderline (Couscous as pasta), 0 absurd |
 | Tier order, same rater run twice | rank correlation 0.89–0.92 |
 | Same tier on a re-run | ~65% (all but 1% within one tier) |
@@ -142,8 +149,10 @@ WordNet 3.0 © 2006 Princeton University, used under the
 
 A third-party dataset ([Microhx/krillion-answers](https://github.com/Microhx/krillion-answers))
 has Krillion's official daily-dive answer sheets with tiers up to 2026-11-30. 22 of its prompts
-match our categories ("Name a dog breed", "Name a type of cheese", ...). The data is
-Krillion's content and is not copied into this repository; only the comparison is.
+match our categories ("Name a dog breed", "Name a type of cheese", ...). Those sheets are now
+in `data/krillion/`, with the dataset's `DATA-NOTICE.md` (not official; rights stay with
+Krillion's publisher; for reference and research). The table below is the check *before*
+they were merged: how well our own rating matched Krillion's tiers.
 
 | | Result |
 | --- | --- |
@@ -152,7 +161,7 @@ Krillion's content and is not copied into this repository; only the comparison i
 | Within one tier | 94% → **96%** |
 | Lean | old: we rated 546 answers more common than Krillion, 213 rarer. Now 331 vs 303 |
 | Held-out check (fit on 11 categories, test on the other 11, 5 splits) | ~55% → ~60% same tier |
-| Coverage of Krillion's list | high for closed or short lists (US states 100%, bones 98%, insects 96%), low for huge ones (fruits 13%, instruments 6%, car brands 1% of 7,938) |
+| Coverage of Krillion's list | before merge: US states 100%, bones 98%, fruits 13%, car brands 1% of 7,938. Now 100% (Astana and Luxembourg City added to European capitals) |
 
 Krillion's tiers per prompt (median): 4 plankton, 14 schooler, 38 rare, 139 deep cut.
 
@@ -166,11 +175,11 @@ dolphinfish) are dropped.
 
 ## Known limits (phase 1)
 
-- Answer lists are not Krillion's lists. Open categories are still partial (very niche or
-  recent terms such as "Odissi" or "Grandidierite" are missing), so an agent can give a fair
+- 22 categories use Krillion's daily-dive lists; 8 (countries, elements, mammals, fish,
+  trees, ...) do not. Daily-dive prompts are sometimes narrower than ours. The other open
+  categories are still partial (very niche terms can be missing), so an agent can give a fair
   answer that is rejected. Every rejected answer is logged.
-- Rarity is one LLM's estimate (see "Answer bank"). Krillion uses word counts for some prompts
-  and LLM help plus a manual pass for others.
+- Outside Krillion's sheets, rarity is one LLM's estimate (see "Answer bank").
 - Under the official rules, a player who always answers in under 8 s only pops when out of
   answers, and the meter refills hearts. Games between fast players may never end.
 

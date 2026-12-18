@@ -5,6 +5,9 @@ Answers: the hand-written seed list, plus extra answers from WordNet
 states, ...) keep their seed list.
 
 Rarity, best source first:
+  0. data/krillion/<category>.json (tools/krillion_import.py): Krillion's own
+     tiers, for the 22 categories that match one of its daily prompts. Its
+     answers are added too (open categories).
   1. data/ratings.json (tools/rate_familiarity.py): an LLM's estimate of how
      many of 100 adults would name each answer, cut at fixed points
      (categories.RATING_CUTS). Fetched answers it flags as not fair are dropped.
@@ -33,6 +36,7 @@ from puffer_bench.categories import (  # noqa: E402
 from puffer_bench.validator import normalize  # noqa: E402
 
 EXTRA = ROOT / "data" / "extra"
+KRILLION = ROOT / "data" / "krillion"
 RATINGS = ROOT / "data" / "ratings.json"
 
 
@@ -47,11 +51,14 @@ def ambiguous(alias: str, main: str, zipf) -> bool:
     return za >= 3.0 and za > zipf(main, "en") + 0.5
 
 
-def merge_extra(cat: Category, extra: dict, zipf=None) -> int:
-    """Add fetched answers (open categories) and new aliases to cat. Returns answers added."""
+def merge_extra(cat: Category, extra: dict, zipf=None, grow_closed: bool = False) -> int:
+    """Add fetched answers and new aliases to cat. Closed lists only grow from an
+    authoritative sheet (grow_closed). Returns answers added."""
     taken = {normalize(n): a for a, al in cat.answers.items() for n in [a, *al]}
     main = {normalize(a): a for a in cat.answers}        # main names, any source
     seed = dict(main)                                     # main names in the hand-written list
+    if grow_closed:                                       # an official sheet may use a seed alias
+        seed.update({normalize(n): a for a, al in cat.answers.items() for n in al})
     added = 0
     for r in extra.get("items", []):
         names = [r["answer"], *r.get("aliases", [])]
@@ -61,7 +68,7 @@ def merge_extra(cat: Category, extra: dict, zipf=None) -> int:
         hit = main.get(normalize(r["answer"])) or next(
             (seed[normalize(n)] for n in names if normalize(n) in seed), None)
         if hit is None:
-            if cat.kind == "closed":
+            if cat.kind == "closed" and not grow_closed:
                 continue
             hit = r["answer"]
             owner = taken.get(normalize(hit))
@@ -92,6 +99,29 @@ def short_aliases(cat: Category, zipf=None) -> None:
                     and (zipf is None or zipf(short, "en") < 3.0)):
                 al.append(short)
                 taken.add(normalize(short))
+
+
+def krillion_tiers(cat: Category, sheet: dict) -> dict[str, str]:
+    """Krillion's tier for each of our answers that its sheet names."""
+    owner: dict[str, str] = {}
+    for a in cat.answers:                       # main names first, then aliases
+        owner.setdefault(normalize(a), a)
+    for a, al in cat.answers.items():
+        for n in al:
+            owner.setdefault(normalize(n), a)
+    out: dict[str, str] = {}
+    for r in sheet.get("items", []):
+        a = next((owner[normalize(n)] for n in [r["answer"], *r.get("aliases", [])]
+                  if normalize(n) in owner), None)
+        if a is not None:
+            out.setdefault(a, r["tier"])
+    return out
+
+
+def use_krillion_tiers(cat: Category, kt: dict[str, str]) -> None:
+    """Krillion's tier beats our rating; our hand-set tiers beat both."""
+    hand = set(cat.too_clever) | {cat.krillion} | set(cat.overrides)
+    cat.tiers.update({a: t for a, t in kt.items() if a in cat.answers and a not in hand})
 
 
 def frequency(cat: Category, zipf) -> dict[str, float]:
@@ -125,14 +155,20 @@ def main() -> None:
         f = EXTRA / f"{c.id}.json"
         seed = set(c.answers)
         n0 = len(seed)
+        kf = KRILLION / f"{c.id}.json"
+        sheet = json.loads(kf.read_text()) if kf.exists() and not args.no_extra else {}
+        if sheet:                               # Krillion's own list first: its spellings win
+            merge_extra(c, sheet, zipf_frequency, grow_closed=True)
         if not args.no_extra and f.exists():
             merge_extra(c, json.loads(f.read_text()), zipf_frequency)
         short_aliases(c, zipf_frequency)
+        kt = krillion_tiers(c, sheet) if sheet else {}
         rated = (ratings.get(c.id) or {}).get("answers", {})
-        if rated and all(a in rated for a in c.answers):
-            for a in [a for a in c.answers if a not in seed and not rated[a]["ok"]]:
-                del c.answers[a]                # fetched, and the rater says it is not a fair answer
-            assign_tiers_by_rating(c, {a: rated[a]["n"] for a in c.answers})
+        if all(a in rated or a in kt for a in c.answers) and (rated or kt):
+            for a in [a for a in c.answers if a not in seed and a not in kt and not rated[a]["ok"]]:
+                del c.answers[a]                # grown, Krillion lacks it, and the rater says it is not fair
+            assign_tiers_by_rating(c, {a: rated[a]["n"] for a in c.answers if a in rated})
+            use_krillion_tiers(c, kt)
         elif zipf_frequency is None:
             assign_tiers(c, position_familiarity(c))
         else:

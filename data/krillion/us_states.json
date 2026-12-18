@@ -1,0 +1,257 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a US state",
+ "date": "2026-08-03",
+ "items": [
+  {
+   "answer": "North Dakota",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "South Dakota",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Vermont",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Wyoming",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Alabama",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Arkansas",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Connecticut",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Idaho",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Indiana",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Iowa",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Kansas",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Kentucky",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Maine",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Maryland",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Minnesota",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Mississippi",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Missouri",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Montana",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Nebraska",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "New Hampshire",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "New Mexico",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Oklahoma",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "South Carolina",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Utah",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "West Virginia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Wisconsin",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Alaska",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Arizona",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Colorado",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Georgia",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Hawaii",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Illinois",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Louisiana",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Massachusetts",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Michigan",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Nevada",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "New Jersey",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "North Carolina",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ohio",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Oregon",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pennsylvania",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Tennessee",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Virginia",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Washington",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Delaware",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Rhode Island",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "California",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Florida",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "New York",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Texas",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

@@ -1,0 +1,572 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a dog breed",
+ "date": "2026-07-17",
+ "items": [
+  {
+   "answer": "Lagotto Romagnolo",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Affenpinscher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Airedale Terrier",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "American Foxhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Anatolian Shepherd",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Azawakh",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bluetick Coonhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Borzoi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brittany",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Brussels Griffon",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Bullmastiff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Cairn Terrier",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Catahoula Leopard Dog",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chesapeake Bay Retriever",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chinese Crested",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Clumber Spaniel",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dogue de Bordeaux",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Dutch Shepherd",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "English Setter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Flat-Coated Retriever",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fox Terrier",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Gordon Setter",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Irish Wolfhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kangal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kelpie",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Komondor",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Leonberger",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Miniature Pinscher",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mudi",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Neapolitan Mastiff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Newfoundland",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Norwegian Elkhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nova Scotia Duck Tolling Retriever",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Otterhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pharaoh Hound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Portuguese Water Dog",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Presa Canario",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Puli",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rat Terrier",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Saluki",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Scottish Deerhound",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tibetan Mastiff",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Xoloitzcuintli",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Afghan Hound",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Akita",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Alaskan Malamute",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Australian Cattle Dog",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Belgian Malinois",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bernese Mountain Dog",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bichon Frise",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bloodhound",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bull Terrier",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cane Corso",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cavalier King Charles Spaniel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Chow Chow",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "German Shorthaired Pointer",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Great Pyrenees",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Havanese",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Irish Setter",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Italian Greyhound",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lhasa Apso",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Maltese",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Old English Sheepdog",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Papillon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pekingese",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pointer",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Rhodesian Ridgeback",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Samoyed",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Scottish Terrier",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Shar Pei",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Shetland Sheepdog",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Springer Spaniel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Staffordshire Bull Terrier",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Vizsla",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Weimaraner",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "West Highland White Terrier",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Whippet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Australian Shepherd",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Basset Hound",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Beagle",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Border Collie",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Boston Terrier",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Boxer",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Chihuahua",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Cocker Spaniel",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Collie",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Dachshund",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Dalmatian",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Doberman",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "French Bulldog",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Goldendoodle",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Great Dane",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Greyhound",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Husky",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Jack Russell Terrier",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Labradoodle",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Mastiff",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pit Bull",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pomeranian",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pug",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Rottweiler",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Saint Bernard",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Schnauzer",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Shiba Inu",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Shih Tzu",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Yorkshire Terrier",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Basenji",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Corgi",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Bulldog",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "German Shepherd",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Golden Retriever",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Labrador Retriever",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Poodle",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

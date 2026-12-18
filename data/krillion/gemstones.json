@@ -1,0 +1,327 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a gemstone",
+ "date": "2026-07-22",
+ "items": [
+  {
+   "answer": "Benitoite",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "Amazonite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ammolite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Apatite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Aventurine",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Azurite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chalcedony",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Charoite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chrysoberyl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Fluorite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Grandidierite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Iolite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kunzite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Kyanite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Labradorite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Larimar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Musgravite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Padparadscha",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Painite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Pyrite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rhodochrosite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rhodonite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sodalite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Sunstone",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Taaffeite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tsavorite",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Agate",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Alexandrite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Amber",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Beryl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bloodstone",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Carnelian",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Coral",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Cubic zirconia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Hematite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jasper",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Jet",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lapis lazuli",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Malachite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Morganite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Peridot",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Spinel",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tanzanite",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tiger's eye",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Tourmaline",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Zircon",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Amethyst",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Aquamarine",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Citrine",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Garnet",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Jade",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Moonstone",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Onyx",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Opal",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Pearl",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Quartz",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Topaz",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Turquoise",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Moldavite",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Obsidian",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Diamond",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Emerald",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Ruby",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Sapphire",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}

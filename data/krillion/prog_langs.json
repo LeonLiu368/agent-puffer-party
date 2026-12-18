@@ -1,0 +1,397 @@
+{
+ "source": "Krillion daily dive, official reveal data, via github.com/Microhx/krillion-answers",
+ "prompt": "Name a programming language",
+ "date": "2026-07-25",
+ "items": [
+  {
+   "answer": "APL",
+   "aliases": [],
+   "tier": "krillion"
+  },
+  {
+   "answer": "ActionScript",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "ALGOL",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Awk",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Befunge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Chef",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "CoffeeScript",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Crystal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "D",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Elm",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Emojicode",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Forth",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Groovy",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "HolyC",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Intercal",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Logo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "LOLCODE",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Malbolge",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Mojo",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Nim",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "OCaml",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ook!",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Piet",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "PostScript",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Racket",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Raku",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Rockstar",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "SAS",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Shakespeare",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Simula",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Solidity",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Tcl",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Unlambda",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Velato",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Zig",
+   "aliases": [],
+   "tier": "deepcut"
+  },
+  {
+   "answer": "Ada",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Assembly",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Bash",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "BASIC",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Clojure",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "COBOL",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Dart",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Elixir",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Erlang",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "F#",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Fortran",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Haskell",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Julia",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lisp",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Lua",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Objective-C",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Pascal",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Perl",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "PowerShell",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Prolog",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Scala",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Scheme",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Scratch",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Smalltalk",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "Visual Basic",
+   "aliases": [],
+   "tier": "rare"
+  },
+  {
+   "answer": "C",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "C#",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "C++",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Go",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Kotlin",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "MATLAB",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "PHP",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "R",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Ruby",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Rust",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "SQL",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Swift",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "TypeScript",
+   "aliases": [],
+   "tier": "schooler"
+  },
+  {
+   "answer": "Brainfuck",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Whitespace",
+   "aliases": [],
+   "tier": "tooclever"
+  },
+  {
+   "answer": "Java",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "JavaScript",
+   "aliases": [],
+   "tier": "plankton"
+  },
+  {
+   "answer": "Python",
+   "aliases": [],
+   "tier": "plankton"
+  }
+ ]
+}
