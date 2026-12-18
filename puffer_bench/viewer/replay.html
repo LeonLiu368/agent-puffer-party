@@ -53,6 +53,7 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 #pshadow{position:absolute;width:calc(var(--Q) * .8);height:calc(var(--Q) * .16);border-radius:50%;background:rgba(2,14,26,.45);transition:scale .3s}
 .critter{width:calc(var(--P) * 1.15);line-height:0;animation:bob 1.6s ease-in-out infinite}
 .critter svg{width:100%;height:auto;display:block}
+.critter.icon{width:calc(var(--P) * .95)}
 .seat:nth-child(odd) .critter{animation-delay:-.8s}
 .seat.hold .critter{animation-duration:.5s;filter:drop-shadow(0 0 4px rgba(255,207,63,.9))}
 .seat.out .critter{animation:none;filter:grayscale(1)}
@@ -312,6 +313,27 @@ function mix(hex, to, f) {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * f));
   return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
 }
+// LLM players get a small pixel icon for their provider instead of a critter.
+// Drawn here, simplified, only to show whose model sits in each seat.
+const ICONS = {"claude": ["......oooo......", "......obbo......", "...oooobbo......", "...oboobbooooo..", "...obbobboobbo..", "...oobbbbbbboo..", "ooooobbbbbbooooo", "obbbbbbbbbbbbbbo", "obbbbbbbbbbbbbbo", "ooooobbbbbbooooo", "..oobbbbbbboo...", "..obboobbobbo...", "..ooooobboobo...", "......obboooo...", "......obbo......", "......oooo......"],
+  "openai": ["...oooooooooo...", "..oobbbdbbbboo..", ".oobbbbbdbbbboo.", "oobbbbbbbdbbbdoo", "obddddbbbdbbbdbo", "odbbbbdoodbbbdbo", "obbbbboooobbdbbo", "obbbboo..oodbbbo", "obbbdoo..oobbbbo", "obbdbboooobbbbbo", "obdbbbdoodbbbbdo", "obdbbbdbbbddddbo", "oodbbbdbbbbbbboo", ".oobbbbdbbbbboo.", "..oobbbbdbbboo..", "...oooooooooo..."],
+  "gemini": ["................", "......oooo......", ".....oobboo.....", ".....obbbbo.....", "....oobbbboo....", "..ooobbbbbbooo..", ".oolllllllllloo.", ".ollllllllllllo.", ".ollllllllllllo.", ".oolllllllllloo.", "..oooddddddooo..", "....ooddddoo....", ".....oddddo.....", ".....ooddoo.....", "......oooo......", "................"],
+  "grok": [".....ooooo...ooo", "...ooobbbo..oobo", "..oobbbbbo.ooboo", ".oobbbooooooboo.", ".obbooo..ooboo..", "oobbo...ooboo...", "obboo..ooboooooo", "obbo..ooboo.obbo", "obbo.ooboo..obbo", "ooooooboo..oobbo", "...ooboo...obboo", "..ooboo..ooobbo.", ".ooboooooobbboo.", "ooboo.obbbbboo..", "oboo..obbbooo...", "ooo...ooooo....."],
+  "kimi": [".oooooooooooooo.", "ookkkkkkkkkkkkoo", "okkkkkkkkkkkkkko", "okkkkkkkkkwmmkko", "okkkwwkkkwwmmkko", "okkkwwkkwwkkkkko", "okkkwwkwwkkkkkko", "okkkwwwwkkkkkkko", "okkkwwwwkkkkkkko", "okkkwwkwwkkkkkko", "okkkwwkkwwkkkkko", "okkkwwkkkwwkkkko", "okkkkkkkkkwkkkko", "okkkkkkkkkkkkkko", "ookkkkkkkkkkkkoo", ".oooooooooooooo."],
+  "deepseek": ["................", "............oo..", "...........obbo.", "..ooooo...obbo..", ".obbbbbo.obbbo..", "obbbbbbboobbo...", "obbwkbbbbbbo....", "obbbbbbbbbbo....", "olllllbbbbbo....", ".ollllllbbo.....", "..oollllbo......", "....oooooo......", "................"]};
+const ICON_PAL = {"claude": {"o": "#3a1a10", "b": "#d97757"},
+  "openai": {"o": "#0b0f14", "b": "#f2f4f5", "d": "#0b0f14"},
+  "gemini": {"o": "#14183a", "b": "#4f8df5", "l": "#7b7cf0", "d": "#a46ede"},
+  "grok": {"o": "#0b0b0d", "b": "#f2f2f2"},
+  "kimi": {"o": "#05070a", "k": "#16181d", "w": "#f5f5f5", "m": "#2f8cff"},
+  "deepseek": {"o": "#121c4a", "b": "#4d6bfe", "l": "#9fb0ff", "w": "#ffffff", "k": "#121c4a"}};
+const PROVIDERS = [["claude", /claude|anthropic|haiku|sonnet|opus|fable/], ["openai", /gpt|openai|(^|[\/:-])o\d/],
+  ["gemini", /gemini|gemma|google/], ["grok", /grok|x-ai|xai/], ["kimi", /kimi|moonshot/], ["deepseek", /deepseek/]];
+function providerOf(name) {
+  const n = String(name).toLowerCase();
+  if (/(^|-)bot$|-bot-/.test(n)) return null;          // bots keep their critters
+  return (PROVIDERS.find(([, re]) => re.test(n)) || [])[0] || null;
+}
 function critterOf(name, k) {
   const n = String(name).toLowerCase(), kinds = Object.keys(CRITTERS);
   return kinds.find(c => n.includes(c)) || kinds[k % kinds.length];
@@ -513,7 +535,8 @@ function mountGame(game) {
     d.className = "seat";
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
-    d.innerHTML = `<div class="critter">${critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div><div class="bw"><div class="bub" hidden></div><i class="tail"></i></div>`;
+    const pv = providerOf(G.names[s]);
+    d.innerHTML = `<div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div><div class="bw"><div class="bub" hidden></div><i class="tail"></i></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
@@ -622,7 +645,7 @@ function aimAt(seat) {
     const t = mid(slotOf(seat)), a = Math.atan2(t.y - c.y, t.x - c.x) * 180 / Math.PI;
     flip = Math.abs(a) > 90 ? -1 : 1;                 // the sprite faces right; mirror it for the left side
     rot = flip < 0 ? (a > 0 ? a - 180 : a + 180) : a;
-    rot = Math.max(-30, Math.min(30, rot));          // stay upright: tilt, don't point
+    rot = Math.max(-70, Math.min(70, rot));          // tilt hard toward up/down seats, but never upside down
   }
   aimRot = rot;
   pf.style.rotate = rot.toFixed(1) + "deg";
