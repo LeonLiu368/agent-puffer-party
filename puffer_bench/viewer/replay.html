@@ -158,6 +158,7 @@ aside{display:flex;flex-direction:column;gap:12px}
 #log li.popr{color:var(--coral);font-weight:800}
 #log li .r{margin-left:auto;flex:none;font:600 14px/1.3 var(--pix)}
 #log li .who{font-weight:800}
+#log li .why{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35;font-style:italic}
 #log li .dot{flex:none;width:8px;height:8px;margin-top:6px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14px}
 dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
@@ -595,7 +596,9 @@ function logRow(f, k) {
   if (f.kind === "end") return `<li data-k="${k}" class="sep">${t}<span>Game over</span></li>`;
   const ok = e.result === "valid";
   const r = ok ? `<span class="r" style="color:var(--t-${esc(e.tier)})">+${e.points}</span>` : `<span class="r" style="color:var(--bad)">✗</span>`;
-  return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><span><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span> ${ansHtml(e)}</span>${r}</li>`;
+  const why = (e.usage || {}).explain;      // explain=on: the model's one-line reason
+  return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><span><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span> ${ansHtml(e)}` +
+    (why ? `<small class="why">“${esc(why)}”</small>` : "") + `</span>${r}</li>`;
 }
 
 // ---------- render one frame ----------
