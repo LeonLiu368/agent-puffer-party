@@ -423,7 +423,7 @@ function build(game) {
   const prompts = (DB && DB.prompts) || {};
   const promptOf = id => prompts[id] || ("Name a " + String(id).replace(/_/g, " ").replace(/s$/, ""));
   const S = {hearts: initialHearts(ev, seats, rules), meter: Object.fromEntries(seats.map(s => [s, 0])),
-    place: {}, cat: start.category, used: [], floor: null, holder: null, fuse: null, fuseStart: null,
+    place: {}, cat: start.category, used: [], floor: rules.min_tier || null, holder: null, fuse: null, fuseStart: null,
     turn: 0, bub: {}, catN: 1};
   const frames = [];
   const snap = (kind, e, extra = {}) => frames.push({kind, t: e.t_ms || 0, e,
@@ -690,7 +690,7 @@ function setFuse(f, fuse, ms) {
   $("pshadow").style.scale = sc.toFixed(3);
   pz.style.transform = `scale(${sc.toFixed(3)})`;
   $("pflip").classList.toggle("danger", sc > 1.2 && !RM);
-  $("fuseTxt").textContent = has ? `Hidden fuse: ${sec(fuse)} left` : "Hidden fuse";
+  $("fuseTxt").textContent = has ? `Time remaining: ${sec(fuse)}` : "Time remaining";
 }
 function fuseBefore(k) {
   const f = G.frames[k], p = G.frames[k - 1];
@@ -702,7 +702,7 @@ function tickFuse(f, from, ms) {     // count the fuse down from `from` to f.fus
   requestAnimationFrame(() => setFuse(f, f.fuse, ms));
   const steps = Math.max(1, Math.floor(ms / 100));
   for (let j = 1; j <= steps; j++) later(ms * j / steps, () => {
-    $("fuseTxt").textContent = `Hidden fuse: ${sec(from + (f.fuse - from) * j / steps)} left`;
+    $("fuseTxt").textContent = `Time remaining: ${sec(from + (f.fuse - from) * j / steps)}`;
   });
 }
 
@@ -815,7 +815,7 @@ function detail(f, pending = false) {
     if (u.raw_text && u.raw_text !== e.text) rows.push(["Model said", u.raw_text]);
     if (u.cut_off || u.cut_off_steps) rows.push(["Note", "ran out of tokens"]);
   }
-  if (f.fuse !== null && f.fuseStart) rows.push(["Fuse left", `${sec(f.fuse)} of ${sec(f.fuseStart)}`]);
+  if (f.fuse !== null && f.fuseStart) rows.push(["Time remaining", `${sec(f.fuse)} of ${sec(f.fuseStart)}`]);
   $("detail").innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 }
 

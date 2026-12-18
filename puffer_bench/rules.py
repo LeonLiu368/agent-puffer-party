@@ -42,6 +42,7 @@ class Settings:
     meter_overflow_carries: bool = False  # GUESS: meter resets to 0 after an extra heart
     start_after_pop: str = "next"         # GUESS: "next" seat or "same" player starts after a pop
     # --- MODIFIERS: benchmark-only, not in the real game. All off by default. ---
+    min_tier: str | None = None      # fixed rarity floor for the whole game, e.g. "rare" = rare answers and rarer only
     dive_every_turns: int = 0        # every N turns the rarity floor rises one step (DIVE_LADDER)
     dive_max_step: int = 2           # highest step: 1 = schooler+, 2 = rare+, 3 = deepcut+
     strikes_per_turn: int = 0        # this many rejected answers in one turn pops the puffer
@@ -54,6 +55,8 @@ class Settings:
             raise ValueError("timing must be 'virtual' or 'wall'")
         if self.start_after_pop not in ("next", "same"):
             raise ValueError("start_after_pop must be 'next' or 'same'")
+        if self.min_tier is not None and self.min_tier not in TIER_RANK:
+            raise ValueError(f"unknown min_tier {self.min_tier!r}")
         if not (0 <= self.dive_max_step < len(DIVE_LADDER)):
             raise ValueError("dive_max_step out of range")
         if not (0 < self.fuse_min_ms <= self.fuse_max_ms):
@@ -61,9 +64,10 @@ class Settings:
 
 
 # Presets. "bench" uses only room settings the real game appears to allow
-# (MAX_METER_TARGET 5000 and lives in its client code); "hard" adds modifiers.
+# (MAX_METER_TARGET 5000 and lives in its client code); "rare" and "hard" add modifiers.
 PRESETS: dict[str, dict] = {
     "official": {},
     "bench": {"meter_target": 5_000, "lives": 1},
+    "rare": {"meter_target": 5_000, "lives": 1, "min_tier": "rare"},   # bench, rare answers and rarer only
     "hard": {"meter_target": 5_000, "lives": 1, "dive_every_turns": 30, "strikes_per_turn": 3},
 }

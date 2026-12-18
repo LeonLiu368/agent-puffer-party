@@ -149,6 +149,21 @@ def test_dive_rejects_common_answers():
     assert any(o.min_tier == "rare" for o in a.seen + b.seen)
 
 
+def test_fixed_rarity_floor_from_the_first_turn():
+    cats = small_cats(1)
+    names = list(cats[0].answers)
+    cats[0].tiers = {a: ("plankton" if i < 30 else "rare") for i, a in enumerate(names)}
+    s = Settings(min_tier="rare", fuse_min_ms=30_000, fuse_max_ms=30_000)
+    a = Scripted("a", [(names[0], 500), (names[40], 500)] + [(names[41], 500)] * 5)
+    b = Scripted("b", [(names[1], 500), (names[50], 500)] + [(names[51], 500)] * 5)
+    r = Game([a, b], cats, seed=4, swap=Never(), settings=s).play()
+    first = next(e for e in r.events if e["event"] == "attempt")
+    assert first["result"] == "shallow", "a plankton answer is rejected on turn 1"
+    assert all(o.min_tier == "rare" for o in a.seen + b.seen)
+    assert r.events[0]["rules"]["min_tier"] == "rare"
+    assert not any(e["event"] == "dive" for e in r.events)
+
+
 def test_strikes_pop_the_puffer():
     cats = small_cats(1)
     s = Settings(strikes_per_turn=3, fuse_min_ms=30_000, fuse_max_ms=30_000)

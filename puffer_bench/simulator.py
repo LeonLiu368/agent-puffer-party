@@ -87,10 +87,14 @@ class Game:
         return self.queue.pop()
 
     def _floor(self, turns: int) -> str | None:
+        """Lowest tier still accepted: the fixed min_tier, or the rising dive floor, whichever is higher."""
+        fixed = self.s.min_tier
         if not self.s.dive_every_turns:
-            return None
-        step = min(self.s.dive_max_step, (turns - 1) // self.s.dive_every_turns)
-        return DIVE_LADDER[step]
+            return fixed
+        dive = DIVE_LADDER[min(self.s.dive_max_step, (turns - 1) // self.s.dive_every_turns)]
+        if fixed is None or (dive is not None and TIER_RANK[dive] > TIER_RANK[fixed]):
+            return dive
+        return fixed
 
     def _min_turn(self, turns: int) -> float:
         return max(self.s.min_turn_floor_ms if self.s.min_turn_decay_ms else 0,
@@ -133,7 +137,7 @@ class Game:
         self._log("game_start", seed=self.seed, players=names, category=cat.id,
                   rules={"lives": self.s.lives, "max_lives": self.s.max_lives,
                          "meter_target": self.s.meter_target, "strikes_per_turn": self.s.strikes_per_turn,
-                         "dive_every_turns": self.s.dive_every_turns})
+                         "dive_every_turns": self.s.dive_every_turns, "min_tier": self.s.min_tier})
         turns = 0
         status, error = "done", None
 

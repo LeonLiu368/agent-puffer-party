@@ -189,11 +189,29 @@ dolphinfish) are dropped.
 | --- | --- | --- |
 | `official` | real defaults | never ends (cap hit in 100% of games) |
 | `bench` | meter target 5000 (no heart refill), 1 life | 180 turns |
+| `rare` | `bench` + only rare answers or rarer count, from the first turn (our own modifier) | see below |
 | `hard` | `bench` + rarity floor (our own modifier, not a Puffer Party rule; rises every 30 turns) + 3 strikes per turn | 86 turns |
 
 `bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
 lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
 *2 strong + 2 weak bots that answer in about 1 s, 200 games each.
+
+`--min-tier schooler|rare|deepcut` adds the same fixed floor to any preset. Models are told
+what it means in plain words ("only answers fewer than about 20 in 100 people would name").
+A common answer is rejected as "too common" and costs the attempt.
+
+### Rare mode: what to measure
+
+The interesting number is the **"too common" rejection rate**: does a model know which
+answers are rare? Bots read the bank, so they never give a too-common answer; their games
+only check that the mode works. Bot check (2 `plankton-bot` + 2 `deep-bot`, default speed,
+100 games each, 2026-12-18):
+
+| | `bench` | `rare` |
+| --- | --- | --- |
+| Median game | 93 turns | 51 turns |
+| plankton-bot win rate | 40.5% | 33.5% |
+| deep-bot win rate | 9.5% | 16.5% |
 
 ## Computer-use track (`cua:` players)
 

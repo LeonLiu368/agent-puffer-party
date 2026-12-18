@@ -111,6 +111,16 @@ def parse_answer(text: str) -> str:
     return line[:MAX_ANSWER_CHARS]
 
 
+# What a rarity floor means, in words a player can act on (tiers come from how many of
+# 100 people would name the answer; see README "Answer bank").
+FLOOR_HINT = {
+    "schooler": "Only answers that fewer than about 80 in 100 people would name count.",
+    "rare": "Only uncommon answers count: ones fewer than about 20 in 100 people would name.",
+    "deepcut": "Only very obscure answers count: ones fewer than about 3 in 100 people would name.",
+    "krillion": "Only the single most obscure answer counts.",
+}
+
+
 def build_user_message(obs: Observation) -> str:
     used = ", ".join(obs.used_answers) if obs.used_answers else "(none yet)"
     lines = [
@@ -120,12 +130,11 @@ def build_user_message(obs: Observation) -> str:
         f"You have held the puffer for {obs.held_for_ms / 1000:.1f} s.",
     ]
     if obs.last_reject:
-        why = {"repeat": "already used", "shallow": "too common for the dive"}.get(
+        why = {"repeat": "already used", "shallow": "too common (below the rarity floor)"}.get(
             obs.last_reject_reason or "", "not accepted")
         lines.append(f"Your last answer \"{obs.last_reject}\" was {why}. Try a different one.")
     if obs.min_tier:
-        lines.append(f"Deep dive: common answers are not accepted now. Only answers of tier "
-                     f"'{obs.min_tier}' or rarer count.")
+        lines.append(f"Rarity floor: common answers are rejected. {FLOOR_HINT.get(obs.min_tier, '')}".rstrip())
     if obs.strikes_left is not None:
         lines.append(f"Strikes left this turn: {obs.strikes_left}. At 0 the puffer pops on you.")
     alive = sum(1 for p in obs.players if p.alive)
