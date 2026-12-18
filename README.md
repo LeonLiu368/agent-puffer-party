@@ -1,4 +1,4 @@
-# puffer-party-bench
+# AgentPufferParty
 
 A benchmark for AI agents playing **Puffer Party**, the multiplayer category game from
 [Krillion](https://krillion.io/party). It runs a local copy of the game rules. It does not
