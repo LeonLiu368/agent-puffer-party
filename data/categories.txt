@@ -102,7 +102,7 @@ Komondor, Puli, Xoloitzcuintli|Xolo, Lagotto Romagnolo, Otterhound, Norwegian Lu
 Scottish Terrier|Scottie, West Highland White Terrier|Westie, Boston Terrier, Shar Pei, Lhasa Apso, Pekingese
 
 @mammals | Name a mammal | open | too_clever=Platypus | krillion=Solenodon
-Dog, Cat, Horse, Cow, Pig, Sheep, Goat, Lion, Tiger, Elephant, Giraffe, Zebra, Bear, Wolf, Fox, Deer,
+Dog, Human|Person|People|Homo sapiens, Cat, Horse, Cow, Pig, Sheep, Goat, Lion, Tiger, Elephant, Giraffe, Zebra, Bear, Wolf, Fox, Deer,
 Rabbit, Mouse, Rat, Squirrel, Bat, Whale, Dolphin, Monkey, Gorilla, Chimpanzee, Orangutan, Kangaroo, Koala,
 Panda|Giant panda, Hippopotamus|Hippo, Rhinoceros|Rhino, Cheetah, Leopard, Jaguar, Hyena, Camel, Llama,
 Alpaca, Moose, Elk, Bison|Buffalo, Otter, Beaver, Raccoon, Skunk, Hedgehog, Porcupine, Armadillo, Sloth,
@@ -154,7 +154,7 @@ Jai alai|Pelota, Biathlon, Pentathlon, Decathlon, Ultimate frisbee|Ultimate, Dis
 Bocce, Petanque, Croquet, Shooting, Weightlifting, Powerlifting, Auto racing|Motorsport, Formula One|F1
 
 @colors | Name a color | open | too_clever=Puce | krillion=Gamboge
-Red, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Gray|Grey, Cyan, Magenta, Turquoise,
+Red, Jade, Blue, Green, Yellow, Orange, Purple, Pink, Black, White, Brown, Gray|Grey, Cyan, Magenta, Turquoise,
 Teal, Navy, Maroon, Beige, Tan, Gold, Silver, Lavender, Violet, Indigo, Crimson, Scarlet, Burgundy, Coral,
 Salmon, Peach, Lime, Olive, Mint, Aqua, Ivory, Cream, Khaki, Charcoal, Mauve, Lilac, Fuchsia, Chartreuse,
 Periwinkle, Ochre, Sienna, Umber, Vermilion, Cerulean, Ultramarine, Taupe, Puce, Amber, Emerald, Sapphire,

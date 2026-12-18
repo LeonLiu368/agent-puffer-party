@@ -61,3 +61,15 @@ def test_rating_tiers_and_short_alias():
 
 def test_too_clever_ranks_with_plankton():
     assert TIER_RANK["tooclever"] == TIER_RANK["plankton"] < TIER_RANK["schooler"]
+
+
+def test_common_word_aliases_are_dropped():
+    from wordfreq import zipf_frequency as z
+    c = Category("f", "Name a fish", "open", {"Salmon": []})
+    merge_extra(c, {"items": [{"answer": "Dolphinfish", "aliases": ["dolphin", "mahimahi"]}]}, z)
+    assert c.validator.check("mahimahi").canonical == "Dolphinfish"
+    assert c.validator.check("dolphin").canonical is None
+    t = Category("t", "Name a tree", "open", {"Tulip tree": [], "Katsura tree": []})
+    short_aliases(t, z)
+    assert t.validator.check("katsura").canonical == "Katsura tree"
+    assert t.validator.check("tulip").canonical is None

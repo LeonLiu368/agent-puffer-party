@@ -36,7 +36,18 @@ EXTRA = ROOT / "data" / "extra"
 RATINGS = ROOT / "data" / "ratings.json"
 
 
-def merge_extra(cat: Category, extra: dict) -> int:
+def ambiguous(alias: str, main: str, zipf) -> bool:
+    """A one-word alias far more common than the answer's own name likely means
+    something else: "dolphin" for dolphinfish, "crab" for crab louse."""
+    if zipf is None or " " in alias.strip():
+        return False
+    za = zipf(alias, "en")
+    if za >= 3.0 and normalize(main).startswith(normalize(alias) + " "):
+        return True                     # "American" for "American English"
+    return za >= 3.0 and za > zipf(main, "en") + 0.5
+
+
+def merge_extra(cat: Category, extra: dict, zipf=None) -> int:
     """Add fetched answers (open categories) and new aliases to cat. Returns answers added."""
     taken = {normalize(n): a for a, al in cat.answers.items() for n in [a, *al]}
     main = {normalize(a): a for a in cat.answers}        # main names, any source
@@ -61,7 +72,7 @@ def merge_extra(cat: Category, extra: dict) -> int:
             added += 1
         for n in names:                         # new aliases only if no other answer owns them
             k = normalize(n)
-            if k and k not in taken:
+            if k and k not in taken and not (n != r["answer"] and ambiguous(n, r["answer"], zipf)):
                 cat.answers[hit].append(n)
                 taken[k] = hit
     return added
@@ -71,12 +82,14 @@ def merge_extra(cat: Category, extra: dict) -> int:
 HEAD_WORDS = re.compile(r"\s+(tree|cheese|dance|dancing|bone|hat|cap|language|pasta)$", re.I)
 
 
-def short_aliases(cat: Category) -> None:
+def short_aliases(cat: Category, zipf=None) -> None:
+    """Only when the short word is itself rare: "Katsura" yes, "Tulip" (tulip tree) no."""
     taken = {normalize(n) for a, al in cat.answers.items() for n in [a, *al]}
     for a, al in cat.answers.items():
         for n in [a, *al]:
             short = HEAD_WORDS.sub("", n)
-            if short != n and len(short) >= 4 and normalize(short) not in taken:
+            if (short != n and len(short) >= 4 and normalize(short) not in taken
+                    and (zipf is None or zipf(short, "en") < 3.0)):
                 al.append(short)
                 taken.add(normalize(short))
 
@@ -113,8 +126,8 @@ def main() -> None:
         seed = set(c.answers)
         n0 = len(seed)
         if not args.no_extra and f.exists():
-            merge_extra(c, json.loads(f.read_text()))
-        short_aliases(c)
+            merge_extra(c, json.loads(f.read_text()), zipf_frequency)
+        short_aliases(c, zipf_frequency)
         rated = (ratings.get(c.id) or {}).get("answers", {})
         if rated and all(a in rated for a in c.answers):
             for a in [a for a in c.answers if a not in seed and not rated[a]["ok"]]:

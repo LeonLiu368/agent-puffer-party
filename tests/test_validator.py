@@ -51,3 +51,15 @@ def test_unknown():
 def test_edit_distance_swap():
     assert edit_distance("salmon", "slamon", 2) == 1
     assert edit_distance("abc", "xyz", 1) == 2
+
+
+def test_typo_needs_same_first_letter():
+    v = Validator({"Sledding": [], "Parrotfish": ["pollyfish"]})
+    assert v.check("sleding").canonical == "Sledding"
+    assert v.check("sleeping").canonical is None      # 2 edits on 8 letters: too far
+    assert v.check("jellyfish").canonical is None     # first letter differs
+
+
+def test_typo_limit_uses_shorter_word():
+    v = Validator({"Spearfish": []})
+    assert v.check("starfish").canonical is None

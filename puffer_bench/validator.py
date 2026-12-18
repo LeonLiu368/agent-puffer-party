@@ -1,7 +1,8 @@
 """Answer checking: normalize, alias lookup, small fuzzy match.
 
 Krillion's FAQ says autocorrect is generous and also checks aliases, so an
-answer one or two letters off an alias is accepted. This copies that.
+answer one or two letters off an alias is accepted. This copies that, with
+limits that keep a large bank from accepting wrong words (see max_edits).
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ def max_edits(n: int) -> int:
     """Allowed typos for a key of length n."""
     if n <= 3:
         return 0
-    if n <= 7:
+    if n <= 8:
         return 1
     return 2
 
@@ -88,8 +89,8 @@ class Validator:
             return Match(hit, "exact", key)
         best: tuple[int, str] | None = None
         for k in self._keys:
-            limit = max_edits(len(k))
-            if limit == 0:
+            limit = max_edits(min(len(k), len(key)))
+            if limit == 0 or k[0] != key[0]:    # typos rarely change the first letter
                 continue
             d = edit_distance(key, k, limit)
             if d <= limit and (best is None or d < best[0]):

@@ -2149,9 +2149,7 @@
    },
    {
     "answer": "Hera",
-    "aliases": [
-     "Here"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -2184,9 +2182,7 @@
    },
    {
     "answer": "Artemis",
-    "aliases": [
-     "Cynthia"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -2237,8 +2233,7 @@
     "answer": "Persephone",
     "aliases": [
      "Despoina",
-     "Kore",
-     "Cora"
+     "Kore"
     ],
     "tier": "plankton"
    },
@@ -2284,8 +2279,7 @@
    {
     "answer": "Gaia",
     "aliases": [
-     "Gaea",
-     "Ge"
+     "Gaea"
     ],
     "tier": "schooler"
    },
@@ -2867,8 +2861,7 @@
    {
     "answer": "Jackfruit",
     "aliases": [
-     "jak",
-     "jack"
+     "jak"
     ],
     "tier": "rare"
    },
@@ -3913,8 +3906,7 @@
    {
     "answer": "Kale",
     "aliases": [
-     "kail",
-     "cole"
+     "kail"
     ],
     "tier": "schooler"
    },
@@ -4306,9 +4298,7 @@
    },
    {
     "answer": "Savoy cabbage",
-    "aliases": [
-     "savoy"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -4570,8 +4560,7 @@
    {
     "answer": "Crisphead lettuce",
     "aliases": [
-     "iceberg lettuce",
-     "iceberg"
+     "iceberg lettuce"
     ],
     "tier": "deepcut"
    },
@@ -4637,8 +4626,7 @@
    {
     "answer": "Cajan pea",
     "aliases": [
-     "pigeon pea",
-     "dahl"
+     "pigeon pea"
     ],
     "tier": "deepcut"
    },
@@ -4788,9 +4776,7 @@
    },
    {
     "answer": "Snap bean",
-    "aliases": [
-     "snap"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -5137,8 +5123,7 @@
     "answer": "Shetland Sheepdog",
     "aliases": [
      "Sheltie",
-     "Shetland sheep dog",
-     "Shetland"
+     "Shetland sheep dog"
     ],
     "tier": "rare"
    },
@@ -5174,9 +5159,7 @@
    },
    {
     "answer": "Afghan Hound",
-    "aliases": [
-     "Afghan"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -5462,9 +5445,7 @@
    },
    {
     "answer": "Springer spaniel",
-    "aliases": [
-     "springer"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -5868,6 +5849,17 @@
    {
     "answer": "Dog",
     "aliases": [],
+    "tier": "plankton"
+   },
+   {
+    "answer": "Human",
+    "aliases": [
+     "Person",
+     "People",
+     "Homo sapiens",
+     "Homo",
+     "human being"
+    ],
     "tier": "plankton"
    },
    {
@@ -6396,7 +6388,6 @@
     "aliases": [
      "Puma",
      "Mountain lion",
-     "painter",
      "Felis concolor"
     ],
     "tier": "rare"
@@ -6621,7 +6612,6 @@
    {
     "answer": "Pentail",
     "aliases": [
-     "pen-tail",
      "pen-tailed tree shrew"
     ],
     "tier": "deepcut"
@@ -6986,15 +6976,6 @@
     "tier": "deepcut"
    },
    {
-    "answer": "Homo",
-    "aliases": [
-     "man",
-     "human being",
-     "human"
-    ],
-    "tier": "rare"
-   },
-   {
     "answer": "Rhodesian man",
     "aliases": [
      "Homo rhodesiensis"
@@ -7179,7 +7160,6 @@
    {
     "answer": "Three-toed sloth",
     "aliases": [
-     "ai",
      "Bradypus tridactylus"
     ],
     "tier": "schooler"
@@ -7246,10 +7226,8 @@
    {
     "answer": "Hyrax",
     "aliases": [
-     "coney",
      "cony",
-     "dassie",
-     "das"
+     "dassie"
     ],
     "tier": "deepcut"
    },
@@ -8354,7 +8332,6 @@
    {
     "answer": "Jennet",
     "aliases": [
-     "jenny",
      "jenny ass"
     ],
     "tier": "deepcut"
@@ -8553,9 +8530,7 @@
    },
    {
     "answer": "Arabian",
-    "aliases": [
-     "Arab"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -8599,9 +8574,7 @@
    },
    {
     "answer": "Stallion",
-    "aliases": [
-     "entire"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -8761,7 +8734,6 @@
    {
     "answer": "Hoary marmot",
     "aliases": [
-     "whistler",
      "whistling marmot",
      "Marmota caligata"
     ],
@@ -9434,7 +9406,8 @@
    {
     "answer": "Pika",
     "aliases": [
-     "mouse hare"
+     "mouse hare",
+     "coney"
     ],
     "tier": "rare"
    },
@@ -9981,7 +9954,6 @@
    {
     "answer": "Polecat",
     "aliases": [
-     "fitch",
      "foulmart",
      "foumart",
      "Mustela putorius"
@@ -10183,7 +10155,6 @@
     "aliases": [
      "grizzly bear",
      "silvertip",
-     "silver-tip",
      "Ursus horribilis",
      "Ursus arctos horribilis"
     ],
@@ -10708,7 +10679,6 @@
    {
     "answer": "Killer whale",
     "aliases": [
-     "killer",
      "orca",
      "sea wolf",
      "Orcinus orca"
@@ -12125,7 +12095,6 @@
    {
     "answer": "Stone curlew",
     "aliases": [
-     "thick-knee",
      "Burhinus oedicnemus"
     ],
     "tier": "deepcut"
@@ -12465,7 +12434,6 @@
    {
     "answer": "Least sandpiper",
     "aliases": [
-     "stint",
      "Erolia minutilla"
     ],
     "tier": "deepcut"
@@ -12878,7 +12846,6 @@
    {
     "answer": "Adjutant bird",
     "aliases": [
-     "adjutant",
      "adjutant stork",
      "Leptoptilus dubius"
     ],
@@ -13006,7 +12973,6 @@
     "answer": "Brant",
     "aliases": [
      "brant goose",
-     "brent",
      "brent goose"
     ],
     "tier": "deepcut"
@@ -13111,9 +13077,7 @@
    },
    {
     "answer": "Scoter",
-    "aliases": [
-     "scooter"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -13208,7 +13172,6 @@
    {
     "answer": "Goldeneye",
     "aliases": [
-     "whistler",
      "Bucephela clangula"
     ],
     "tier": "deepcut"
@@ -13859,9 +13822,7 @@
    },
    {
     "answer": "Peachick",
-    "aliases": [
-     "pea-chick"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -14067,9 +14028,7 @@
    },
    {
     "answer": "Homing pigeon",
-    "aliases": [
-     "homer"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -14243,15 +14202,13 @@
    {
     "answer": "Domestic fowl",
     "aliases": [
-     "fowl",
-     "poultry"
+     "fowl"
     ],
     "tier": "rare"
    },
    {
     "answer": "Guinea fowl",
     "aliases": [
-     "guinea",
      "Numida meleagris"
     ],
     "tier": "rare"
@@ -14265,7 +14222,6 @@
     "answer": "Turkey cock",
     "aliases": [
      "gobbler",
-     "tom",
      "tom turkey"
     ],
     "tier": "deepcut"
@@ -14946,7 +14902,7 @@
    {
     "answer": "Scrubbird",
     "aliases": [
-     "scrub-bird"
+     "scrub bird"
     ],
     "tier": "deepcut"
    },
@@ -15208,9 +15164,7 @@
    },
    {
     "answer": "Titmouse",
-    "aliases": [
-     "tit"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -15456,7 +15410,6 @@
    {
     "answer": "Jackdaw",
     "aliases": [
-     "daw",
      "Corvus monedula"
     ],
     "tier": "deepcut"
@@ -15479,7 +15432,6 @@
     "answer": "Myna",
     "aliases": [
      "mynah",
-     "mina",
      "minah",
      "myna bird",
      "mynah bird"
@@ -16980,9 +16932,7 @@
    },
    {
     "answer": "Tonguefish",
-    "aliases": [
-     "tongue-fish"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -17640,7 +17590,6 @@
    {
     "answer": "Chub mackerel",
     "aliases": [
-     "tinker",
      "Scomber japonicus"
     ],
     "tier": "deepcut"
@@ -17694,7 +17643,6 @@
    {
     "answer": "Doctorfish",
     "aliases": [
-     "doctor-fish",
      "Acanthurus chirurgus"
     ],
     "tier": "deepcut"
@@ -17896,7 +17844,6 @@
    {
     "answer": "Puddingwife",
     "aliases": [
-     "pudding-wife",
      "Halicoeres radiatus"
     ],
     "tier": "deepcut"
@@ -18266,7 +18213,6 @@
    {
     "answer": "Porkfish",
     "aliases": [
-     "pork-fish",
      "Anisotremus virginicus"
     ],
     "tier": "deepcut"
@@ -18360,7 +18306,6 @@
    {
     "answer": "Dolphinfish",
     "aliases": [
-     "dolphin",
      "mahimahi"
     ],
     "tier": "rare"
@@ -18446,7 +18391,6 @@
      "Atlantic moonfish",
      "horsefish",
      "horsehead",
-     "horse-head",
      "Selene setapinnis"
     ],
     "tier": "deepcut"
@@ -18482,7 +18426,6 @@
    {
     "answer": "Threadfish",
     "aliases": [
-     "thread-fish",
      "Alectis ciliaris"
     ],
     "tier": "deepcut"
@@ -18823,9 +18766,7 @@
    },
    {
     "answer": "Pearlfish",
-    "aliases": [
-     "pearl-fish"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -18963,9 +18904,7 @@
    },
    {
     "answer": "Soldierfish",
-    "aliases": [
-     "soldier-fish"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -19027,9 +18966,7 @@
    },
    {
     "answer": "Shrimpfish",
-    "aliases": [
-     "shrimp-fish"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -19109,8 +19046,7 @@
    {
     "answer": "Lizardfish",
     "aliases": [
-     "snakefish",
-     "snake-fish"
+     "snakefish"
     ],
     "tier": "rare"
    },
@@ -19532,8 +19468,7 @@
     "answer": "Topminnow",
     "aliases": [
      "poeciliid fish",
-     "poeciliid",
-     "live-bearer"
+     "poeciliid"
     ],
     "tier": "deepcut"
    },
@@ -19957,7 +19892,6 @@
     "answer": "Soupfin shark",
     "aliases": [
      "soupfin",
-     "soup-fin",
      "Galeorhinus zyopterus"
     ],
     "tier": "deepcut"
@@ -20320,8 +20254,7 @@
    {
     "answer": "Vibraphone",
     "aliases": [
-     "vibraharp",
-     "vibes"
+     "vibraharp"
     ],
     "tier": "rare"
    },
@@ -20547,9 +20480,7 @@
    },
    {
     "answer": "Cornet",
-    "aliases": [
-     "trump"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -20905,9 +20836,7 @@
    },
    {
     "answer": "Grand piano",
-    "aliases": [
-     "grand"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -21049,9 +20978,7 @@
    },
    {
     "answer": "Tenor drum",
-    "aliases": [
-     "tom-tom"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -21069,7 +20996,6 @@
    {
     "answer": "Snare drum",
     "aliases": [
-     "snare",
      "side drum"
     ],
     "tier": "schooler"
@@ -21096,16 +21022,13 @@
    {
     "answer": "High-hat cymbal",
     "aliases": [
-     "high hat",
-     "high"
+     "high hat"
     ],
     "tier": "rare"
    },
    {
     "answer": "Chime",
-    "aliases": [
-     "bell"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -21371,9 +21294,7 @@
    },
    {
     "answer": "Rowing",
-    "aliases": [
-     "row"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -22025,6 +21946,13 @@
     "tier": "plankton"
    },
    {
+    "answer": "Jade",
+    "aliases": [
+     "Jade green"
+    ],
+    "tier": "schooler"
+   },
+   {
     "answer": "Blue",
     "aliases": [
      "blueness"
@@ -22245,8 +22173,7 @@
     "answer": "Ivory",
     "aliases": [
      "Bone",
-     "pearl",
-     "off-white"
+     "pearl"
     ],
     "tier": "rare"
    },
@@ -22405,8 +22332,7 @@
    {
     "answer": "Azure",
     "aliases": [
-     "lazuline",
-     "sky-blue"
+     "lazuline"
     ],
     "tier": "deepcut"
    },
@@ -22428,9 +22354,7 @@
    {
     "answer": "Gamboge",
     "aliases": [
-     "lemon",
-     "lemon yellow",
-     "maize"
+     "lemon yellow"
     ],
     "tier": "krillion"
    },
@@ -22588,13 +22512,6 @@
     "tier": "deepcut"
    },
    {
-    "answer": "Jade green",
-    "aliases": [
-     "jade"
-    ],
-    "tier": "deepcut"
-   },
-   {
     "answer": "Olive green",
     "aliases": [],
     "tier": "deepcut"
@@ -22658,9 +22575,7 @@
    },
    {
     "answer": "Canary yellow",
-    "aliases": [
-     "canary"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -22676,7 +22591,6 @@
    {
     "answer": "Cerise",
     "aliases": [
-     "cherry",
      "cherry red"
     ],
     "tier": "rare"
@@ -22815,10 +22729,7 @@
     "answer": "Baseball cap",
     "aliases": [
      "jockey cap",
-     "golf cap",
-     "Baseball",
-     "jockey",
-     "golf"
+     "golf cap"
     ],
     "tier": "plankton"
    },
@@ -22881,17 +22792,14 @@
     "aliases": [
      "felt hat",
      "homburg",
-     "Stetson",
-     "felt"
+     "Stetson"
     ],
     "tier": "schooler"
    },
    {
     "answer": "Cowboy hat",
     "aliases": [
-     "ten-gallon hat",
-     "Cowboy",
-     "ten-gallon"
+     "ten-gallon hat"
     ],
     "tier": "schooler"
    },
@@ -22903,11 +22811,7 @@
      "opera hat",
      "silk hat",
      "stovepipe",
-     "topper",
-     "Dress",
-     "high",
-     "opera",
-     "silk"
+     "topper"
     ],
     "tier": "schooler"
    },
@@ -22915,10 +22819,8 @@
     "answer": "Bowler hat",
     "aliases": [
      "Derby",
-     "bowler",
      "derby hat",
-     "plug hat",
-     "plug"
+     "plug hat"
     ],
     "tier": "rare"
    },
@@ -23058,11 +22960,8 @@
     "aliases": [
      "Boater",
      "leghorn",
-     "Panama",
-     "sailor",
      "skimmer",
-     "straw hat",
-     "straw"
+     "straw hat"
     ],
     "tier": "rare"
    },
@@ -23089,9 +22988,7 @@
    },
    {
     "answer": "Bucket hat",
-    "aliases": [
-     "Bucket"
-    ],
+    "aliases": [],
     "tier": "schooler"
    },
    {
@@ -23108,23 +23005,18 @@
    },
    {
     "answer": "Shower cap",
-    "aliases": [
-     "Shower"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
     "answer": "Swim cap",
-    "aliases": [
-     "Swim"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
     "answer": "Mortarboard",
     "aliases": [
-     "Graduation cap",
-     "Graduation"
+     "Graduation cap"
     ],
     "tier": "rare"
    },
@@ -23137,9 +23029,7 @@
    },
    {
     "answer": "Party hat",
-    "aliases": [
-     "Party"
-    ],
+    "aliases": [],
     "tier": "schooler"
    },
    {
@@ -23148,8 +23038,7 @@
      "dunce's cap",
      "fool's cap",
      "Dunce",
-     "dunce's",
-     "fool's"
+     "dunce's"
     ],
     "tier": "rare"
    },
@@ -23157,9 +23046,7 @@
     "answer": "Hard hat",
     "aliases": [
      "tin hat",
-     "safety hat",
-     "Hard",
-     "safety"
+     "safety hat"
     ],
     "tier": "schooler"
    },
@@ -23335,9 +23222,7 @@
    },
    {
     "answer": "Snap-brim hat",
-    "aliases": [
-     "Snap-brim"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -23349,16 +23234,12 @@
    },
    {
     "answer": "Shovel hat",
-    "aliases": [
-     "Shovel"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
     "answer": "Picture hat",
-    "aliases": [
-     "Picture"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -23368,9 +23249,7 @@
    },
    {
     "answer": "Church hat",
-    "aliases": [
-     "Church"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -23391,16 +23270,13 @@
     "answer": "Cavalier hat",
     "aliases": [
      "slouch hat",
-     "Cavalier",
      "slouch"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Campaign hat",
-    "aliases": [
-     "Campaign"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -23410,16 +23286,12 @@
    },
    {
     "answer": "Wishing cap",
-    "aliases": [
-     "Wishing"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
     "answer": "Watch cap",
-    "aliases": [
-     "Watch"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -23453,7 +23325,6 @@
     "aliases": [
      "stocking cap",
      "toboggan cap",
-     "stocking",
      "toboggan"
     ],
     "tier": "plankton"
@@ -23480,9 +23351,7 @@
    },
    {
     "answer": "Liberty cap",
-    "aliases": [
-     "Liberty"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -23491,8 +23360,6 @@
      "peaked cap",
      "service cap",
      "yachting cap",
-     "peaked",
-     "service",
      "yachting"
     ],
     "tier": "rare"
@@ -23510,9 +23377,7 @@
    {
     "answer": "Garrison cap",
     "aliases": [
-     "overseas cap",
-     "Garrison",
-     "overseas"
+     "overseas cap"
     ],
     "tier": "deepcut"
    },
@@ -23526,9 +23391,7 @@
    {
     "answer": "Cloth cap",
     "aliases": [
-     "flat cap",
-     "Cloth",
-     "flat"
+     "flat cap"
     ],
     "tier": "rare"
    },
@@ -23556,9 +23419,7 @@
    {
     "answer": "Bathing cap",
     "aliases": [
-     "swimming cap",
-     "Bathing",
-     "swimming"
+     "swimming cap"
     ],
     "tier": "schooler"
    },
@@ -23881,9 +23742,7 @@
     "answer": "Ticktacktoe",
     "aliases": [
      "ticktacktoo",
-     "tick-tack-toe",
      "tic-tac-toe",
-     "tit-tat-toe",
      "noughts and crosses"
     ],
     "tier": "rare"
@@ -23993,8 +23852,7 @@
    {
     "answer": "Blue cheese",
     "aliases": [
-     "Bleu",
-     "Blue"
+     "Bleu"
     ],
     "tier": "plankton"
    },
@@ -24023,18 +23881,13 @@
     "aliases": [
      "pot cheese",
      "farm cheese",
-     "farmer's cheese",
-     "Cottage",
-     "farm",
-     "farmer's"
+     "farmer's cheese"
     ],
     "tier": "plankton"
    },
    {
     "answer": "Cream cheese",
-    "aliases": [
-     "Cream"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -24061,9 +23914,7 @@
    },
    {
     "answer": "American cheese",
-    "aliases": [
-     "American"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -24193,8 +24044,7 @@
    {
     "answer": "Chevre",
     "aliases": [
-     "Goat cheese",
-     "Goat"
+     "Goat cheese"
     ],
     "tier": "rare"
    },
@@ -24274,16 +24124,12 @@
    },
    {
     "answer": "String cheese",
-    "aliases": [
-     "String"
-    ],
+    "aliases": [],
     "tier": "schooler"
    },
    {
     "answer": "Quark cheese",
-    "aliases": [
-     "quark"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -24293,31 +24139,24 @@
    },
    {
     "answer": "Hand cheese",
-    "aliases": [
-     "Hand"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
     "answer": "Cheshire cheese",
-    "aliases": [
-     "Cheshire"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
     "answer": "Rat cheese",
     "aliases": [
-     "store cheese",
-     "store"
+     "store cheese"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Brick cheese",
-    "aliases": [
-     "Brick"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -24739,8 +24578,7 @@
     "answer": "Lisp",
     "aliases": [
      "Common Lisp",
-     "list-processing language",
-     "list-processing"
+     "list-processing language"
     ],
     "tier": "rare"
    },
@@ -26083,8 +25921,7 @@
    {
     "answer": "Ballet",
     "aliases": [
-     "concert dance",
-     "concert"
+     "concert dance"
     ],
     "tier": "plankton"
    },
@@ -26153,8 +25990,7 @@
    {
     "answer": "Flamenco",
     "aliases": [
-     "gypsy dancing",
-     "gypsy"
+     "gypsy dancing"
     ],
     "tier": "plankton"
    },
@@ -26165,16 +26001,13 @@
    },
    {
     "answer": "Line dancing",
-    "aliases": [
-     "Line"
-    ],
+    "aliases": [],
     "tier": "schooler"
    },
    {
     "answer": "Square dance",
     "aliases": [
-     "square dancing",
-     "Square"
+     "square dancing"
     ],
     "tier": "schooler"
    },
@@ -26241,8 +26074,7 @@
     "answer": "Hula",
     "aliases": [
      "hula-hula",
-     "Hawaiian dancing",
-     "Hawaiian"
+     "Hawaiian dancing"
     ],
     "tier": "plankton"
    },
@@ -26270,17 +26102,14 @@
     "answer": "Belly dance",
     "aliases": [
      "belly dancing",
-     "danse du ventre",
-     "Belly"
+     "danse du ventre"
     ],
     "tier": "schooler"
    },
    {
     "answer": "Irish dance",
     "aliases": [
-     "Step dance",
-     "Irish",
-     "Step"
+     "Step dance"
     ],
     "tier": "schooler"
    },
@@ -26396,8 +26225,7 @@
    {
     "answer": "Morris dance",
     "aliases": [
-     "morris dancing",
-     "Morris"
+     "morris dancing"
     ],
     "tier": "rare"
    },
@@ -26425,16 +26253,12 @@
    },
    {
     "answer": "Snake dance",
-    "aliases": [
-     "Snake"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
     "answer": "Corn dance",
-    "aliases": [
-     "Corn"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -26444,9 +26268,7 @@
    },
    {
     "answer": "Ghost dance",
-    "aliases": [
-     "Ghost"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -26458,9 +26280,7 @@
    },
    {
     "answer": "Apache devil dance",
-    "aliases": [
-     "Apache devil"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -26474,8 +26294,7 @@
      "country dancing",
      "contredanse",
      "contra danse",
-     "contradance",
-     "country"
+     "contradance"
     ],
     "tier": "rare"
    },
@@ -26529,8 +26348,7 @@
    {
     "answer": "Sword dance",
     "aliases": [
-     "sword dancing",
-     "Sword"
+     "sword dancing"
     ],
     "tier": "rare"
    },
@@ -26618,16 +26436,12 @@
    },
    {
     "answer": "Pas de deux",
-    "aliases": [
-     "duet"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
     "answer": "Pas seul",
-    "aliases": [
-     "variation"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -26647,9 +26461,7 @@
    },
    {
     "answer": "Apache dance",
-    "aliases": [
-     "Apache"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -26683,8 +26495,7 @@
    {
     "answer": "Slam dancing",
     "aliases": [
-     "slam dance",
-     "Slam"
+     "slam dance"
     ],
     "tier": "deepcut"
    },
@@ -26721,8 +26532,7 @@
    {
     "answer": "Break dancing",
     "aliases": [
-     "break dance",
-     "Break"
+     "break dance"
     ],
     "tier": "plankton"
    }
@@ -27179,9 +26989,7 @@
    },
    {
     "answer": "Caldron",
-    "aliases": [
-     "cauldron"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -27814,8 +27622,7 @@
     "answer": "Apple",
     "aliases": [
      "orchard apple tree",
-     "Malus pumila",
-     "orchard apple"
+     "Malus pumila"
     ],
     "tier": "plankton"
    },
@@ -27839,8 +27646,7 @@
      "scottish maple",
      "Acer pseudoplatanus",
      "Plane tree",
-     "platan",
-     "Plane"
+     "platan"
     ],
     "tier": "schooler"
    },
@@ -27921,8 +27727,7 @@
     "answer": "Baobab",
     "aliases": [
      "monkey-bread tree",
-     "Adansonia digitata",
-     "monkey-bread"
+     "Adansonia digitata"
     ],
     "tier": "schooler"
    },
@@ -27934,8 +27739,7 @@
      "banian tree",
      "Indian banyan",
      "East Indian fig tree",
-     "Ficus bengalensis",
-     "East Indian fig"
+     "Ficus bengalensis"
     ],
     "tier": "schooler"
    },
@@ -27978,8 +27782,7 @@
     "answer": "Olive",
     "aliases": [
      "European olive tree",
-     "Olea europaea",
-     "European olive"
+     "Olea europaea"
     ],
     "tier": "schooler"
    },
@@ -28051,16 +27854,12 @@
    },
    {
     "answer": "Joshua tree",
-    "aliases": [
-     "Joshua"
-    ],
+    "aliases": [],
     "tier": "schooler"
    },
    {
     "answer": "Dragon blood tree",
-    "aliases": [
-     "Dragon blood"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -28123,9 +27922,7 @@
      "Bombay ceiba",
      "God tree",
      "Ceiba pentandra",
-     "ceiba",
-     "silk-cotton",
-     "white silk-cotton"
+     "ceiba"
     ],
     "tier": "deepcut"
    },
@@ -28153,9 +27950,7 @@
    },
    {
     "answer": "Fever tree",
-    "aliases": [
-     "Fever"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -28391,10 +28186,8 @@
    {
     "answer": "Tung tree",
     "aliases": [
-     "tung",
      "tung-oil tree",
-     "Aleurites fordii",
-     "tung-oil"
+     "Aleurites fordii"
     ],
     "tier": "deepcut"
    },
@@ -28402,8 +28195,7 @@
     "answer": "Candlenut",
     "aliases": [
      "varnish tree",
-     "Aleurites moluccana",
-     "varnish"
+     "Aleurites moluccana"
     ],
     "tier": "deepcut"
    },
@@ -28412,7 +28204,6 @@
     "aliases": [
      "caoutchouc tree",
      "Hevea brasiliensis",
-     "Para rubber",
      "caoutchouc"
     ],
     "tier": "deepcut"
@@ -28567,7 +28358,6 @@
     "answer": "Inkberry",
     "aliases": [
      "gallberry",
-     "gall-berry",
      "evergreen winterberry",
      "Ilex glabra"
     ],
@@ -28660,7 +28450,6 @@
    {
     "answer": "Moosewood",
     "aliases": [
-     "moose-wood",
      "striped maple",
      "striped dogwood",
      "goosefoot maple",
@@ -28840,16 +28629,14 @@
     "aliases": [
      "sorb apple",
      "sorb apple tree",
-     "Sorbus domestica",
-     "Service"
+     "Sorbus domestica"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Wild service tree",
     "aliases": [
-     "Sorbus torminalis",
-     "Wild service"
+     "Sorbus torminalis"
     ],
     "tier": "deepcut"
    },
@@ -29763,8 +29550,7 @@
      "papaia",
      "papaya tree",
      "melon tree",
-     "Carica papaya",
-     "melon"
+     "Carica papaya"
     ],
     "tier": "rare"
    },
@@ -29875,9 +29661,7 @@
     "answer": "Toothbrush tree",
     "aliases": [
      "mustard tree",
-     "Salvadora persica",
-     "Toothbrush",
-     "mustard"
+     "Salvadora persica"
     ],
     "tier": "deepcut"
    },
@@ -29985,16 +29769,13 @@
     "answer": "Judas tree",
     "aliases": [
      "love tree",
-     "Circis siliquastrum",
-     "Judas",
-     "love"
+     "Circis siliquastrum"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Royal poinciana",
     "aliases": [
-     "flamboyant",
      "peacock flower",
      "Delonix regia",
      "Poinciana regia"
@@ -30005,20 +29786,17 @@
     "answer": "Mountain ebony",
     "aliases": [
      "orchid tree",
-     "Bauhinia variegata",
-     "orchid"
+     "Bauhinia variegata"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Trumpetwood",
     "aliases": [
-     "trumpet-wood",
      "trumpet tree",
      "snake wood",
      "imbauba",
-     "Cecropia peltata",
-     "trumpet"
+     "Cecropia peltata"
     ],
     "tier": "deepcut"
    },
@@ -30059,7 +29837,6 @@
    {
     "answer": "Queen's crape myrtle",
     "aliases": [
-     "pride-of-India",
      "Lagerstroemia speciosa"
     ],
     "tier": "deepcut"
@@ -30075,8 +29852,7 @@
     "answer": "Iron tree",
     "aliases": [
      "ironwood",
-     "ironwood tree",
-     "Iron"
+     "ironwood tree"
     ],
     "tier": "deepcut"
    },
@@ -30101,8 +29877,7 @@
     "aliases": [
      "cacao tree",
      "chocolate tree",
-     "Theobroma cacao",
-     "chocolate"
+     "Theobroma cacao"
     ],
     "tier": "rare"
    },
@@ -30116,8 +29891,7 @@
    {
     "answer": "Looking glass tree",
     "aliases": [
-     "Heritiera macrophylla",
-     "Looking glass"
+     "Heritiera macrophylla"
     ],
     "tier": "deepcut"
    },
@@ -30150,8 +29924,7 @@
    {
     "answer": "Panama tree",
     "aliases": [
-     "Sterculia apetala",
-     "Panama"
+     "Sterculia apetala"
     ],
     "tier": "deepcut"
    },
@@ -30185,8 +29958,7 @@
      "tulip poplar",
      "yellow poplar",
      "canary whitewood",
-     "Liriodendron tulipifera",
-     "Tulip"
+     "Liriodendron tulipifera"
     ],
     "tier": "rare"
    },
@@ -30232,8 +30004,7 @@
    {
     "answer": "Cucumber tree",
     "aliases": [
-     "Magnolia acuminata",
-     "Cucumber"
+     "Magnolia acuminata"
     ],
     "tier": "deepcut"
    },
@@ -30251,8 +30022,7 @@
      "umbrella magnolia",
      "elkwood",
      "elk-wood",
-     "Magnolia tripetala",
-     "Umbrella"
+     "Magnolia tripetala"
     ],
     "tier": "deepcut"
    },
@@ -30280,8 +30050,7 @@
      "sassafras laurel",
      "California olive",
      "mountain laurel",
-     "Umbellularia californica",
-     "California bay"
+     "Umbellularia californica"
     ],
     "tier": "deepcut"
    },
@@ -30329,7 +30098,6 @@
    {
     "answer": "True laurel",
     "aliases": [
-     "bay",
      "bay laurel",
      "bay tree",
      "Laurus nobilis"
@@ -30480,7 +30248,6 @@
    {
     "answer": "Tarwood",
     "aliases": [
-     "tar-wood",
      "New Zealand mountain pine",
      "Halocarpus bidwilli",
      "Dacrydium bidwilli"
@@ -31058,8 +30825,7 @@
     "answer": "European silver fir",
     "aliases": [
      "Christmas tree",
-     "Abies alba",
-     "Christmas"
+     "Abies alba"
     ],
     "tier": "deepcut"
    },
@@ -31439,9 +31205,7 @@
    },
    {
     "answer": "Bean tree",
-    "aliases": [
-     "Bean"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -31568,15 +31332,13 @@
     "aliases": [
      "balata tree",
      "bully tree",
-     "Manilkara bidentata",
-     "bully"
+     "Manilkara bidentata"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Marblewood",
     "aliases": [
-     "marble-wood",
      "Andaman marble",
      "Diospyros kurzii"
     ],
@@ -31585,8 +31347,7 @@
    {
     "answer": "Brazilian pepper tree",
     "aliases": [
-     "Schinus terebinthifolius",
-     "Brazilian pepper"
+     "Schinus terebinthifolius"
     ],
     "tier": "deepcut"
    },
@@ -31596,7 +31357,6 @@
      "molle",
      "Peruvian mastic tree",
      "Schinus molle",
-     "Pepper",
      "Peruvian mastic"
     ],
     "tier": "deepcut"
@@ -31620,8 +31380,7 @@
     "aliases": [
      "false dogwood",
      "jaboncillo",
-     "Sapindus saponaria",
-     "China"
+     "Sapindus saponaria"
     ],
     "tier": "deepcut"
    },
@@ -31629,8 +31388,7 @@
     "answer": "Wild China tree",
     "aliases": [
      "Sapindus drumondii",
-     "Sapindus marginatus",
-     "Wild China"
+     "Sapindus marginatus"
     ],
     "tier": "deepcut"
    },
@@ -31905,8 +31663,7 @@
    {
     "answer": "Paradise tree",
     "aliases": [
-     "Simarouba glauca",
-     "Paradise"
+     "Simarouba glauca"
     ],
     "tier": "deepcut"
    },
@@ -31951,8 +31708,7 @@
    {
     "answer": "Cork tree",
     "aliases": [
-     "Phellodendron amurense",
-     "Cork"
+     "Phellodendron amurense"
     ],
     "tier": "rare"
    },
@@ -32098,9 +31854,7 @@
    },
    {
     "answer": "Incense tree",
-    "aliases": [
-     "Incense"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -32135,8 +31889,7 @@
    {
     "answer": "Elephant tree",
     "aliases": [
-     "Bursera microphylla",
-     "Elephant"
+     "Bursera microphylla"
     ],
     "tier": "deepcut"
    },
@@ -32158,7 +31911,6 @@
    {
     "answer": "Lemonwood",
     "aliases": [
-     "lemon-wood",
      "lemonwood tree",
      "lemon-wood tree",
      "Psychotria capensis"
@@ -32594,8 +32346,7 @@
      "Chinese scholar tree",
      "Sophora japonica",
      "Sophora sinensis",
-     "Japanese pagoda",
-     "Chinese scholar"
+     "Japanese pagoda"
     ],
     "tier": "deepcut"
    },
@@ -32682,9 +32433,7 @@
    },
    {
     "answer": "Necklace tree",
-    "aliases": [
-     "Necklace"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -32701,7 +32450,6 @@
      "jumby bean",
      "jumby tree",
      "Ormosia monosperma",
-     "Bead",
      "jumby"
     ],
     "tier": "deepcut"
@@ -32738,8 +32486,7 @@
    {
     "answer": "Coral tree",
     "aliases": [
-     "erythrina",
-     "Coral"
+     "erythrina"
     ],
     "tier": "deepcut"
    },
@@ -32747,8 +32494,7 @@
     "answer": "Indian coral tree",
     "aliases": [
      "Erythrina variegata",
-     "Erythrina Indica",
-     "Indian coral"
+     "Erythrina Indica"
     ],
     "tier": "deepcut"
    },
@@ -32767,9 +32513,7 @@
      "cry-baby tree",
      "common coral tree",
      "Erythrina crista-galli",
-     "crybaby",
-     "cry-baby",
-     "common coral"
+     "crybaby"
     ],
     "tier": "deepcut"
    },
@@ -32840,7 +32584,6 @@
    {
     "answer": "Dhak",
     "aliases": [
-     "dak",
      "palas",
      "Butea frondosa",
      "Butea monosperma"
@@ -32882,8 +32625,7 @@
     "answer": "Kentucky coffee tree",
     "aliases": [
      "chicot",
-     "Gymnocladus dioica",
-     "Kentucky coffee"
+     "Gymnocladus dioica"
     ],
     "tier": "deepcut"
    },
@@ -32956,9 +32698,7 @@
      "canafistola",
      "canafistula",
      "Cassia fistula",
-     "Golden shower",
-     "drumstick",
-     "pudding pipe"
+     "drumstick"
     ],
     "tier": "deepcut"
    },
@@ -32988,7 +32728,6 @@
     "answer": "Brazilwood",
     "aliases": [
      "peachwood",
-     "peach-wood",
      "pernambuco wood",
      "Caesalpinia echinata"
     ],
@@ -33014,9 +32753,7 @@
     "answer": "Cabbage tree",
     "aliases": [
      "grass tree",
-     "Cordyline australis",
-     "Cabbage",
-     "grass"
+     "Cordyline australis"
     ],
     "tier": "deepcut"
    },
@@ -33197,8 +32934,7 @@
      "India-rubber fig",
      "rubber plant",
      "Assam rubber",
-     "Ficus elastica",
-     "India-rubber"
+     "Ficus elastica"
     ],
     "tier": "rare"
    },
@@ -33330,8 +33066,7 @@
     "answer": "Calaba",
     "aliases": [
      "Santa Maria tree",
-     "Calophyllum calaba",
-     "Santa Maria"
+     "Calophyllum calaba"
     ],
     "tier": "deepcut"
    },
@@ -33518,8 +33253,7 @@
      "bay-rum tree",
      "Jamaica bayberry",
      "wild cinnamon",
-     "Pimenta acris",
-     "bay-rum"
+     "Pimenta acris"
     ],
     "tier": "deepcut"
    },
@@ -33527,8 +33261,7 @@
     "answer": "Button tree",
     "aliases": [
      "button mangrove",
-     "Conocarpus erectus",
-     "Button"
+     "Conocarpus erectus"
     ],
     "tier": "deepcut"
    },
@@ -33639,9 +33372,7 @@
    },
    {
     "answer": "Fringe tree",
-    "aliases": [
-     "Fringe"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -33970,7 +33701,6 @@
    {
     "answer": "Blackjack oak",
     "aliases": [
-     "blackjack",
      "Quercus marilandica"
     ],
     "tier": "deepcut"
@@ -34401,7 +34131,6 @@
     "aliases": [
      "firewheel tree",
      "Stenocarpus sinuatus",
-     "Wheel",
      "firewheel"
     ],
     "tier": "deepcut"
@@ -34409,8 +34138,7 @@
    {
     "answer": "Silver tree",
     "aliases": [
-     "Leucadendron argenteum",
-     "Silver"
+     "Leucadendron argenteum"
     ],
     "tier": "deepcut"
    },
@@ -34451,7 +34179,6 @@
     "aliases": [
      "obechi",
      "arere",
-     "samba",
      "Triplochiton scleroxcylon"
     ],
     "tier": "deepcut"
@@ -34470,9 +34197,7 @@
      "Chinese parasol",
      "Japanese varnish tree",
      "phoenix tree",
-     "Firmiana simplex",
-     "Japanese varnish",
-     "phoenix"
+     "Firmiana simplex"
     ],
     "tier": "deepcut"
    },
@@ -34502,8 +34227,7 @@
     "answer": "Flame tree",
     "aliases": [
      "broad-leaved bottletree",
-     "Brachychiton australis",
-     "Flame"
+     "Brachychiton australis"
     ],
     "tier": "rare"
    },
@@ -34511,7 +34235,6 @@
     "answer": "Breakax",
     "aliases": [
      "breakaxe",
-     "break-axe",
      "Sloanea jamaicensis"
     ],
     "tier": "deepcut"
@@ -34531,8 +34254,7 @@
    {
     "answer": "Shaving-brush tree",
     "aliases": [
-     "Pseudobombax ellipticum",
-     "Shaving-brush"
+     "Pseudobombax ellipticum"
     ],
     "tier": "deepcut"
    },
@@ -34546,8 +34268,7 @@
     "aliases": [
      "simal",
      "Bombax ceiba",
-     "Bombax malabarica",
-     "Red silk-cotton"
+     "Bombax malabarica"
     ],
     "tier": "deepcut"
    },
@@ -34593,8 +34314,7 @@
     "aliases": [
      "ribbonwood",
      "Plagianthus regius",
-     "Plagianthus betulinus",
-     "Ribbon"
+     "Plagianthus betulinus"
     ],
     "tier": "deepcut"
    },
@@ -34642,8 +34362,7 @@
      "kurchi",
      "kurchee",
      "Holarrhena pubescens",
-     "Holarrhena antidysenterica",
-     "Ivory"
+     "Holarrhena antidysenterica"
     ],
     "tier": "deepcut"
    },
@@ -34652,8 +34371,7 @@
     "aliases": [
      "dita bark",
      "devil tree",
-     "Alstonia scholaris",
-     "devil"
+     "Alstonia scholaris"
     ],
     "tier": "deepcut"
    },
@@ -34686,8 +34404,7 @@
     "aliases": [
      "white popinac",
      "Leucaena glauca",
-     "Leucaena leucocephala",
-     "Lead"
+     "Leucaena leucocephala"
     ],
     "tier": "deepcut"
    },
@@ -34733,8 +34450,7 @@
      "monkey pod",
      "zaman",
      "zamang",
-     "Albizia saman",
-     "Rain"
+     "Albizia saman"
     ],
     "tier": "rare"
    },
@@ -34751,15 +34467,13 @@
     "answer": "Silk tree",
     "aliases": [
      "Albizia julibrissin",
-     "Albizzia julibrissin",
-     "Silk"
+     "Albizzia julibrissin"
     ],
     "tier": "deepcut"
    },
    {
     "answer": "Coralwood",
     "aliases": [
-     "coral-wood",
      "Barbados pride",
      "peacock flower fence",
      "Adenanthera pavonina"
@@ -34769,7 +34483,6 @@
    {
     "answer": "Huisache",
     "aliases": [
-     "cassie",
      "mimosa bush",
      "sweet wattle",
      "sweet acacia",
@@ -35163,7 +34876,6 @@
      "Horse tick",
      "Hippobosca equina",
      "cleg",
-     "clegg",
      "horse fly"
     ],
     "tier": "schooler"
@@ -35264,7 +34976,6 @@
    {
     "answer": "Water strider",
     "aliases": [
-     "pond-skater",
      "water skater"
     ],
     "tier": "rare"
@@ -35656,9 +35367,7 @@
    },
    {
     "answer": "Moth miller",
-    "aliases": [
-     "miller"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -36752,7 +36461,6 @@
     "aliases": [
      "punky",
      "punkey",
-     "no-see-um",
      "biting midge"
     ],
     "tier": "deepcut"
@@ -36800,7 +36508,7 @@
    {
     "answer": "Sheep ked",
     "aliases": [
-     "sheep-tick",
+     "sheep tick",
      "Melophagus Ovinus"
     ],
     "tier": "deepcut"
@@ -36990,7 +36698,6 @@
     "answer": "Crab louse",
     "aliases": [
      "pubic louse",
-     "crab",
      "Phthirius pubis"
     ],
     "tier": "deepcut"
@@ -37722,8 +37429,7 @@
    {
     "answer": "Amharic",
     "aliases": [
-     "Ethiopian language",
-     "Ethiopian"
+     "Ethiopian language"
     ],
     "tier": "deepcut"
    },
@@ -37863,8 +37569,7 @@
     "aliases": [
      "Pashtu",
      "Paxto",
-     "Afghani",
-     "Afghan"
+     "Afghani"
     ],
     "tier": "deepcut"
    },
@@ -38495,9 +38200,7 @@
    {
     "answer": "Lapp",
     "aliases": [
-     "Sami",
      "Saami",
-     "Same",
      "Saame"
     ],
     "tier": "deepcut"
@@ -38557,8 +38260,7 @@
    {
     "answer": "Cheremis",
     "aliases": [
-     "Cheremiss",
-     "Mari"
+     "Cheremiss"
     ],
     "tier": "deepcut"
    },
@@ -38881,9 +38583,7 @@
    },
    {
     "answer": "Romany",
-    "aliases": [
-     "Gypsy"
-    ],
+    "aliases": [],
     "tier": "rare"
    },
    {
@@ -39261,8 +38961,7 @@
    {
     "answer": "American English",
     "aliases": [
-     "American language",
-     "American"
+     "American language"
     ],
     "tier": "rare"
    },
@@ -39361,9 +39060,7 @@
    },
    {
     "answer": "Proto-Indo European",
-    "aliases": [
-     "PIE"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -39564,9 +39261,7 @@
    },
    {
     "answer": "Lolo",
-    "aliases": [
-     "Yi"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -39796,9 +39491,7 @@
    },
    {
     "answer": "Mohave",
-    "aliases": [
-     "Mojave"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -39948,9 +39641,7 @@
    },
    {
     "answer": "Kansa",
-    "aliases": [
-     "Kansas"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -40087,8 +39778,7 @@
    {
     "answer": "Carib",
     "aliases": [
-     "Caribbean language",
-     "Caribbean"
+     "Caribbean language"
     ],
     "tier": "deepcut"
    },
@@ -40350,9 +40040,7 @@
    },
    {
     "answer": "Massachuset",
-    "aliases": [
-     "Massachusetts"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -40782,8 +40470,7 @@
      "Tanzanian shilling",
      "Somalian shilling",
      "Kenyan shilling",
-     "British shilling",
-     "bob"
+     "British shilling"
     ],
     "tier": "schooler"
    },
@@ -41219,9 +40906,7 @@
    },
    {
     "answer": "Haler",
-    "aliases": [
-     "heller"
-    ],
+    "aliases": [],
     "tier": "deepcut"
    },
    {
@@ -41613,16 +41298,14 @@
     "answer": "Tibia",
     "aliases": [
      "shinbone",
-     "shin bone",
-     "shin"
+     "shin bone"
     ],
     "tier": "plankton"
    },
    {
     "answer": "Fibula",
     "aliases": [
-     "calf bone",
-     "calf"
+     "calf bone"
     ],
     "tier": "schooler"
    },
@@ -41647,8 +41330,7 @@
    {
     "answer": "Ulna",
     "aliases": [
-     "elbow bone",
-     "elbow"
+     "elbow bone"
     ],
     "tier": "schooler"
    },
@@ -41691,8 +41373,7 @@
     "answer": "Scapula",
     "aliases": [
      "Shoulder blade",
-     "shoulder bone",
-     "shoulder"
+     "shoulder bone"
     ],
     "tier": "schooler"
    },
@@ -41705,9 +41386,7 @@
    },
    {
     "answer": "Rib",
-    "aliases": [
-     "costa"
-    ],
+    "aliases": [],
     "tier": "plankton"
    },
    {
@@ -41733,8 +41412,7 @@
     "answer": "Coccyx",
     "aliases": [
      "Tailbone",
-     "tail bone",
-     "tail"
+     "tail bone"
     ],
     "tier": "rare"
    },
@@ -41742,8 +41420,7 @@
     "answer": "Carpal",
     "aliases": [
      "Carpal bone",
-     "wrist bone",
-     "wrist"
+     "wrist bone"
     ],
     "tier": "rare"
    },
@@ -41778,8 +41455,7 @@
     "aliases": [
      "Heel bone",
      "Heelbone",
-     "os tarsi fibulare",
-     "Heel"
+     "os tarsi fibulare"
     ],
     "tier": "rare"
    },
@@ -41839,8 +41515,7 @@
     "answer": "Pubis",
     "aliases": [
      "pubic bone",
-     "os pubis",
-     "pubic"
+     "os pubis"
     ],
     "tier": "rare"
    },
@@ -41848,8 +41523,7 @@
     "answer": "Frontal bone",
     "aliases": [
      "os frontale",
-     "forehead",
-     "Frontal"
+     "forehead"
     ],
     "tier": "rare"
    },
@@ -41863,8 +41537,7 @@
    {
     "answer": "Temporal bone",
     "aliases": [
-     "os temporale",
-     "Temporal"
+     "os temporale"
     ],
     "tier": "rare"
    },
@@ -42082,8 +41755,7 @@
    {
     "answer": "Cervical vertebra",
     "aliases": [
-     "neck bone",
-     "neck"
+     "neck bone"
     ],
     "tier": "rare"
    },

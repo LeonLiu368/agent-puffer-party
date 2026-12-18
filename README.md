@@ -44,7 +44,7 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `tools/wordnet_answers.py` | grows open categories from WordNet → `data/extra/<category>.json` |
 | `tools/rate_familiarity.py` | an LLM rates how many of 100 adults would name each answer → `data/ratings.json` |
 | `tools/build_tiers.py` | merges seed + extra answers, sets the 6 tiers → `data/categories.json` |
-| `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter fuzzy match |
+| `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (same first letter) |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
@@ -125,8 +125,25 @@ python tools/build_tiers.py
 WordNet 3.0 © 2006 Princeton University, used under the
 [WordNet license](https://wordnet.princeton.edu/license-and-commercial-use).
 
-In today's test games, 214 fair-looking answers were rejected by the old 2,110-answer bank;
-103 of them (48%) now count.
+### How accurate is it? (checked 2026-12-18)
+
+| Check | Result |
+| --- | --- |
+| Model answers from 1,229 test-game turns that count | 83% (old bank) → **92%** |
+| Answers rejected by the old bank that now count | 110 of 214 |
+| Trap answers wrongly accepted (Dolphin as a fish, Tulip as a tree) | **1 of 108** (Coal → Coral, a typo match) |
+| Hand check of 89 random grown answers | ~83 fine, 6 borderline (Couscous as pasta), 0 absurd |
+| Tier order, same rater run twice | rank correlation 0.89–0.92 |
+| Same tier on a re-run | ~65% (all but 1% within one tier) |
+| Second rater (Mistral Large 4) | same order (0.87), but rates ~2× higher, so cut points are rater-specific |
+
+So: accept/reject is good; the order of rarity is stable; the exact tier near a cut point is
+noisy. The bank is fixed, so every model is scored by the same tiers.
+
+Matching rules that keep false accepts low (`validator.py`, `build_tiers.py`): a typo match
+must keep the first letter, allows 1 edit up to 8 letters (2 above, counted on the shorter
+word); grown one-word aliases that are much more common than the answer ("dolphin" for
+dolphinfish) are dropped.
 
 ## Known limits (phase 1)
 
