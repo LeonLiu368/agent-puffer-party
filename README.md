@@ -182,8 +182,9 @@ model players the time taken, tokens, cost, browser steps and raw model text.
 Runs from before this version have no fuse data; the rest still works.
 You can also drop any `events.jsonl` on the page.
 
-Each player sits on a rock as a pixel critter in their colour (fish, krill,
-crab, jelly). A player whose name contains a critter name gets that critter;
+Players sit evenly on a ring, seat 0 at the top and turns going clockwise, with
+the prompt on a card above and the puffer floating in the middle. Each player
+sits on a rock as a pixel critter in their colour (fish, krill, crab, jelly). A player whose name contains a critter name gets that critter;
 the rest take turns through the list. To add or redraw one, edit `CRITTERS`
 in `puffer_bench/viewer/replay.html`: each is a 16-wide character map where
 `o` is the outline, `b` the player colour, `d`/`l` darker/lighter shades,

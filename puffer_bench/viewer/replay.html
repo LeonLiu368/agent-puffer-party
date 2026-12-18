@@ -46,16 +46,17 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .bubbles i:nth-child(3){left:61%;animation-delay:-3s}.bubbles i:nth-child(4){left:78%;animation-delay:-7s;width:6px;height:6px}
 .bubbles i:nth-child(5){left:92%;animation-delay:-2s}.bubbles i:nth-child(6){left:40%;animation-delay:-8s;width:6px;height:6px}
 @keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:1}to{transform:translateY(-560px);opacity:0}}
-.center{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(78%,560px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;z-index:1}
+.center{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(72%,520px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;z-index:1;background:rgba(4,24,42,.78);clip-path:var(--cut);border-bottom:3px solid var(--line);padding:8px 14px 10px}
 .slot{width:var(--P);height:var(--P);flex:none}
-.center .slot{width:var(--Q);height:calc(var(--Q) * 1.4);margin:0 auto}
+#cslot{position:absolute;width:var(--Q);height:var(--Q)}
+#pshadow{position:absolute;width:calc(var(--Q) * .8);height:calc(var(--Q) * .16);border-radius:50%;background:rgba(2,14,26,.45);transition:scale .3s}
 .critter{width:calc(var(--P) * 1.15);line-height:0;animation:bob 1.6s ease-in-out infinite}
 .critter svg{width:100%;height:auto;display:block}
 .seat:nth-child(odd) .critter{animation-delay:-.8s}
 .seat.hold .critter{animation-duration:.5s;filter:drop-shadow(0 0 4px rgba(255,207,63,.9))}
 .seat.out .critter{animation:none;filter:grayscale(1)}
 @keyframes bob{50%{translate:0 -3px}}
-#prompt{font:700 clamp(17px,2.7vw,32px)/1.1 var(--pix);text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#prompt{font:700 26px/1.1 var(--pix);text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 #floor{display:inline-block;margin-top:6px;font:600 14px/1.3 var(--pix);padding:2px 10px;background:var(--gold);color:#3a2a00;clip-path:var(--cut)}
 #floor:empty{display:none}
 .fuse{margin:8px auto 0;width:min(100%,240px);font-size:13px;color:var(--mut)}
@@ -64,10 +65,10 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 
 /* seats: [answer bubble] [puffer spot] [rock] [name tag] */
 .seat{position:absolute;transform:translateX(-50%);width:var(--sw,140px);display:flex;flex-direction:column;align-items:center;z-index:2;transition:opacity .3s}
-.bw{position:relative;height:34px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-start}
+.bw{position:relative;height:34px;padding-top:6px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-start}
 .bub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#f4fbff;color:#08263a;font:600 15px/1.2 var(--pix);
   padding:4px 9px;border:3px solid var(--ok);box-shadow:0 3px 0 rgba(0,0,0,.35)}
-.tail{position:absolute;left:50%;top:30px;width:8px;height:6px;transform:translateX(-50%);background:#f4fbff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.tail{position:absolute;left:50%;top:1px;width:8px;height:6px;transform:translateX(-50%);background:#f4fbff;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .bub[hidden]+.tail{display:none}
 .bub.no{border-color:var(--bad);text-decoration:line-through}
 .bub.typing,.bub.think{border-color:var(--mut);text-decoration:none}
@@ -84,9 +85,12 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .mt{flex:0 0 100%;height:5px;background:#062033;margin-top:3px}
 .mt div{height:100%;background:var(--ok);transition:width .5s}
 .seat.hold .tag{background:rgba(40,34,6,.9)}
-.seat.out{opacity:.4}
+.seat.out{opacity:.45}
+.seat.out .nm{text-decoration:line-through}
+.seat.out .rock svg{filter:brightness(.55)}
 .place{font:700 13px/1 var(--pix);color:var(--gold)}
-#puffer{position:absolute;left:0;top:0;width:var(--Q);height:var(--Q);pointer-events:none;z-index:3;transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}
+#puffer{position:absolute;left:0;top:0;width:var(--Q);height:var(--Q);pointer-events:none;z-index:3;transition:rotate .5s cubic-bezier(.3,1.5,.5,1);animation:pbob 2.4s ease-in-out infinite}
+@keyframes pbob{50%{translate:0 -5px}}
 #pflip{width:100%;height:100%}
 #pflip.danger{animation:jit .12s steps(2) infinite}
 @keyframes jit{50%{translate:1px -1px}}
@@ -147,8 +151,8 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .empty p{color:var(--mut)}
 footer{max-width:1400px;margin:0 auto;padding:8px max(16px,3vw) 28px;color:var(--mut);font-size:14px}
 footer a{color:var(--gold)}
-@media(max-width:600px){.bub{font-size:14px;padding:3px 6px}.center{width:92%}.tile{min-width:0;flex:1 1 28%;padding:4px 6px}}
-@media(prefers-reduced-motion:reduce){.critter{animation:none}#puffer,#pflip,#pz,.fuse .bar div,.mt div{transition:none}.bubbles{display:none}}
+@media(max-width:600px){.bub{font-size:14px;padding:3px 6px}.tile{min-width:0;flex:1 1 28%;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.critter,#puffer{animation:none}#puffer,#pflip,#pz,.fuse .bar div,.mt div{transition:none}.bubbles{display:none}}
 </style>
 </head>
 <body>
@@ -173,8 +177,8 @@ footer a{color:var(--gold)}
     <div class="stage" id="stage"><div id="world">
       <svg id="scene" aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="none"></svg>
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="slot" id="cslot"></div><div id="pshadow"></div>
       <div class="center">
-        <div class="slot" id="cslot"></div>
         <div id="prompt"></div>
         <div id="floor"></div>
         <div class="fuse"><span id="fuseTxt"></span><div class="bar"><div id="fuseBar"></div></div></div>
@@ -327,7 +331,7 @@ function rock(seed) {
 function scene() {
   const st = $("world"), W = 128, H = Math.max(60, Math.round(W * st.offsetHeight / Math.max(1, st.offsetWidth)));
   const g = [...Array(H)].map(() => Array(W).fill("."));
-  const cx = W / 2, cy = H * .5, a = W * .44, b = H * .4;
+  const R = RING, cx = W / 2, cy = R ? H * R.cy / R.H : H * .5, a = R ? W * R.a / R.W : W * .44, b = R ? H * R.b / R.H : H * .4;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const d = ((x - cx) / a) ** 2 + ((y - cy) / b) ** 2;
     if (d < 1) g[y][x] = d > .9 ? "e" : "v";
@@ -430,46 +434,56 @@ function fitHeight() {
   const oneCol = innerWidth <= 920, top = oneCol ? 8 : sr.top + scrollY;
   return Math.max(oneCol ? 300 : 340, innerHeight - top - below - 10);
 }
+let RING = null;   // ring geometry in world px, for the scene
 function layout(W) {
-  const wd = $("world"), pad = 10, gap = 10;
+  const wd = $("world"), pad = 10, gap = 8;
   wd.style.width = W + "px";
-  const P = Math.round(Math.max(32, Math.min(46, W * .052)));
-  wd.style.setProperty("--P", P + "px"); wd.style.setProperty("--Q", Math.round(P * 1.45) + "px");
-  if (!G) { const H = Math.round(W * 11 / 16); wd.style.height = H + "px"; return H; }
-  const n = G.seats.length, nt = Math.ceil(n / 2), nb = n - nt;
-  const colT = (W - 2 * pad) / nt;
-  wd.style.setProperty("--sw", Math.round(Math.min(150, colT - gap)) + "px");
-  wd.style.setProperty("--bw", Math.round(Math.min(230, colT - gap)) + "px");
+  const P = Math.round(Math.max(30, Math.min(42, W * .045))), Q = Math.round(P * 1.9);
+  wd.style.setProperty("--P", P + "px"); wd.style.setProperty("--Q", Q + "px");
+  if (!G) { const H = Math.round(W * 11 / 16); wd.style.height = H + "px"; RING = null; return H; }
+  const n = G.seats.length;
+  const sw = Math.round(Math.min(n > 6 ? 124 : 140, W * (n > 6 ? .15 : .17)));
+  wd.style.setProperty("--sw", sw + "px"); wd.style.setProperty("--bw", sw + "px");
   const sh = Math.max(...G.seats.map(s => $("seat" + s).offsetHeight));
+  // the prompt card, measured with the game's longest prompt
   const c = wd.querySelector(".center"), pr = $("prompt"), fl = $("floor"), keep = [pr.textContent, fl.textContent];
   c.style.height = "auto";
   pr.textContent = [...new Set(G.frames.map(f => G.promptOf(f.cat)))].sort((a, b) => b.length - a.length)[0] || keep[0];
   if (G.frames.some(f => f.floor)) fl.textContent = "Dive: Deep cut or rarer";
-  const ch = c.offsetHeight + 6; pr.textContent = keep[0]; fl.textContent = keep[1];
-  const arcT = nt >= 3 ? 12 : 0, arcB = nb >= 3 ? 12 : 0;
-  const y0 = pad + arcT, yc = y0 + sh + gap, y1 = yc + ch + gap;
-  const H = Math.round(y1 + sh + arcB + pad + 3 * W / 128);  // + a strip of sand
+  const ch = c.offsetHeight; c.style.height = ch + "px"; pr.textContent = keep[0]; fl.textContent = keep[1];
+  // seats evenly on an ellipse, seat 0 at the top, clockwise; grow the ellipse until no
+  // two seats touch and the middle stays clear for the puffer
+  const rx = (W - sw) / 2 - pad, bw = sw + gap, bh = sh + gap, mid = Q * 1.6 + gap;
+  const at = (k, ry) => { const a = -Math.PI / 2 + 2 * Math.PI * k / n; return {x: rx * Math.cos(a), y: ry * Math.sin(a)}; };
+  let ry = Math.max(mid / 2 + bh / 2, 60);
+  for (; ry < 2000; ry += 4) {
+    const p = G.seats.map((_, k) => at(k, ry));
+    let ok = p.every(q => Math.abs(q.x) >= (bw + mid) / 2 || Math.abs(q.y) >= (bh + mid) / 2);
+    for (let a = 0; ok && a < n; a++) for (let b = a + 1; ok && b < n; b++)
+      if (Math.abs(p[a].x - p[b].x) < bw && Math.abs(p[a].y - p[b].y) < bh) ok = false;
+    if (ok) break;
+  }
+  const cx = W / 2, cy = pad + ch + gap + ry + sh / 2;
+  const H = Math.round(cy + ry + sh / 2 + pad + 3 * W / 128);       // + a strip of sand
   wd.style.height = H + "px";
-  c.style.top = yc + "px"; c.style.height = ch + "px";
-  const row = (list, y, arc, dir) => {
-    const m = list.length, col = (W - 2 * pad) / Math.max(1, m);
-    list.forEach((s, j) => {
-      const u = m === 1 ? .5 : j / (m - 1), d = $("seat" + s);
-      d.style.left = (pad + col * (j + .5)) + "px";
-      d.style.top = (y + dir * arc * (1 - (2 * u - 1) ** 2)) + "px";
-    });
-  };
-  row(G.seats.slice(0, nt), y0, arcT, -1);
-  row(G.seats.slice(nt).reverse(), y1, arcB, 1);
+  G.seats.forEach((s, k) => {
+    const q = at(k, ry), d = $("seat" + s);
+    d.style.left = (cx + q.x) + "px"; d.style.top = (cy + q.y - sh / 2) + "px";
+  });
+  const cs = $("cslot"), sd = $("pshadow");
+  cs.style.left = (cx - Q / 2) + "px"; cs.style.top = (cy - Q / 2 - Q * .1) + "px";
+  sd.style.left = (cx - Q * .4) + "px"; sd.style.top = (cy + Q * .55) + "px";
+  RING = {cx, cy, a: rx + sw / 2 + 4, b: ry + sh / 2 + 4, W, H};
   return H;
 }
 // Lay the world out wider than the stage when the screen is short, then scale it
 // down to fit: everything shrinks together, so nothing starts to overlap.
 function placeSeats() {
   const st = $("stage"), Ws = st.clientWidth, avail = fitHeight();
-  let k = 1, H = layout(Ws);
+  const minW = !G ? 0 : G.seats.length <= 4 ? 480 : G.seats.length <= 6 ? 600 : 720;
+  let k = Math.min(1, Ws / minW || 1), H = layout(Ws / k);
   for (let it = 0; it < 4 && H * k > avail + 1; it++) {
-    k = Math.max(.55, Math.min(1, k * avail / (H * k)));
+    k = Math.max(.45, Math.min(k, avail / H));
     H = layout(Ws / k);
   }
   K = k;
@@ -489,7 +503,7 @@ function mountGame(game) {
     d.className = "seat";
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
-    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter">${critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
+    d.innerHTML = `<div class="critter">${critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div><div class="bw"><div class="bub" hidden></div><i class="tail"></i></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
@@ -591,6 +605,7 @@ function aimAt(seat) {
     const t = mid(slotOf(seat)), a = Math.atan2(t.y - c.y, t.x - c.x) * 180 / Math.PI;
     flip = Math.abs(a) > 90 ? -1 : 1;                 // the sprite faces right; mirror it for the left side
     rot = flip < 0 ? (a > 0 ? a - 180 : a + 180) : a;
+    rot = Math.max(-30, Math.min(30, rot));          // stay upright: tilt, don't point
   }
   aimRot = rot;
   pf.style.rotate = rot.toFixed(1) + "deg";
@@ -606,6 +621,7 @@ function setFuse(f, fuse, ms) {
   bar.style.transition = `width ${tr}`; pz.style.transition = `transform ${tr}`;
   bar.style.width = has ? (100 * fuse / f.fuseStart) + "%" : "0%";
   const sc = swell(f, fuse);
+  $("pshadow").style.scale = sc.toFixed(3);
   pz.style.transform = `scale(${sc.toFixed(3)})`;
   $("pflip").classList.toggle("danger", sc > 1.2 && !RM);
   $("fuseTxt").textContent = has ? `Hidden fuse: ${sec(fuse)} left` : "Hidden fuse";
