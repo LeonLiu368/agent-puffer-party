@@ -64,10 +64,9 @@ class Settings:
 
 
 # Presets. "bench" uses only room settings the real game appears to allow
-# (MAX_METER_TARGET 5000 and lives in its client code); "rare" and "hard" add modifiers.
+# (MAX_METER_TARGET 5000 and lives in its client code); "rare" adds one modifier.
 PRESETS: dict[str, dict] = {
     "official": {},
     "bench": {"meter_target": 5_000, "lives": 1},
     "rare": {"meter_target": 5_000, "lives": 1, "min_tier": "rare"},   # bench, rare answers and rarer only
-    "hard": {"meter_target": 5_000, "lives": 1, "dive_every_turns": 30, "strikes_per_turn": 3},
 }

@@ -65,7 +65,7 @@ its own measured speed instead:
 ```bash
 # 1. play as usual: every attempt logs wall_ms (real time of the call)
 python -m puffer_bench.runner --players "openrouter:anthropic/claude-haiku-5.5@anthropic?reasoning=low" \
-  bot:plankton bot:deep bot:plankton --games 20 --preset hard --out runs/haiku
+  bot:plankton bot:deep bot:plankton --games 20 --preset bench --out runs/haiku
 # 2. fit wall_ms ≈ base_ms + ms_per_token × output tokens, per model and provider
 python -m puffer_bench.speedfit runs/*/events.jsonl -o speeds.json
 # 3. play with measured speeds
@@ -190,10 +190,9 @@ dolphinfish) are dropped.
 | `official` | real defaults | never ends (cap hit in 100% of games) |
 | `bench` | meter target 5000 (no heart refill), 1 life | 180 turns |
 | `rare` | `bench` + only rare answers or rarer count, from the first turn (our own modifier) | see below |
-| `hard` | `bench` + rarity floor (our own modifier, not a Puffer Party rule; rises every 30 turns) + 3 strikes per turn | 86 turns |
 
 `bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
-lives). `hard` adds benchmark-only modifiers, see `Settings` in `puffer_bench/rules.py`.
+lives). `rare` adds one benchmark-only modifier, see `Settings` in `puffer_bench/rules.py`.
 *2 strong + 2 weak bots that answer in about 1 s, 200 games each.
 
 Only the `rare` preset turns this on; every other preset has no fixed floor. Models are told
@@ -221,7 +220,7 @@ scores: only the input changes from text to pixels and actions.
 
 ```
 pip install -e ".[cua]"        # Playwright; then `playwright install chromium` if you have no Chromium
-python -m puffer_bench.runner --preset hard --games 20 --workers 4 \
+python -m puffer_bench.runner --preset bench --games 20 --workers 4 \
   --players cua:<vision-model> openrouter:<same-model> bot:deep bot:plankton \
   --traj runs/traj --out runs/cua1
 ```
@@ -252,7 +251,7 @@ render state on the seat's page ─► screenshot ─► model ─► {"actions"
   actions, model text, tokens and ground truth (category, page status).
 - Chromium not found? Set `PUFFER_CHROMIUM=/path/to/chrome`.
 
-Measured (hard preset, 40 games, same bot with and without the browser):
+Measured (`bench` + a rising rarity floor + 3 strikes, a preset since removed; 40 games, same bot with and without the browser):
 
 | Player | Text win % | Browser win % |
 | --- | --- | --- |
@@ -279,7 +278,7 @@ Set `reasoning` on purpose. Some models think only sometimes; with a small
 cap they run out of tokens before answering. The runner prints a warning
 when this happens in more than 2% of attempts (`cut_off_rate` in summary.json).
 
-### First live run (Claude Haiku 5.5, hard preset, 4 games, reasoning off)
+### First live run (Claude Haiku 5.5, 4 games, reasoning off; `bench` + rising floor + 3 strikes, a preset since removed)
 
 | | Browser seat | Text seat |
 | --- | --- | --- |

@@ -12,7 +12,7 @@ from puffer_bench.viewer import PLACEHOLDER, group_events, render
 def _games():
     cats = load_bank(DEFAULT_BANK)
     res = run_games(["bot:deep", "bot:plankton", "bot:plankton"], cats, games=2, seed=4,
-                    settings=Settings(**PRESETS["hard"]))
+                    settings=Settings(**PRESETS["bench"], dive_every_turns=30, strikes_per_turn=3))
     return [{"seed": r.seed, "events": [{"game_seed": r.seed, **e} for e in r.events]} for r in res]
 
 

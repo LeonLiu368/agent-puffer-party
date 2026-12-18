@@ -148,7 +148,7 @@ def test_disallowed_key_is_skipped_and_page_shows_reject():
 @needs_browser
 def test_cua_bot_games_replay_exactly():
     cats = load_bank(DEFAULT_BANK)
-    s = Settings(**PRESETS["hard"])
+    s = Settings(**PRESETS["bench"], dive_every_turns=30, strikes_per_turn=3)
     specs = ["cua-bot:deep", "cua-bot:plankton", "bot:plankton"]
     a = run_games(specs, cats, games=2, seed=3, settings=s)
     b = run_games(specs, cats, games=2, seed=3, settings=s)

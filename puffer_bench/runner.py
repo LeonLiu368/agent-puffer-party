@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--swap", default="pool_or_pops", help="always | never | pool:F | pops:N | random:P | pool_or_pops:F:N")
     ap.add_argument("--preset", default="official", choices=sorted(PRESETS),
-                    help="official = real defaults; bench = no heart refill + 1 life; rare = bench + rare answers and rarer only; hard = bench + rising rarity floor + 3 strikes")
+                    help="official = real defaults; bench = no heart refill + 1 life; rare = bench + rare answers and rarer only")
     ap.add_argument("--timing", default="virtual", choices=["virtual", "wall"])
     ap.add_argument("--max-turns", type=int, default=Settings.max_turns,
                     help="end a game after this many turns; places then go by hearts, then meter")
