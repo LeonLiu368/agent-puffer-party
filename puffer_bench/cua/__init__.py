@@ -23,6 +23,8 @@ def make_cua_agent(spec: str, bank: dict[str, Category], *, base_url: str | None
         from ..agents.openrouter import split_spec
         model, prov, opts = split_spec(rest)
         label = opts.pop("label", None)
+        if opts.pop("explain", False):
+            raise ValueError("explain=on is for text players (openrouter:) only")
         pol = VisionPolicy(model=model, provider_order=prov, base_url=base_url, label=label, **opts)
         return BrowserSeatAgent(pol, max_steps=max_steps)
     raise ValueError(f"unknown cua spec {spec!r}")

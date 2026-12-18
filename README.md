@@ -272,6 +272,7 @@ Add options after `?`, for `openrouter:` and `cua:` players:
 | `reasoning` | `off`, `on`, `minimal`, `low`, `medium`, `high` |
 | `max_tokens` | output cap (defaults: text 256, cua 800) |
 | `temperature`, `label` | sampling temperature; name in the table |
+| `explain` | `on`: the model adds a reason (≤ 12 words) on a second line, after the answer. Logged as `usage.explain`, shown in the viewer. Its tokens are not charged on the game clock. Text players only |
 | `base_ms`, `ms_per_token` | this player's virtual time cost (text players; overrides `--speeds`) |
 
 Set `reasoning` on purpose. Some models think only sometimes; with a small

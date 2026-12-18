@@ -118,3 +118,23 @@ def test_reasoning_text_reads_details_and_skips_encrypted_parts():
                                  {"type": "reasoning.text", "text": "Oarfish is rare."}]}
     assert reasoning_text(msg) == "think about rare fish\nOarfish is rare."
     assert reasoning_text({"reasoning": "x" * 20_000}) == "x" * 8_000
+
+
+def test_explain_reason_is_logged_and_not_charged():
+    t = FakeTransport([ok_response(text="Oarfish\nReason: rare deep-sea fish, few would name it", completion=16)])
+    act = agent(t, base_ms=400, ms_per_token=20, explain=True).act(obs())
+    assert act.answer == "Oarfish"
+    assert act.usage["explain"] == "rare deep-sea fish, few would name it"
+    charged = 16 - act.usage["explain_tokens_est"]
+    assert 1 <= charged < 16 and act.elapsed_ms == 400 + 20 * charged
+    assert "two lines" in t.calls[0][2]["messages"][0]["content"]
+
+
+def test_explain_off_by_default_and_parsed_from_spec():
+    t = FakeTransport([ok_response(text="Oarfish")])
+    act = agent(t).act(obs())
+    assert "explain" not in act.usage
+    assert "No explanation" in t.calls[0][2]["messages"][0]["content"]
+    assert parse_spec("openrouter:x/y?explain=on").explain is True
+    with pytest.raises(ValueError):
+        parse_spec("openrouter:x/y?explain=yes")

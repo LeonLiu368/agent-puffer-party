@@ -34,6 +34,22 @@ Rules:
 - Thinking takes time. Be quick.
 Reply with only your answer: a word or short name. No explanation, no punctuation."""
 
+# explain=on: the answer comes first, so the reason cannot change it. The reason's tokens
+# are not charged on the game clock (see OpenRouterAgent.act).
+EXPLAIN_REPLY = ("Reply in exactly two lines. Line 1: only your answer, a word or short name, "
+                 "no punctuation. Line 2: why you picked it, in at most 12 words.")
+SYSTEM_PROMPT_EXPLAIN = SYSTEM_PROMPT.rsplit("\n", 1)[0] + "\n" + EXPLAIN_REPLY
+
+
+def split_reply(text: str) -> tuple[str, str]:
+    """(answer line, reason line) from a two-line reply; the reason may be ""."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    if not lines:
+        return "", ""
+    reason = " ".join(lines[1:])
+    reason = re.sub(r"^(line 2|reason|why)\s*[:\-]\s*", "", reason, flags=re.I).strip()
+    return lines[0], reason[:300]
+
 # transport(url, headers, body) -> (status_code, parsed_json_or_None)
 Transport = Callable[[str, dict, dict], "tuple[int, dict | None]"]
 
@@ -170,6 +186,7 @@ class OpenRouterAgent(Agent):
     temperature: float = 0.7
     max_tokens: int = 256                       # room for short adaptive thinking
     reasoning: dict | None = None               # passed through, e.g. {"effort": "low"}
+    explain: bool = False                       # ask for a one-line reason after the answer
     base_ms: float = 400.0                      # fixed cost per call
     ms_per_token: float = 20.0                  # 50 output tokens per second
     max_retries: int = 4
@@ -198,7 +215,7 @@ class OpenRouterAgent(Agent):
         body: dict = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": SYSTEM_PROMPT_EXPLAIN if self.explain else SYSTEM_PROMPT},
                 {"role": "user", "content": build_user_message(obs)},
             ],
             "temperature": self.temperature,
@@ -225,9 +242,13 @@ class OpenRouterAgent(Agent):
         if out_tokens is None:
             out_tokens = max(1, len(text) // 4)
         reasoning_tokens = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0
-        elapsed = self.base_ms + self.ms_per_token * out_tokens
+        answer_line, reason = split_reply(text) if self.explain else (text, "")
+        # the reason is written after the answer: don't charge it. ~3.5 characters per token,
+        # +1 for the line break (checked on Claude Haiku 5.5: 16-19 tokens per reason)
+        reason_tokens = min(out_tokens - 1, -(-len(reason) * 2 // 7) + 1) if reason else 0
+        elapsed = self.base_ms + self.ms_per_token * (out_tokens - reason_tokens)
         return Action(
-            answer=parse_answer(text),
+            answer=parse_answer(answer_line),
             elapsed_ms=elapsed,
             usage={
                 "model": data.get("model", self.model),
@@ -243,6 +264,7 @@ class OpenRouterAgent(Agent):
                 "cut_off": choice.get("finish_reason") == "length" and not text.strip(),
                 "raw_text": text[:1000],
                 "reasoning_text": reasoning_text(msg),
+                **({"explain": reason, "explain_tokens_est": reason_tokens} if self.explain else {}),
             },
         )
 
@@ -271,9 +293,13 @@ def split_spec(rest: str) -> tuple[str, list[str] | None, dict]:
             opts["label"] = v
         elif k in ("base_ms", "ms_per_token"):
             opts[k] = float(v)
+        elif k == "explain":
+            if v not in ("on", "off"):
+                raise ValueError(f"explain must be on or off, got {v!r}")
+            opts["explain"] = v == "on"
         else:
             raise ValueError(f"unknown player option {k!r} "
-                             "(use reasoning, max_tokens, temperature, label, base_ms, ms_per_token)")
+                             "(use reasoning, max_tokens, temperature, label, base_ms, ms_per_token, explain)")
     return model, (prov.split(",") if prov else None), opts
 
 

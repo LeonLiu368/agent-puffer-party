@@ -815,7 +815,8 @@ function detail(f, pending = false) {
     if (u.steps) rows.push(["Browser steps", `${u.steps} (${u.actions} actions)`]);
     if (u.completion_tokens) rows.push(["Tokens out", u.completion_tokens + (u.reasoning_tokens ? ` (${u.reasoning_tokens} thinking)` : "")]);
     if (u.cost_usd) rows.push(["Cost", "$" + Number(u.cost_usd).toFixed(5)]);
-    if (u.raw_text && u.raw_text !== e.text) rows.push(["Model said", u.raw_text]);
+    if (u.explain) rows.push(["Reason given", u.explain]);
+    if (u.raw_text && u.raw_text !== e.text && !u.explain) rows.push(["Model said", u.raw_text]);
     if (u.cut_off || u.cut_off_steps) rows.push(["Note", "ran out of tokens"]);
   }
   if (f.fuse !== null && f.fuseStart) rows.push(["Time remaining", `${sec(f.fuse)} of ${sec(f.fuseStart)}`]);
