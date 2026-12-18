@@ -1,7 +1,7 @@
 import pytest
 
 from puffer_bench.agents.base import Observation, PlayerView
-from puffer_bench.agents.openrouter import (AdapterError, OpenRouterAgent, URL, parse_answer, reasoning_text,
+from puffer_bench.agents.openrouter import (AdapterError, OpenRouterAgent, PROMPT_VERSION, URL, parse_answer, reasoning_text,
                                             parse_spec)
 
 
@@ -138,3 +138,15 @@ def test_explain_off_by_default_and_parsed_from_spec():
     assert parse_spec("openrouter:x/y?explain=on").explain is True
     with pytest.raises(ValueError):
         parse_spec("openrouter:x/y?explain=yes")
+
+
+def test_prompt_v2_rules_and_version():
+    t = FakeTransport([ok_response(), ok_response()])
+    act = agent(t).act(obs(meter_target=600))
+    sys600 = t.calls[0][2]["messages"][0]["content"]
+    agent(t).act(obs(meter_target=5000))
+    sys5000 = t.calls[1][2]["messages"][0]["content"]
+    for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "every token"):
+        assert rule in sys600 and rule in sys5000
+    assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v2"

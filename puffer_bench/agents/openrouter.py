@@ -24,21 +24,37 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 MAX_ANSWER_CHARS = 60
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
-SYSTEM_PROMPT = """You are playing Puffer Party, a fast party word game.
+# Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
+# different prompts are never mixed by accident.
+PROMPT_VERSION = "v2"
+
+SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
+Goal: be the last player with hearts left.
 Rules:
 - You hold the puffer. Name ONE answer that fits the category.
-- Answers already used for this question are not allowed.
-- A wrong answer is rejected and you can try again, but time keeps running.
-- A hidden fuse (10-30 seconds) is shared by the room. If it pops while you hold the puffer, you lose a heart.
-- Rarer valid answers fill your meter faster. A full meter gives you an extra heart.
-- Thinking takes time. Be quick.
-Reply with only your answer: a word or short name. No explanation, no punctuation."""
+- A valid answer passes the puffer to the next player. The time left carries over to them.
+- A hidden timer (10-30 seconds) runs while players hold the puffer. If it runs out while you hold it, you lose a heart. At 0 hearts you are out.
+- Each new holder always gets at least 8 seconds.
+- Answers already used are not allowed. A wrong answer is rejected and you can try again, but time keeps running.
+- Time is counted from your output: every token you write, including any thinking, costs time.
+- Rarer valid answers earn more points (the most common answers 10, the rarest 100)."""
+METER_HEART = "\n- A full meter gives you an extra heart."
+REPLY_ONE = "\nReply with only your answer: a word or short name. No explanation, no punctuation."
 
 # explain=on: the answer comes first, so the reason cannot change it. The reason's tokens
 # are not charged on the game clock (see OpenRouterAgent.act).
-EXPLAIN_REPLY = ("Reply in exactly two lines. Line 1: only your answer, a word or short name, "
+EXPLAIN_REPLY = ("\nReply in exactly two lines. Line 1: only your answer, a word or short name, "
                  "no punctuation. Line 2: why you picked it, in at most 12 words.")
-SYSTEM_PROMPT_EXPLAIN = SYSTEM_PROMPT.rsplit("\n", 1)[0] + "\n" + EXPLAIN_REPLY
+# Above this target an extra heart is out of reach in a normal game, so don't promise one.
+METER_HEART_MAX_TARGET = 1_000
+
+
+def system_prompt(meter_target: int, explain: bool = False) -> str:
+    return (SYSTEM_RULES + (METER_HEART if meter_target <= METER_HEART_MAX_TARGET else "")
+            + (EXPLAIN_REPLY if explain else REPLY_ONE))
+
+
+SYSTEM_PROMPT = system_prompt(600)          # official settings, for docs and quick checks
 
 
 def split_reply(text: str) -> tuple[str, str]:
@@ -215,7 +231,7 @@ class OpenRouterAgent(Agent):
         body: dict = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT_EXPLAIN if self.explain else SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt(obs.meter_target, self.explain)},
                 {"role": "user", "content": build_user_message(obs)},
             ],
             "temperature": self.temperature,
@@ -264,6 +280,7 @@ class OpenRouterAgent(Agent):
                 "cut_off": choice.get("finish_reason") == "length" and not text.strip(),
                 "raw_text": text[:1000],
                 "reasoning_text": reasoning_text(msg),
+                "prompt_version": PROMPT_VERSION,
                 **({"explain": reason, "explain_tokens_est": reason_tokens} if self.explain else {}),
             },
         )
