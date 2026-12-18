@@ -162,6 +162,8 @@ class BrowserSeatAgent(Agent):
         if not usage_sum["cost_usd"]:
             usage_sum.pop("cost_usd")
         usage_sum["submitted"] = submitted is not None
+        from .policies import CUA_PROMPT_VERSION     # here: policies imports this module
+        usage_sum["prompt_version"] = CUA_PROMPT_VERSION
         if thoughts:
             usage_sum["reasoning_text"] = "\n".join(thoughts)[:8_000]
         # No submission after max_steps counts as an empty (invalid) answer.

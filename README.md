@@ -212,6 +212,31 @@ only check that the mode works. Bot check (2 `plankton-bot` + 2 `deep-bot`, defa
 | plankton-bot win rate | 40.5% | 33.5% |
 | deep-bot win rate | 9.5% | 16.5% |
 
+## Running a trial (T1, T2)
+
+```
+OPENROUTER_API_KEY=... bash configs/t1.sh     # 8 models, bench, 10 games
+OPENROUTER_API_KEY=... bash configs/t2.sh     # same table and seeds, rare preset
+python tools/audit_rejects.py runs/t1/events.jsonl
+```
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| players | 8 models, `reasoning=low&max_tokens=2000&explain=on` | same options for all |
+| providers | pinned, no fallbacks (Anthropic, OpenAI, Google AI Studio, xAI, Moonshot AI, DeepInfra) | same serving all run |
+| `--seed 1` | T1 and T2 share it | same seat and category order |
+| `--max-turns 600` | cost cap per game | then places go by hearts, then meter |
+| `--budget-usd 40` | start no new game past this | stops a runaway run |
+| `--workers 5` | 5 games at once | about 5× faster |
+
+- Each game is saved to `events.jsonl` the moment it ends. If a run stops, add `--resume`:
+  saved games are kept, aborted or cut-off games are played again.
+- The runner will not overwrite an existing `events.jsonl` without `--resume`.
+- API errors are retried 6 times (1 to 32 s apart). A game that still fails is "aborted"
+  and left out of the results.
+- `audit_rejects.py` lists answers the bank did not know. Some are real (open lists are
+  partial): check them and report a false-reject rate per model.
+
 ## Computer-use track (`cua:` players)
 
 Agents play through a real browser page (our own plain page, served

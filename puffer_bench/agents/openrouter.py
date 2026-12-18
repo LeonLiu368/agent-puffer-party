@@ -9,6 +9,7 @@ or server errors are not charged to the agent; they are counted in usage.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -87,7 +88,7 @@ def urllib_transport(url: str, headers: dict, body: dict, timeout: float = 60.0)
 
 
 def post_chat(body: dict, headers: dict, *, url: str = URL, transport: Transport | None = None,
-              max_retries: int = 4, backoff_s: float = 1.0,
+              max_retries: int = 6, backoff_s: float = 1.0,
               sleep: Callable[[float], None] = time.sleep, label: str = "model") -> tuple[dict, int]:
     """POST a chat completion with retries. Returns (response json, retries used).
 
@@ -99,11 +100,14 @@ def post_chat(body: dict, headers: dict, *, url: str = URL, transport: Transport
     while True:
         try:
             status, data = send(url, headers, body)
-        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-            status, data, last = -1, None, f"network: {type(e).__name__}"
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, ValueError) as e:
+            status, data, last = -1, None, f"network: {type(e).__name__}"   # ValueError: bad JSON body
         if status == 200 and data and data.get("choices"):
             return data, retries
-        if status != -1:
+        if status == 200:               # 200 with no choices: an upstream error inside the body
+            status = -1
+            last = f"empty reply: {str((data or {}).get('error', ''))[:150]}"
+        elif status != -1:
             last = f"http {status}: {(data or {}).get('error', {}).get('message', '')}"[:200]
         if status not in RETRY_STATUS and status != -1:
             raise AdapterError(f"{label}: {last}")
@@ -205,7 +209,7 @@ class OpenRouterAgent(Agent):
     explain: bool = False                       # ask for a one-line reason after the answer
     base_ms: float = 400.0                      # fixed cost per call
     ms_per_token: float = 20.0                  # 50 output tokens per second
-    max_retries: int = 4
+    max_retries: int = 6                        # 1+2+4+8+16+32 s: rides out short rate limits
     backoff_s: float = 1.0
     api_key: str | None = None
     transport: Transport | None = None

@@ -21,6 +21,7 @@ from ..agents.base import Agent
 from ..agents.openrouter import Transport, auth_headers, chat_url, post_chat, reasoning_text
 from .agent import Decision, Policy, Screen
 
+CUA_PROMPT_VERSION = "cua-v1"
 CUA_SYSTEM_PROMPT = """You are playing a party word game in a web browser. You see a screenshot of your screen.
 
 Game rules:
@@ -154,7 +155,7 @@ class VisionPolicy(Policy):
                    "cost_usd": usage.get("cost"), "retries": retries,
                    "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0,
                    "cut_off": choice.get("finish_reason") == "length" and not actions,
-                   "reasoning_text": reasoning_text(msg)},
+                   "reasoning_text": reasoning_text(msg), "prompt_version": CUA_PROMPT_VERSION},
             note=(note + " | " if note else "") + text[:200],
         )
 
