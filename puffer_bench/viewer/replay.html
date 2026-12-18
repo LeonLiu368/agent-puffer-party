@@ -6,12 +6,15 @@
 <title>Game replay</title>
 <meta name="claude:search" content="A replay viewer for benchmark games of a fast party word game played by AI agents and bots. Step forward and back through every answer, play it back at different speeds, scrub a timeline, and jump to pops and category changes. Players sit around an underwater table while a drawn puffer fish in the middle turns to face whoever's turn it is and swells as the hidden fuse burns down.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#072235;--deep:#04182a;--sea:#0d3a55;--sea2:#11506f;--ink:#eaf6ff;--mut:#9cc3d8;--line:#1d5878;
   --coral:#ff6b4a;--gold:#ffcf3f;--ok:#5ee0c8;--bad:#ff6b6b;--P:48px;
   --t-plankton:#c3ccd6;--t-tooclever:#c3ccd6;--t-schooler:#7fd3f2;--t-rare:#ff6b6b;--t-deepcut:#b48cff;--t-krillion:#ffd84a;
-  --bubbg:#24364a;
+  --bubbg:#2b3c4e;--pink:#ff6f91;--mono:"VT323",ui-monospace,monospace;
+  --step:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,
+    100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,
+    6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px));
   --pix:"Pixelify Sans",ui-monospace,monospace;
   --cut:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),0 calc(100% - 4px),0 4px,2px 4px)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -39,7 +42,9 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .tile.hot b{color:var(--gold)}
 
 /* the scene */
-.stage{position:relative;height:420px;margin:0 auto;width:100%;overflow:hidden;clip-path:var(--cut);background:linear-gradient(180deg,#0f4f70 0,#0b3a57 60%,#082c44 100%)}
+.stage{position:relative;height:420px;margin:0 auto;width:100%;overflow:hidden;clip-path:var(--cut);background:#24506c}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(2,10,20,.55) 100%)}
 #world{position:absolute;left:0;top:0;transform-origin:0 0}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bubbles i{position:absolute;bottom:6%;width:8px;height:8px;border:2px solid rgba(190,230,255,.45);animation:rise 9s linear infinite}
@@ -47,7 +52,10 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .bubbles i:nth-child(3){left:61%;animation-delay:-3s}.bubbles i:nth-child(4){left:78%;animation-delay:-7s;width:6px;height:6px}
 .bubbles i:nth-child(5){left:92%;animation-delay:-2s}.bubbles i:nth-child(6){left:40%;animation-delay:-8s;width:6px;height:6px}
 @keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:1}to{transform:translateY(-560px);opacity:0}}
-.center{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(72%,520px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;z-index:1;background:rgba(4,24,42,.78);clip-path:var(--cut);border-bottom:3px solid var(--line);padding:8px 14px 10px}
+.center{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(94%,820px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;pointer-events:none;z-index:1;
+  background:#0d2134;clip-path:var(--step);box-shadow:inset 0 -4px 0 rgba(0,0,0,.4);padding:10px 20px 10px}
+#catn{font:400 20px/1 var(--mono);letter-spacing:.42em;color:var(--pink);text-transform:uppercase;margin-bottom:8px}
+.prow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px}
 .slot{width:var(--P);height:var(--P);flex:none}
 #cslot{position:absolute;width:var(--Q);height:var(--Q)}
 #pshadow{position:absolute;width:calc(var(--Q) * .8);height:calc(var(--Q) * .16);border-radius:50%;background:rgba(2,14,26,.45);transition:scale .3s}
@@ -55,26 +63,24 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .critter svg{width:100%;height:auto;display:block}
 .critter.icon{width:calc(var(--P) * .95)}
 .seat:nth-child(odd) .critter{animation-delay:-.8s}
-.seat.hold .critter{animation-duration:.5s;filter:drop-shadow(0 0 4px rgba(255,207,63,.9))}
+.seat.hold .critter{animation-duration:.5s}
 .seat.out .critter{animation:none;filter:grayscale(1)}
 @keyframes bob{50%{translate:0 -3px}}
-#prompt{font:700 26px/1.1 var(--pix);text-wrap:balance;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-#floor{display:inline-block;margin-top:6px;font:600 14px/1.3 var(--pix);padding:2px 10px;background:var(--gold);color:#3a2a00;clip-path:var(--cut)}
+#prompt{font:400 34px/1.02 var(--mono);letter-spacing:.05em;color:#eef3f7;-webkit-text-stroke:.7px #eef3f7;text-wrap:balance}
+#floor{display:inline-block;font:400 21px/1.2 var(--mono);letter-spacing:.06em;padding:2px 10px;background:var(--gold);color:#3a2a00;clip-path:var(--cut)}
 #floor:empty{display:none}
-.fuse{margin:8px auto 0;width:min(100%,240px);font-size:13px;color:var(--mut)}
+.fuse{width:220px;font:400 20px/1.1 var(--mono);letter-spacing:.05em;color:var(--mut)}
 .fuse .bar{height:10px;background:#062033;border:2px solid #04182a;margin-top:3px}
 .fuse .bar div{height:100%;background:repeating-linear-gradient(90deg,var(--coral) 0 6px,var(--gold) 6px 12px);transition:width .3s}
 
 /* seats: [answer bubble] [puffer spot] [rock] [name tag] */
 .seat{position:absolute;transform:translateX(-50%);width:var(--sw,140px);display:flex;flex-direction:column;align-items:center;z-index:2;transition:opacity .3s}
-.bw{position:relative;height:40px;padding-top:6px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-start;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.bw{position:relative;height:46px;padding-bottom:6px;margin-bottom:2px;width:var(--bw,100%);display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
 /* dark pixel bubble (stepped corners); the text color is the answer's rarity */
-.bub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bubbg);color:var(--tc,#e8eef4);font:700 17px/1.2 var(--pix);
-  padding:7px 15px;letter-spacing:.04em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.07);
-  clip-path:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,
-    100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,
-    6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
-.tail{position:absolute;left:50%;top:1px;width:8px;height:6px;transform:translateX(-50%);background:var(--bubbg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bub{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bubbg);color:var(--tc,#e8eef4);font:400 28px/1 var(--mono);-webkit-text-stroke:.6px var(--tc,#e8eef4);
+  padding:6px 16px 7px;letter-spacing:.06em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.07);
+  clip-path:var(--step)}
+.tail{position:absolute;left:50%;bottom:0;width:10px;height:6px;transform:translateX(-50%);background:var(--bubbg);clip-path:polygon(0 0,100% 0,60% 100%,40% 100%)}
 .bub[hidden]+.tail{display:none}
 .bub.no{--tc:#d98a8a;text-decoration:line-through;opacity:.7}
 .bub.typing,.bub.think{--tc:var(--mut);text-decoration:none}
@@ -83,19 +89,21 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 .bub.old+.tail{opacity:.7}
 .rock{width:min(70%,88px);line-height:0}
 .rock svg{width:100%;height:auto;display:block}
-.seat.hold .rock svg{filter:drop-shadow(0 0 6px rgba(255,207,63,.85))}
-.tag{position:relative;margin-top:2px;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;background:rgba(4,24,42,.85);clip-path:var(--cut);border-bottom:3px solid var(--c,var(--line));padding:3px 7px 5px;text-align:center}
-.nm{font:600 clamp(13px,1.5vw,16px)/1.15 var(--pix);overflow-wrap:anywhere;color:var(--c,var(--ink))}
-.hp{min-height:14px;line-height:0;white-space:nowrap}
-.hp svg{width:12px;height:10px;margin:0 1px}
+.seat.hold .rock svg{filter:drop-shadow(0 0 7px rgba(255,111,145,.9))}
+.tag{position:relative;margin-top:4px;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.nm{font:400 27px/1 var(--mono);letter-spacing:.06em;white-space:nowrap;color:#e6edf3;-webkit-text-stroke:.5px currentColor;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.hp{min-height:12px;line-height:0;white-space:nowrap}
+.hp svg{width:14px;height:12px;margin:0 1px}
 .hp em{font:500 13px/16px var(--pix);color:var(--mut);font-style:normal}
-.mt{flex:0 0 100%;height:5px;background:#062033;margin-top:3px}
-.mt div{height:100%;background:var(--ok);transition:width .5s}
-.seat.hold .tag{background:rgba(40,34,6,.9)}
-.seat.out{opacity:.45}
-.seat.out .nm{text-decoration:line-through}
+.mt{width:56%;height:3px;background:rgba(2,12,22,.5);margin-top:1px}
+.mt div{height:100%;background:var(--c,var(--ok));transition:width .5s}
+.seat.hold .nm{color:var(--pink)}
+.seat.out{opacity:.6}
+.seat.out .nm{text-decoration:line-through;color:#8fa2b3}
 .seat.out .rock svg{filter:brightness(.55)}
-.place{font:700 13px/1 var(--pix);color:var(--gold)}
+.place{font:400 21px/1 var(--mono);color:var(--gold)}
+#turnline{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 25px/1 var(--mono);letter-spacing:.2em;color:#a9bccb;z-index:2;pointer-events:none;white-space:nowrap}
+#turnline b{font-weight:400;color:var(--pink);-webkit-text-stroke:.5px currentColor}
 #puffer{position:absolute;left:0;top:0;width:var(--Q);height:var(--Q);pointer-events:none;z-index:3;transition:rotate .5s cubic-bezier(.3,1.5,.5,1);animation:pbob 2.4s ease-in-out infinite}
 @keyframes pbob{50%{translate:0 -5px}}
 #pflip{width:100%;height:100%}
@@ -161,7 +169,7 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .empty p{color:var(--mut)}
 footer{max-width:1400px;margin:0 auto;padding:8px max(16px,3vw) 28px;color:var(--mut);font-size:14px}
 footer a{color:var(--gold)}
-@media(max-width:600px){.bub{font-size:14px;padding:3px 6px}.tile{min-width:0;flex:1 1 28%;padding:4px 6px}}
+@media(max-width:600px){.bub{font-size:24px;padding:5px 10px 6px}.tile{min-width:0;flex:1 1 28%;padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.critter,#puffer{animation:none}#puffer,#pflip,#pz,.fuse .bar div,.mt div{transition:none}.bubbles{display:none}}
 </style>
 </head>
@@ -189,10 +197,12 @@ footer a{color:var(--gold)}
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="slot" id="cslot"></div><div id="pshadow"></div>
       <div class="center">
+        <div id="catn"></div>
         <div id="prompt"></div>
-        <div id="floor"></div>
-        <div class="fuse"><span id="fuseTxt"></span><div class="bar"><div id="fuseBar"></div></div></div>
+        <div class="prow"><div id="floor"></div>
+        <div class="fuse"><span id="fuseTxt"></span><div class="bar"><div id="fuseBar"></div></div></div></div>
       </div>
+      <div id="turnline"></div>
       <div id="puffer" aria-hidden="true"><div id="pflip"><div id="pz"></div></div><div id="burst"></div></div>
     </div></div>
     <div id="cap"></div>
@@ -236,7 +246,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const TIERS = ["plankton","tooclever","schooler","rare","deepcut","krillion"];
 const tc = t => `--tc:var(--t-${String(t).replace(/[^a-z]/g, "")})`;
 const TIER_NAME = {plankton:"plankton",tooclever:"too clever",schooler:"schooler",rare:"rare",deepcut:"deep cut",krillion:"krillion"};
-const WHY = {invalid:"not accepted", repeat:"already used", shallow:"too common for the dive", too_late:"fuse ran out"};
+const WHY = {invalid:"not accepted", repeat:"already used", shallow:"below the rarity floor", too_late:"fuse ran out"};
 const sec = ms => (ms / 1000).toFixed(1) + " s";
 const clock = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
@@ -286,8 +296,8 @@ const PUFF = sprite([
   {o: "#5a3200", y: "#ffc93c", H: "#fff0a0", d: "#e8962a", b: "#fff3cf", W: "#ffffff", K: "#1a1a2e",
    s: "#b86a00", f: "#f29e1f", F: "#ffd35a", m: "#7a3d00"});
 const HEART_ROWS = [".hh.hh.", "hHhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."];
-const HEART = sprite(HEART_ROWS, {h: "#ff5a5a", H: "#ffc2c2"});
-const HEART_OFF = sprite(HEART_ROWS, {h: "#294659", H: "#294659"});
+const HEART = sprite(HEART_ROWS, {h: "#ff6f91", H: "#ffc6d3"});
+const HEART_OFF = sprite(HEART_ROWS, {h: "#1c3346", H: "#1c3346"});
 function burstRows() {
   const rows = [];
   for (let y = 0; y < 24; y++) {
@@ -357,29 +367,35 @@ function rock(seed) {
     }
     rows.push(r);
   }
-  return sprite(rows, {o: "#0f2b3a", L: "#7fb0c4", l: "#4f8399", m: "#34647b", k: "#244a5d", g: "#3d8a63"});
+  return sprite(rows, {o: "#060d16", L: "#566f84", l: "#34495c", m: "#243649", k: "#18273a", g: "#2a4d4c"});
 }
-// sand floor, a central clearing and some kelp, drawn on a grid that matches the stage shape
+// open water with drifting ripples, darker toward the edges, and dark weed in the corners,
+// drawn on a grid that matches the stage shape
 function scene() {
-  const st = $("world"), W = 128, H = Math.max(60, Math.round(W * st.offsetHeight / Math.max(1, st.offsetWidth)));
-  const g = [...Array(H)].map(() => Array(W).fill("."));
-  const R = RING, cx = W / 2, cy = R ? H * R.cy / R.H : H * .5, a = R ? W * R.a / R.W : W * .44, b = R ? H * R.b / R.H : H * .4;
+  const st = $("world"), W = 160, H = Math.max(60, Math.round(W * st.offsetHeight / Math.max(1, st.offsetWidth)));
+  const g = [...Array(H)].map(() => Array(W).fill("v"));
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const d = ((x - cx) / a) ** 2 + ((y - cy) / b) ** 2;
-    if (d < 1) g[y][x] = d > .9 ? "e" : "v";
+    const ex = (x - W / 2) / (W / 2), ey = (y - H * .45) / (H * .6), d = ex * ex + ey * ey;
+    let c = d > 1.25 ? "e" : d > .85 ? "u" : "v";
+    // ripples: thin wavy lines, like light through a moving surface
+    const w = Math.sin(y * .62 + 1.9 * Math.sin(x * .19 + y * .07) + .8 * Math.sin(x * .41));
+    if (w > .9 && ((x * 7 + y * 3) % 13 > 1)) c = c === "e" ? "q" : "r";
+    g[y][x] = c;
   }
-  for (let x = 0; x < W; x++) {
-    const top = Math.round(H - 5 + 1.5 * Math.sin(x / 7) + Math.sin(x / 3.1));
-    for (let y = Math.max(0, top); y < H; y++) g[y][x] = y === top ? "S" : ((x * 7 + y * 13) % 11 === 0 ? "z" : "s");
-  }
-  [[5, 0], [8, 2], [118, 1], [122, 3], [30, 4], [96, 5]].forEach(([x0, ph], k) => {
-    const len = Math.round(H * (k < 4 ? .32 : .16));
+  // weed: a few dark branching fronds rising from each bottom corner
+  const frond = (x0, len, ph, lean) => {
     for (let j = 0; j < len; j++) {
-      const y = H - 5 - j, x = x0 + Math.round(1.6 * Math.sin(j / 4 + ph));
-      if (y >= 0 && x >= 0 && x + 1 < W) { g[y][x] = "K"; g[y][x + 1] = j % 5 === 0 ? "k" : "K"; }
+      const y = H - 1 - j, x = Math.round(x0 + lean * j + 1.8 * Math.sin(j / 3.2 + ph));
+      for (const dx of [0, 1]) if (y >= 0 && x + dx >= 0 && x + dx < W) g[y][x + dx] = "K";
+      if (j > 3 && j % 4 === 0) for (let t = 1; t <= 3; t++) {          // little side leaves
+        const xx = x + (j % 8 === 0 ? -t : t + 1), yy = y - t + 1;
+        if (yy >= 0 && xx >= 0 && xx < W) g[yy][xx] = "K";
+      }
     }
-  });
-  const svg = sprite(g.map(r => r.join("")), {e: "#0a3350", u: "#11587a", v: "#0e4b6a", S: "#e2cd94", s: "#c3a86e", z: "#a28a56", K: "#2f8f5b", k: "#58b77f"});
+  };
+  [[2, .34, 0, .1], [7, .26, 2, .18], [12, .17, 4, .05], [-1, .2, 1, .3]].forEach(([x0, f, ph, lean]) => frond(x0, Math.round(H * f), ph, lean));
+  [[W - 4, .36, 1, -.1], [W - 9, .24, 3, -.2], [W - 14, .15, 5, -.05], [W, .22, 2, -.3]].forEach(([x0, f, ph, lean]) => frond(x0, Math.round(H * f), ph, lean));
+  const svg = sprite(g.map(r => r.join("")), {v: "#2c5a77", u: "#285470", e: "#224a64", r: "#36698a", q: "#2d5a76", K: "#0c2133"});
   const inner = svg.slice(svg.indexOf(">") + 1, svg.lastIndexOf("</svg>"));
   const el = $("scene"); el.setAttribute("viewBox", `0 0 ${W} ${H}`); el.innerHTML = inner;
 }
@@ -474,14 +490,20 @@ function layout(W) {
   wd.style.setProperty("--P", P + "px"); wd.style.setProperty("--Q", Q + "px");
   if (!G) { const H = Math.round(W * 11 / 16); wd.style.height = H + "px"; RING = null; return H; }
   const n = G.seats.length;
-  const sw = Math.round(Math.min(n > 6 ? 124 : 140, W * (n > 6 ? .15 : .17)));
+  const sw = Math.round(Math.min(n > 6 ? 136 : 172, W * (n > 6 ? .155 : .24)));
   wd.style.setProperty("--sw", sw + "px"); wd.style.setProperty("--bw", sw + "px");
+  for (const s of G.seats) {                    // long names: one line, smaller, never wider than the seat
+    const nm = $("seat" + s).querySelector(".nm");
+    nm.style.fontSize = ""; nm.style.letterSpacing = "";
+    const w = nm.scrollWidth;
+    if (w > sw) { const f = Math.max(.55, sw / w); nm.style.fontSize = (27 * f).toFixed(1) + "px"; nm.style.letterSpacing = ".02em"; }
+  }
   const sh = Math.max(...G.seats.map(s => $("seat" + s).offsetHeight));
   // the prompt card, measured with the game's longest prompt
   const c = wd.querySelector(".center"), pr = $("prompt"), fl = $("floor"), keep = [pr.textContent, fl.textContent];
   c.style.height = "auto";
   pr.textContent = [...new Set(G.frames.map(f => G.promptOf(f.cat)))].sort((a, b) => b.length - a.length)[0] || keep[0];
-  if (G.frames.some(f => f.floor)) fl.textContent = "Dive: Deep cut or rarer";
+  if (G.frames.some(f => f.floor)) fl.textContent = "Rarity floor: deep cut or rarer";
   const ch = c.offsetHeight; c.style.height = ch + "px"; pr.textContent = keep[0]; fl.textContent = keep[1];
   // seats evenly on an ellipse, seat 0 at the top, clockwise; grow the ellipse until no
   // two seats touch and the middle stays clear for the puffer
@@ -496,7 +518,7 @@ function layout(W) {
     if (ok) break;
   }
   const cx = W / 2, cy = pad + ch + gap + ry + sh / 2;
-  const H = Math.round(cy + ry + sh / 2 + pad + 3 * W / 128);       // + a strip of sand
+  const H = Math.round(cy + ry + sh / 2 + pad + 36);             // + the turn line
   wd.style.height = H + "px";
   G.seats.forEach((s, k) => {
     const q = at(k, ry), d = $("seat" + s);
@@ -536,7 +558,7 @@ function mountGame(game) {
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
     const pv = providerOf(G.names[s]);
-    d.innerHTML = `<div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div><div class="bw"><div class="bub" hidden></div><i class="tail"></i></div>`;
+    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
@@ -565,7 +587,7 @@ function logRow(f, k) {
   const t = `<span class="t">${clock(f.t)}</span>`;
   if (f.kind === "start") return `<li data-k="${k}" class="sep">${t}<span>Start: ${esc(G.promptOf(f.cat))}</span></li>`;
   if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}</span></li>`;
-  if (f.kind === "dive") return `<li data-k="${k}" class="sep">${t}<span>Dive: ${esc(TIER_NAME[e.min_tier] || e.min_tier)} or rarer only</span></li>`;
+  if (f.kind === "dive") return `<li data-k="${k}" class="sep">${t}<span>Rarity floor: ${esc(TIER_NAME[e.min_tier] || e.min_tier)} or rarer only</span></li>`;
   if (f.kind === "pop") return `<li data-k="${k}" class="popr">${t}<span>▸ ${nm(e.seat)} popped${f.place[e.seat] ? " and is out (#" + f.place[e.seat] + ")" : ""}</span></li>`;
   if (f.kind === "end") return `<li data-k="${k}" class="sep">${t}<span>Game over</span></li>`;
   const ok = e.result === "valid";
@@ -584,8 +606,12 @@ function go(k) {
   tiles(f);
   $("scrub").value = i;
   $("count").textContent = `step ${i} / ${G.frames.length - 1}`;
+  $("catn").textContent = f.catN ? `Category ${f.catN}` : "";
   $("prompt").textContent = G.promptOf(f.cat);
-  $("floor").textContent = f.floor ? `Dive: ${TIER_NAME[f.floor] || f.floor} or rarer` : "";
+  $("floor").textContent = f.floor ? `Rarity floor: ${TIER_NAME[f.floor] || f.floor} or rarer` : "";
+  const up = f.kind === "pop" ? e.seat : f.holder;
+  $("turnline").innerHTML = f.kind === "end" ? "game over" : up !== null && up !== undefined && G.names[up] !== undefined
+    ? `▸ <b>${esc(G.names[up])}</b> ${f.kind === "pop" ? "popped!" : "is up"}` : "";
   // an animated answer starts from the fuse before it; effects() ticks it down while they type
   setFuse(f, fwd && f.kind === "attempt" ? fuseBefore(i) : f.fuse, 0);
 
@@ -594,7 +620,7 @@ function go(k) {
     d.classList.toggle("hold", f.holder === s);
     d.classList.toggle("out", out);
     const h = Math.max(0, f.hearts[s]);
-    d.querySelector(".hp").innerHTML = out ? "<em>out</em>" : HEART.repeat(h) + HEART_OFF.repeat(Math.max(0, G.maxHearts[s] - h));
+    d.querySelector(".hp").innerHTML = out ? HEART_OFF.repeat(G.maxHearts[s] || 2) : HEART.repeat(h) + HEART_OFF.repeat(Math.max(0, G.maxHearts[s] - h));
     d.querySelector(".mt div").style.width = Math.min(100, 100 * f.meter[s] / G.target) + "%";
     const pl = d.querySelector(".place");
     pl.hidden = f.place[s] === undefined; pl.textContent = "#" + f.place[s];
@@ -749,7 +775,7 @@ function tiles(f) {
   const t = [["Players left", `${alive} / ${G.seats.length}`], ["Lives", r.lives ?? "?"], ["Turn", f.turn || "–"],
              ["Game time", clock(f.t)], ["Category", f.catN]];
   if (r.strikes_per_turn) t.push(["Strikes", r.strikes_per_turn]);
-  if (f.floor) t.push(["Dive", TIER_NAME[f.floor] || f.floor, "hot"]);
+  if (f.floor) t.push(["Floor", TIER_NAME[f.floor] || f.floor, "hot"]);
   $("tiles").innerHTML = t.map(([k, v, c]) => `<div class="tile ${c || ""}"><b>${esc(v)}</b><small>${esc(k)}</small></div>`).join("");
 }
 
@@ -767,7 +793,7 @@ function caption(f) {
     }
   } else if (f.kind === "pop") { c = `<span class="pop">Pop!</span> ${nm(e.seat)} ${f.place[e.seat] ? "is out" : "loses a heart"}`; sub = f.place[e.seat] ? `finishes #${f.place[e.seat]}` : `${e.hearts} heart${e.hearts === 1 ? "" : "s"} left`; }
   else if (f.kind === "category") { c = `New category: ${esc(G.promptOf(f.cat))}`; }
-  else if (f.kind === "dive") { c = `The dive gets deeper`; sub = `Only ${TIER_NAME[e.min_tier] || e.min_tier} answers or rarer count now`; }
+  else if (f.kind === "dive") { c = `The rarity floor rises`; sub = `Only ${TIER_NAME[e.min_tier] || e.min_tier} answers or rarer count now`; }
   else if (f.kind === "end") {
     const order = G.seats.slice().sort((a, b) => (f.place[a] ?? 99) - (f.place[b] ?? 99));
     c = `Game over · ${nm(order[0])} wins`; sub = order.map(s => `#${f.place[s]} ${nm(s)}`).join(" · ");
