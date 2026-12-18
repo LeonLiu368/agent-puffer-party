@@ -3,7 +3,7 @@ import random
 from puffer_bench.agents.base import Action, Agent
 from puffer_bench.categories import Category, load_bank, parse_txt, DEFAULT_BANK
 from puffer_bench.rules import Settings
-from puffer_bench.runner import run_games, summarize
+from puffer_bench.runner import run_games, strip_wall, summarize
 from puffer_bench.simulator import Game
 from puffer_bench.swap import Always, Never, PoolThreshold, SwapState, make_policy
 
@@ -127,7 +127,7 @@ def test_bot_games_replay_exactly():
     specs = ["bot:plankton", "bot:deep", "bot:plankton", "bot:deep"]
     r1 = run_games(specs, cats, games=5, seed=11)
     r2 = run_games(specs, cats, games=5, seed=11)
-    assert [g.events for g in r1] == [g.events for g in r2]
+    assert [strip_wall(g.events) for g in r1] == [strip_wall(g.events) for g in r2]
     assert all(g.status in ("done", "max_turns") for g in r1)
     assert all(sorted(g.places.values()) == [1, 2, 3, 4] for g in r1)
     s = summarize(r1)

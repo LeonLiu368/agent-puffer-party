@@ -110,7 +110,9 @@ class Game:
             min_tier=floor, strikes_left=strikes_left,
         )
 
-    def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float]:
+    def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float, float]:
+        """-> (action, game time it costs, real time the call took). Real time is
+        logged as wall_ms in both timing modes, so speeds can be measured later."""
         t0 = time.perf_counter()
         act = agent.act(obs)
         wall = (time.perf_counter() - t0) * 1000
@@ -118,7 +120,7 @@ class Game:
             spent = act.elapsed_ms
         else:  # wall clock: real time, plus the bot's own time model if it has one
             spent = wall + (act.elapsed_ms if agent.simulated_time else 0.0)
-        return act, max(self.s.attempt_floor_ms, spent)
+        return act, max(self.s.attempt_floor_ms, spent), wall
 
     # ---- main loop -----------------------------------------------------
     def play(self) -> GameResult:
@@ -155,7 +157,7 @@ class Game:
                 strikes_left = (self.s.strikes_per_turn - rejects) if self.s.strikes_per_turn else None
                 obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left)
                 try:
-                    act, spent = self._timed_act(p.agent, obs)
+                    act, spent, wall = self._timed_act(p.agent, obs)
                 except AdapterError as e:
                     status, error = "aborted", str(e)
                     break
@@ -165,7 +167,7 @@ class Game:
                     held += fuse
                     fuse = 0.0
                     self._log("attempt", seat=p.seat, text=act.answer, result="too_late",
-                              spent_ms=round(spent, 1), usage=act.usage)
+                              spent_ms=round(spent, 1), wall_ms=round(wall, 1), usage=act.usage)
                     break
                 fuse -= spent
                 held += spent
@@ -184,7 +186,7 @@ class Game:
                     self._log("attempt", seat=p.seat, text=act.answer, result=why,
                               canonical=m.canonical if m else None,
                               tier=cat.tier(m.canonical) if m and m.canonical else None,
-                              spent_ms=round(spent, 1), usage=act.usage)
+                              spent_ms=round(spent, 1), wall_ms=round(wall, 1), usage=act.usage)
                     if self.s.strikes_per_turn and rejects >= self.s.strikes_per_turn:
                         struck = True
                         break
@@ -203,7 +205,7 @@ class Game:
                 self._log("attempt", seat=p.seat, text=act.answer, result="valid",
                           canonical=m.canonical, match=m.kind, tier=tier, points=pts,
                           meter=p.meter, heart_gained=gained, hearts=p.hearts,
-                          spent_ms=round(spent, 1), usage=act.usage)
+                          spent_ms=round(spent, 1), wall_ms=round(wall, 1), usage=act.usage)
                 passed = True
                 break
             if status == "aborted":

@@ -203,6 +203,7 @@ class OpenRouterAgent(Agent):
             elapsed_ms=elapsed,
             usage={
                 "model": data.get("model", self.model),
+                "spec_model": self.model,              # as asked for; the reply may name a dated id
                 "provider": data.get("provider"),
                 "prompt_tokens": usage.get("prompt_tokens"),
                 "completion_tokens": out_tokens,
@@ -223,7 +224,7 @@ REASONING_OPTS = {"off": {"enabled": False}, "on": {"enabled": True},
 
 
 def split_spec(rest: str) -> tuple[str, list[str] | None, dict]:
-    """'<model>[@prov1,prov2][?reasoning=off&max_tokens=800&label=x]' -> (model, providers, options)."""
+    """'<model>[@prov1,prov2][?reasoning=off&max_tokens=800&label=x&ms_per_token=12]' -> (model, providers, options)."""
     rest, _, query = rest.partition("?")
     model, _, prov = rest.partition("@")
     opts: dict = {}
@@ -239,8 +240,11 @@ def split_spec(rest: str) -> tuple[str, list[str] | None, dict]:
             opts["temperature"] = float(v)
         elif k == "label":
             opts["label"] = v
+        elif k in ("base_ms", "ms_per_token"):
+            opts[k] = float(v)
         else:
-            raise ValueError(f"unknown player option {k!r} (use reasoning, max_tokens, temperature, label)")
+            raise ValueError(f"unknown player option {k!r} "
+                             "(use reasoning, max_tokens, temperature, label, base_ms, ms_per_token)")
     return model, (prov.split(",") if prov else None), opts
 
 

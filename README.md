@@ -48,12 +48,39 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
 | `puffer_bench/runner.py` | runs matches (`--workers N` in parallel), writes `events.jsonl` + `summary.json`, prints metrics |
 | `puffer_bench/cua/` | local computer-use track: game page, browser seats, vision + bot policies |
+| `puffer_bench/speedfit.py` | measure each model's real speed from logged games, for `--speeds` |
 | `puffer_bench/viewer/` | replay viewer: one HTML page per run, step through every answer |
 
 ## Virtual time
 
 Each LLM call costs `base_ms + ms_per_token × completion tokens` (defaults 400 ms + 20 ms/token).
 Reasoning tokens count. Retries after API errors are not charged. `--timing wall` uses real time.
+
+The defaults are a rough guess, the same for every model. To charge each model
+its own measured speed instead:
+
+```bash
+# 1. play as usual: every attempt logs wall_ms (real time of the call)
+python -m puffer_bench.runner --players "openrouter:anthropic/claude-haiku-5.5@anthropic?reasoning=low" \
+  bot:plankton bot:deep bot:plankton --games 20 --preset hard --out runs/haiku
+# 2. fit wall_ms ≈ base_ms + ms_per_token × output tokens, per model and provider
+python -m puffer_bench.speedfit runs/*/events.jsonl -o speeds.json
+# 3. play with measured speeds
+python -m puffer_bench.runner ... --speeds speeds.json
+```
+
+The fit is robust to a few slow calls (Theil-Sen line) and skips retried
+calls. It warns when there are under 30 calls, or when output lengths are too
+alike to tell the fixed cost from the per-token cost (common with reasoning off,
+where answers are ~5–10 tokens; add some reasoning-on games to the data).
+Pin the provider (`@provider`), since speed depends on it. Options in the spec
+(`?base_ms=…&ms_per_token=…`) override the table.
+
+First measurement (Dec 2026, 68 calls): Claude Haiku 5.5 ≈ 341 ms + 7.8 ms/token
+(~128 tokens/s), so the default overcharges it per token about 2.5×.
+
+Related work: [Real-Time Reasoning Gym](https://arxiv.org/abs/2511.04898) also
+turns output tokens into time, and reports results at several time pressures.
 
 ## Known limits (phase 1)
 
@@ -135,6 +162,7 @@ Add options after `?`, for `openrouter:` and `cua:` players:
 | `reasoning` | `off`, `on`, `minimal`, `low`, `medium`, `high` |
 | `max_tokens` | output cap (defaults: text 256, cua 800) |
 | `temperature`, `label` | sampling temperature; name in the table |
+| `base_ms`, `ms_per_token` | this player's virtual time cost (text players; overrides `--speeds`) |
 
 Set `reasoning` on purpose. Some models think only sometimes; with a small
 cap they run out of tokens before answering. The runner prints a warning

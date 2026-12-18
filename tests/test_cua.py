@@ -10,7 +10,7 @@ from puffer_bench.agents.base import Observation, PlayerView
 from puffer_bench.categories import DEFAULT_BANK, load_bank
 from puffer_bench.cua.policies import parse_actions
 from puffer_bench.rules import PRESETS, Settings
-from puffer_bench.runner import run_games, summarize
+from puffer_bench.runner import run_games, strip_wall, summarize
 
 
 # ---------- parsing (no browser) ----------
@@ -152,7 +152,7 @@ def test_cua_bot_games_replay_exactly():
     specs = ["cua-bot:deep", "cua-bot:plankton", "bot:plankton"]
     a = run_games(specs, cats, games=2, seed=3, settings=s)
     b = run_games(specs, cats, games=2, seed=3, settings=s)
-    assert [r.events for r in a] == [r.events for r in b]
+    assert [strip_wall(r.events) for r in a] == [strip_wall(r.events) for r in b]
     assert all(r.status == "done" for r in a)
     assert "cua-deep-bot" in summarize(a)
 
@@ -163,7 +163,7 @@ def test_workers_give_same_results():
     specs = ["bot:deep", "bot:plankton", "bot:plankton"]
     one = run_games(specs, cats, games=4, seed=11, settings=s, workers=1)
     two = run_games(specs, cats, games=4, seed=11, settings=s, workers=2)
-    assert json.dumps([r.events for r in one]) == json.dumps([r.events for r in two])
+    assert json.dumps([strip_wall(r.events) for r in one]) == json.dumps([strip_wall(r.events) for r in two])
 
 
 def test_spec_options():

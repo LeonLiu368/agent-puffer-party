@@ -27,6 +27,23 @@ from .simulator import Game, GameResult
 from .swap import make_policy
 
 
+def strip_wall(events: list[dict]) -> list[dict]:
+    """Events without wall_ms: real call time differs run to run, everything else must not."""
+    return [{k: v for k, v in e.items() if k != "wall_ms"} for e in events]
+
+
+def speed_for(agent, speeds: dict | None, explicit: bool = False) -> dict | None:
+    """Measured speed for an OpenRouter player from a --speeds table (see speedfit).
+    Keys tried: label, model@providers, model. Options written in the spec win."""
+    if not speeds or explicit:
+        return None
+    keys = [agent.label] if agent.label else []
+    if agent.provider_order:
+        keys.append(f"{agent.model}@{','.join(agent.provider_order).lower()}")
+    keys.append(agent.model)
+    return next((speeds[k] for k in keys if k in speeds), None)
+
+
 def make_agent(spec: str, bank: dict[str, Category], opts: dict | None = None) -> Agent:
     opts = opts or {}
     if spec.startswith("bot:"):
@@ -34,6 +51,9 @@ def make_agent(spec: str, bank: dict[str, Category], opts: dict | None = None) -
     if spec.startswith("openrouter:"):
         agent = parse_spec(spec)
         agent.base_url = opts.get("base_url")
+        sp = speed_for(agent, opts.get("speeds"), explicit="ms_per_token=" in spec or "base_ms=" in spec)
+        if sp:
+            agent.base_ms, agent.ms_per_token = sp["base_ms"], sp["ms_per_token"]
         return agent
     if spec.startswith(("cua:", "cua-bot:")):
         from .cua import make_cua_agent
@@ -205,8 +225,12 @@ def main(argv: list[str] | None = None) -> None:
                     help="OpenAI-compatible server for openrouter:/cua: players, e.g. http://gpu-box:8000/v1 (vLLM)")
     ap.add_argument("--cua-max-steps", type=int, default=6, help="model calls per attempt for cua: players")
     ap.add_argument("--traj", default=None, help="folder for cua screenshots + steps.jsonl")
+    ap.add_argument("--speeds", default=None,
+                    help="JSON from `python -m puffer_bench.speedfit`: measured base_ms and ms_per_token per model")
     args = ap.parse_args(argv)
     opts = {"base_url": args.base_url, "cua_max_steps": args.cua_max_steps, "traj_dir": args.traj}
+    if args.speeds:
+        opts["speeds"] = json.loads(Path(args.speeds).read_text())["speeds"]
 
     cats = load_bank(args.bank)
     settings = Settings(timing=args.timing, max_turns=args.max_turns, **PRESETS[args.preset])
@@ -217,7 +241,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.check_replay:
         again = run_games(args.players, cats, args.games, args.seed, args.swap, settings, args.workers,
                           {**opts, "traj_dir": None})
-        same = all(a.events == b.events for a, b in zip(results, again))
+        same = all(strip_wall(a.events) == strip_wall(b.events) for a, b in zip(results, again))
         print(f"\nreplay check: {'PASS, all games identical' if same else 'FAIL, logs differ'}")
         if not same:
             sys.exit(1)
