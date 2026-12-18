@@ -1,0 +1,140 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "programming language",
+   ""
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Pascal",
+   "aliases": [],
+   "gloss": "a programing language designed to teach programming through a top-down modular approach"
+  },
+  {
+   "answer": "BASIC",
+   "aliases": [],
+   "gloss": "a popular programming language that is relatively easy to learn; an acronym for beginner's all-purpose symbolic instruct"
+  },
+  {
+   "answer": "C",
+   "aliases": [],
+   "gloss": "a general-purpose programing language closely associated with the UNIX operating system"
+  },
+  {
+   "answer": "COBOL",
+   "aliases": [],
+   "gloss": "common business-oriented language"
+  },
+  {
+   "answer": "Prolog",
+   "aliases": [
+    "logic programing",
+    "logic programming"
+   ],
+   "gloss": "a computer language designed in Europe to support natural language processing"
+  },
+  {
+   "answer": "LISP",
+   "aliases": [
+    "list-processing language"
+   ],
+   "gloss": "a flexible procedure-oriented programing language that manipulates symbols in the form of lists"
+  },
+  {
+   "answer": "Unstratified language",
+   "aliases": [],
+   "gloss": "a programming language that (like natural language) can be used as its own metalanguage"
+  },
+  {
+   "answer": "Stratified language",
+   "aliases": [],
+   "gloss": "a language that cannot be used as its own metalanguage"
+  },
+  {
+   "answer": "One-dimensional language",
+   "aliases": [],
+   "gloss": "a programming language whose expressions are represented by strings of characters"
+  },
+  {
+   "answer": "Object-oriented programming language",
+   "aliases": [
+    "object-oriented programing language"
+   ],
+   "gloss": "(computer science) a programming language that enables the programmer to associate a set of procedures with each type of"
+  },
+  {
+   "answer": "Java",
+   "aliases": [],
+   "gloss": "a platform-independent object-oriented programming language"
+  },
+  {
+   "answer": "Object language",
+   "aliases": [
+    "target language"
+   ],
+   "gloss": "a computer language into which something written in another computer language is to be translated"
+  },
+  {
+   "answer": "Multidimensional language",
+   "aliases": [],
+   "gloss": "a programming language whose expressions are assembled in more than one dimension"
+  },
+  {
+   "answer": "Logic diagram",
+   "aliases": [
+    "logical diagram"
+   ],
+   "gloss": "a graphical representation of a program using formal logic"
+  },
+  {
+   "answer": "Flow chart",
+   "aliases": [
+    "flowchart",
+    "flow diagram",
+    "flow sheet"
+   ],
+   "gloss": "a diagram of the sequence of operations in a computer program or an accounting system"
+  },
+  {
+   "answer": "Decision table",
+   "aliases": [],
+   "gloss": "a table of all contingencies and the actions to be taken for each"
+  },
+  {
+   "answer": "Computer language",
+   "aliases": [
+    "computer-oriented language",
+    "machine language",
+    "machine-oriented language"
+   ],
+   "gloss": "a programming language designed for use on a specific class of computers"
+  },
+  {
+   "answer": "Assembly language",
+   "aliases": [],
+   "gloss": "a low-level programing language; close approximation to machine language"
+  },
+  {
+   "answer": "Algorithmic language",
+   "aliases": [],
+   "gloss": "an artificial language designed to express algorithms"
+  },
+  {
+   "answer": "Algebraic language",
+   "aliases": [],
+   "gloss": "an algorithmic language having statements that resemble algebraic expressions"
+  },
+  {
+   "answer": "FORTRAN",
+   "aliases": [],
+   "gloss": "a high-level programing language for mathematical and scientific purposes; stands for formula translation"
+  },
+  {
+   "answer": "ALGOL",
+   "aliases": [],
+   "gloss": "(from a combination of ALGOrithmic and Language); a programming language used to express computer programs as algorithms"
+  }
+ ]
+}

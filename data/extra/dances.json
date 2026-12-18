@@ -1,0 +1,607 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "dance",
+   "rhythmical steps"
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Ritual dancing",
+   "aliases": [
+    "ritual dance",
+    "ceremonial dance"
+   ],
+   "gloss": "a dance that is part of a religious ritual"
+  },
+  {
+   "answer": "War dance",
+   "aliases": [],
+   "gloss": "a ceremonial dance performed before a battle or after a victory"
+  },
+  {
+   "answer": "Sun dance",
+   "aliases": [],
+   "gloss": "a ceremonial dance performed by Amerindians at the summer solstice"
+  },
+  {
+   "answer": "Snake dance",
+   "aliases": [],
+   "gloss": "a ceremonial dance (as by the Hopi) in which snakes are handled or invoked"
+  },
+  {
+   "answer": "Rain dance",
+   "aliases": [],
+   "gloss": "a ritual dance intended to bring rain"
+  },
+  {
+   "answer": "Hula",
+   "aliases": [
+    "hula-hula",
+    "Hawaiian dancing"
+   ],
+   "gloss": "a Polynesian rain dance performed by a woman"
+  },
+  {
+   "answer": "Corn dance",
+   "aliases": [],
+   "gloss": "a rain dance of Amerindians"
+  },
+  {
+   "answer": "Pyrrhic",
+   "aliases": [],
+   "gloss": "an ancient Greek dance imitating the motions of warfare"
+  },
+  {
+   "answer": "Ghost dance",
+   "aliases": [],
+   "gloss": "a religious dance of Native Americans looking for communication with the dead"
+  },
+  {
+   "answer": "Danse macabre",
+   "aliases": [
+    "dance of death"
+   ],
+   "gloss": "a medieval dance in which a skeleton representing death leads a procession of others to the grave"
+  },
+  {
+   "answer": "Apache devil dance",
+   "aliases": [],
+   "gloss": "a ritual dance of the Apache"
+  },
+  {
+   "answer": "Mambo",
+   "aliases": [],
+   "gloss": "a Latin American dance similar in rhythm to the rumba"
+  },
+  {
+   "answer": "Social dancing",
+   "aliases": [],
+   "gloss": "dancing as part of a social occasion"
+  },
+  {
+   "answer": "Folk dancing",
+   "aliases": [
+    "folk dance"
+   ],
+   "gloss": "a style of dancing that originated among ordinary people (not in the royal courts)"
+  },
+  {
+   "answer": "Rumba",
+   "aliases": [
+    "rhumba"
+   ],
+   "gloss": "a folk dance in duple time that originated in Cuba with Spanish and African elements; features complex footwork and viol"
+  },
+  {
+   "answer": "Round dance",
+   "aliases": [
+    "ring dance"
+   ],
+   "gloss": "a folk dance; dancers form a circle"
+  },
+  {
+   "answer": "Schottische",
+   "aliases": [],
+   "gloss": "a German round dance resembling a slow polka"
+  },
+  {
+   "answer": "Country-dance",
+   "aliases": [
+    "country dancing",
+    "contredanse",
+    "contra danse",
+    "contradance"
+   ],
+   "gloss": "a type of folk dance in which couples are arranged in sets or face one another in a line"
+  },
+  {
+   "answer": "Landler",
+   "aliases": [],
+   "gloss": "a moderately slow Austrian country dance in triple time; involves spinning and clapping"
+  },
+  {
+   "answer": "Swing",
+   "aliases": [],
+   "gloss": "a square dance figure; a pair of dancers join hands and dance around a point between them"
+  },
+  {
+   "answer": "Sashay",
+   "aliases": [],
+   "gloss": "a square dance figure; partners circle each other taking sideways steps"
+  },
+  {
+   "answer": "Promenade",
+   "aliases": [],
+   "gloss": "a square dance figure; couples march counterclockwise in a circle"
+  },
+  {
+   "answer": "Do-si-do",
+   "aliases": [],
+   "gloss": "a square-dance figure; two dancers approach each other and circle back to back before returning to their original places"
+  },
+  {
+   "answer": "Square dance",
+   "aliases": [
+    "square dancing"
+   ],
+   "gloss": "American country dancing in which couples form squares"
+  },
+  {
+   "answer": "Quadrille",
+   "aliases": [],
+   "gloss": "a square dance of 5 or more figures for 4 or more couples"
+  },
+  {
+   "answer": "Lancers",
+   "aliases": [],
+   "gloss": "a quadrille for 8 or 16 couples"
+  },
+  {
+   "answer": "Reel",
+   "aliases": [
+    "Scottish reel"
+   ],
+   "gloss": "a lively dance of Scottish Highlanders; marked by circular moves and gliding steps"
+  },
+  {
+   "answer": "Eightsome",
+   "aliases": [],
+   "gloss": "a Scottish reel for eight dancers"
+  },
+  {
+   "answer": "Highland fling",
+   "aliases": [],
+   "gloss": "a vigorous Scottish reel"
+  },
+  {
+   "answer": "Longways",
+   "aliases": [
+    "longways dance"
+   ],
+   "gloss": "country dancing performed with couples in two long lines facing each other"
+  },
+  {
+   "answer": "Virginia reel",
+   "aliases": [
+    "reel"
+   ],
+   "gloss": "an American country dance which starts with the couples facing each other in two lines"
+  },
+  {
+   "answer": "Jig",
+   "aliases": [],
+   "gloss": "any of various old rustic dances involving kicking and leaping"
+  },
+  {
+   "answer": "Hornpipe",
+   "aliases": [],
+   "gloss": "a British solo dance performed by sailors"
+  },
+  {
+   "answer": "Sword dance",
+   "aliases": [
+    "sword dancing"
+   ],
+   "gloss": "any of various dances by men who step nimbly over swords or flourish them in the air"
+  },
+  {
+   "answer": "Morris dance",
+   "aliases": [
+    "morris dancing"
+   ],
+   "gloss": "any of various English folk dances performed by dancers in costume"
+  },
+  {
+   "answer": "Polka",
+   "aliases": [],
+   "gloss": "a Bohemian dance with 3 steps and a hop in fast time"
+  },
+  {
+   "answer": "Mazurka",
+   "aliases": [],
+   "gloss": "a Polish national dance in triple time"
+  },
+  {
+   "answer": "Farandole",
+   "aliases": [],
+   "gloss": "a lively dance from Provence; all the dancers join hands and execute various figures"
+  },
+  {
+   "answer": "Ballroom dancing",
+   "aliases": [
+    "ballroom dance"
+   ],
+   "gloss": "any of a variety of social dances performed by couples in a ballroom"
+  },
+  {
+   "answer": "Waltz",
+   "aliases": [
+    "valse"
+   ],
+   "gloss": "a ballroom dance in triple time with a strong accent on the first beat"
+  },
+  {
+   "answer": "Tango",
+   "aliases": [],
+   "gloss": "a ballroom dance of Latin-American origin"
+  },
+  {
+   "answer": "Samba",
+   "aliases": [],
+   "gloss": "a lively ballroom dance from Brazil"
+  },
+  {
+   "answer": "Quickstep",
+   "aliases": [],
+   "gloss": "a ballroom dance with both quick and slow steps"
+  },
+  {
+   "answer": "Paso doble",
+   "aliases": [],
+   "gloss": "a ballroom dance in fast duple time"
+  },
+  {
+   "answer": "Minuet",
+   "aliases": [],
+   "gloss": "a stately court dance in the 17th century"
+  },
+  {
+   "answer": "Cotillion",
+   "aliases": [
+    "cotilion"
+   ],
+   "gloss": "a lively dance originating in France in the 18th century"
+  },
+  {
+   "answer": "Conga",
+   "aliases": [],
+   "gloss": "a Latin American dance of 3 steps and a kick by people in single file"
+  },
+  {
+   "answer": "Charleston",
+   "aliases": [],
+   "gloss": "an American ballroom dance in syncopated rhythm; popular early in the 20th century"
+  },
+  {
+   "answer": "Bunny hug",
+   "aliases": [],
+   "gloss": "a syncopated ballroom dance formerly popular in the US"
+  },
+  {
+   "answer": "Two-step",
+   "aliases": [],
+   "gloss": "a ballroom dance in duple meter; marked by sliding steps"
+  },
+  {
+   "answer": "Fox-trot",
+   "aliases": [
+    "foxtrot"
+   ],
+   "gloss": "a ballroom dance in quadruple time; combines short and long and fast and slow steps fixed sequences"
+  },
+  {
+   "answer": "One-step",
+   "aliases": [],
+   "gloss": "an early ballroom dance; precursor to the fox-trot"
+  },
+  {
+   "answer": "Turkey trot",
+   "aliases": [],
+   "gloss": "an early ragtime one-step"
+  },
+  {
+   "answer": "Cha-cha",
+   "aliases": [
+    "cha-cha-cha"
+   ],
+   "gloss": "a modern ballroom dance from Latin America; small steps and swaying movements of the hips"
+  },
+  {
+   "answer": "Carioca",
+   "aliases": [],
+   "gloss": "a lively ballroom dance that resembles the samba"
+  },
+  {
+   "answer": "Beguine",
+   "aliases": [],
+   "gloss": "a ballroom dance that originated in the French West Indies; similar to the rumba"
+  },
+  {
+   "answer": "Twist",
+   "aliases": [],
+   "gloss": "social dancing in which couples vigorously twist their hips and arms in time to the music; was popular in the 1960s; \"th"
+  },
+  {
+   "answer": "Tarantella",
+   "aliases": [
+    "tarantelle"
+   ],
+   "gloss": "a lively whirling Italian dance for two persons"
+  },
+  {
+   "answer": "Stomp",
+   "aliases": [],
+   "gloss": "a dance involving a rhythmical stamping step"
+  },
+  {
+   "answer": "Shimmy",
+   "aliases": [],
+   "gloss": "lively dancing (usually to ragtime music) with much shaking of the shoulders and hips"
+  },
+  {
+   "answer": "Shag",
+   "aliases": [],
+   "gloss": "a lively dance step consisting of hopping on each foot in turn"
+  },
+  {
+   "answer": "Habanera",
+   "aliases": [],
+   "gloss": "a Cuban dance in duple time"
+  },
+  {
+   "answer": "Gavotte",
+   "aliases": [],
+   "gloss": "an old formal French dance in quadruple time"
+  },
+  {
+   "answer": "Flamenco",
+   "aliases": [
+    "gypsy dancing"
+   ],
+   "gloss": "a style of dancing characteristic of the Andalusian Gypsies; vigorous and rhythmic with clapping and stamping of feet"
+  },
+  {
+   "answer": "Fandango",
+   "aliases": [],
+   "gloss": "a provocative Spanish courtship dance in triple time; performed by a man and a woman playing castanets"
+  },
+  {
+   "answer": "Lindy",
+   "aliases": [
+    "lindy hop"
+   ],
+   "gloss": "an energetic American dance that was popular in the 1930s (probably named for the aviator Charles Lindbergh)"
+  },
+  {
+   "answer": "Jitterbug",
+   "aliases": [],
+   "gloss": "a jerky American dance that was popular in the 1940s"
+  },
+  {
+   "answer": "Pas de quatre",
+   "aliases": [],
+   "gloss": "(ballet) a dance for four people"
+  },
+  {
+   "answer": "Pas de trois",
+   "aliases": [],
+   "gloss": "(ballet) a dance for three people"
+  },
+  {
+   "answer": "Pas de deux",
+   "aliases": [
+    "duet"
+   ],
+   "gloss": "(ballet) a dance for two people (usually a ballerina and a danseur noble)"
+  },
+  {
+   "answer": "Pas seul",
+   "aliases": [
+    "variation"
+   ],
+   "gloss": "(ballet) a solo dance or dance figure"
+  },
+  {
+   "answer": "Stage dancing",
+   "aliases": [
+    "choreography"
+   ],
+   "gloss": "a show involving artistic dancing"
+  },
+  {
+   "answer": "Nude dancing",
+   "aliases": [],
+   "gloss": "erotic dancing with little or no clothing"
+  },
+  {
+   "answer": "Bubble dance",
+   "aliases": [],
+   "gloss": "a solo dance similar to a fan dance except large balloons are used instead of fans"
+  },
+  {
+   "answer": "Strip",
+   "aliases": [
+    "striptease",
+    "strip show"
+   ],
+   "gloss": "a form of erotic entertainment in which a dancer gradually undresses to music; \"she did a strip right in front of everyo"
+  },
+  {
+   "answer": "Fan dance",
+   "aliases": [],
+   "gloss": "a solo dance in which large fans are manipulated to suggest or reveal nakedness"
+  },
+  {
+   "answer": "Cancan",
+   "aliases": [],
+   "gloss": "a high-kicking dance of French origin performed by a female chorus line"
+  },
+  {
+   "answer": "Cakewalk",
+   "aliases": [],
+   "gloss": "a strutting dance based on a march; was performed in minstrel shows; originated as a competition among Black dancers to "
+  },
+  {
+   "answer": "Bolero",
+   "aliases": [],
+   "gloss": "a Spanish dance in triple time accompanied by guitar and castanets"
+  },
+  {
+   "answer": "Belly dance",
+   "aliases": [
+    "belly dancing",
+    "danse du ventre"
+   ],
+   "gloss": "a Middle Eastern dance in which the dancer makes sensuous movements of the hips and abdomen"
+  },
+  {
+   "answer": "Apache dance",
+   "aliases": [],
+   "gloss": "a violent fast dance in French vaudeville (an apache is a member of the French underworld)"
+  },
+  {
+   "answer": "Modern dance",
+   "aliases": [],
+   "gloss": "a style of theatrical dancing that is not as restricted as classical ballet; movements are expressive of feelings"
+  },
+  {
+   "answer": "Interpretive dance",
+   "aliases": [
+    "interpretive dancing",
+    "interpretative dance",
+    "interpretative dancing"
+   ],
+   "gloss": "a form of modern dance in which the dancer's movements depict an emotion or tell a story"
+  },
+  {
+   "answer": "Ballet",
+   "aliases": [
+    "concert dance"
+   ],
+   "gloss": "a theatrical representation of a story that is performed to music by trained dancers"
+  },
+  {
+   "answer": "Comedy ballet",
+   "aliases": [],
+   "gloss": "a ballet that stresses the drama with features of comedy"
+  },
+  {
+   "answer": "Modern ballet",
+   "aliases": [],
+   "gloss": "a style of ballet that admits a wider variety of movements"
+  },
+  {
+   "answer": "Classical ballet",
+   "aliases": [],
+   "gloss": "a style of ballet based on precise conventional steps performed with graceful and flowing movements"
+  },
+  {
+   "answer": "Toe dancing",
+   "aliases": [
+    "toe dance"
+   ],
+   "gloss": "a dance performed on tiptoe"
+  },
+  {
+   "answer": "Step dancing",
+   "aliases": [
+    "hoofing"
+   ],
+   "gloss": "dancing in which the steps are more important than gestures or postures"
+  },
+  {
+   "answer": "Tap dancing",
+   "aliases": [
+    "tap dance"
+   ],
+   "gloss": "a dance step tapped out audibly with the feet"
+  },
+  {
+   "answer": "Clog dance",
+   "aliases": [
+    "clog dancing",
+    "clog"
+   ],
+   "gloss": "a dance performed while wearing shoes with wooden soles; has heavy stamping steps"
+  },
+  {
+   "answer": "Buck-and-wing",
+   "aliases": [],
+   "gloss": "a solo tap dance emphasizing sharp taps"
+  },
+  {
+   "answer": "Soft-shoe",
+   "aliases": [
+    "soft-shoe shuffle",
+    "soft-shoe dancing"
+   ],
+   "gloss": "tap dancing wearing shoes that have soft soles"
+  },
+  {
+   "answer": "Slam dancing",
+   "aliases": [
+    "slam dance"
+   ],
+   "gloss": "a form of dancing in which dancers slam into one another; normally performed to punk rock"
+  },
+  {
+   "answer": "Skank",
+   "aliases": [],
+   "gloss": "a rhythmic dance to reggae music performed by bending forward and extending the hands while bending the knees"
+  },
+  {
+   "answer": "Saraband",
+   "aliases": [],
+   "gloss": "a stately court dance of the 17th and 18th centuries; in slow time"
+  },
+  {
+   "answer": "Phrase",
+   "aliases": [],
+   "gloss": "dance movements that are linked in a single choreographic sequence"
+  },
+  {
+   "answer": "Pavane",
+   "aliases": [
+    "pavan"
+   ],
+   "gloss": "a stately court dance of the 16th and 17th centuries"
+  },
+  {
+   "answer": "Nautch",
+   "aliases": [
+    "nauch",
+    "nautch dance"
+   ],
+   "gloss": "an intricate traditional dance in India performed by professional dancing girls"
+  },
+  {
+   "answer": "Courante",
+   "aliases": [],
+   "gloss": "a court dance of the 16th century; consisted of short advances and retreats"
+  },
+  {
+   "answer": "Break dancing",
+   "aliases": [
+    "break dance"
+   ],
+   "gloss": "a form of solo dancing that involves rapid acrobatic moves in which different parts of the body touch the ground; normal"
+  },
+  {
+   "answer": "Adagio",
+   "aliases": [],
+   "gloss": "a slow section of a pas de deux requiring great skill and strength by the dancers"
+  }
+ ]
+}

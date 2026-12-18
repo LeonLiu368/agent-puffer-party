@@ -1,0 +1,710 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "chromatic color",
+   ""
+  ],
+  [
+   "achromatic color",
+   ""
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Complementary color",
+   "aliases": [
+    "complementary"
+   ],
+   "gloss": "either one of two chromatic colors that when mixed together give white (in the case of lights) or grey (in the case of p"
+  },
+  {
+   "answer": "Pastel",
+   "aliases": [],
+   "gloss": "any of various pale or light colors"
+  },
+  {
+   "answer": "Olive",
+   "aliases": [],
+   "gloss": "a yellow-green color of low brightness and saturation"
+  },
+  {
+   "answer": "Olive drab",
+   "aliases": [
+    "drab"
+   ],
+   "gloss": "a dull greyish to yellowish or light olive brown"
+  },
+  {
+   "answer": "Brown",
+   "aliases": [
+    "brownness"
+   ],
+   "gloss": "an orange of low brightness and saturation"
+  },
+  {
+   "answer": "Taupe",
+   "aliases": [],
+   "gloss": "a greyish brown"
+  },
+  {
+   "answer": "Olive brown",
+   "aliases": [],
+   "gloss": "a shade of brown tinged with green"
+  },
+  {
+   "answer": "Puce",
+   "aliases": [],
+   "gloss": "a color varying from dark purplish brown to dark red"
+  },
+  {
+   "answer": "Yellowish brown",
+   "aliases": [
+    "raw sienna",
+    "buff",
+    "caramel",
+    "caramel brown"
+   ],
+   "gloss": "a medium to dark tan color"
+  },
+  {
+   "answer": "Snuff-color",
+   "aliases": [
+    "snuff-colour"
+   ],
+   "gloss": "dark yellowish brown"
+  },
+  {
+   "answer": "Reddish brown",
+   "aliases": [
+    "sepia",
+    "burnt sienna",
+    "Venetian red",
+    "mahogany"
+   ],
+   "gloss": "a shade of brown with a tinge of red"
+  },
+  {
+   "answer": "Indian red",
+   "aliases": [],
+   "gloss": "a reddish-brown color resembling the red soil used as body paint by American Indians"
+  },
+  {
+   "answer": "Copper",
+   "aliases": [
+    "copper color"
+   ],
+   "gloss": "a reddish-brown color resembling the color of polished copper"
+  },
+  {
+   "answer": "Brick red",
+   "aliases": [],
+   "gloss": "a bright reddish-brown color"
+  },
+  {
+   "answer": "Mocha",
+   "aliases": [],
+   "gloss": "a dark brown color"
+  },
+  {
+   "answer": "Light brown",
+   "aliases": [],
+   "gloss": "a brown that is light but unsaturated"
+  },
+  {
+   "answer": "Beige",
+   "aliases": [
+    "ecru"
+   ],
+   "gloss": "a very light brown"
+  },
+  {
+   "answer": "Dun",
+   "aliases": [
+    "greyish brown",
+    "grayish brown",
+    "fawn"
+   ],
+   "gloss": "a color or pigment varying around a light grey-brown color; \"she wore dun\""
+  },
+  {
+   "answer": "Tan",
+   "aliases": [
+    "topaz"
+   ],
+   "gloss": "a light brown the color of topaz"
+  },
+  {
+   "answer": "Hazel",
+   "aliases": [],
+   "gloss": "a shade of brown that is yellowish or reddish; it is a greenish shade of brown when used to describe the color of someon"
+  },
+  {
+   "answer": "Chocolate",
+   "aliases": [
+    "coffee",
+    "deep brown",
+    "umber",
+    "burnt umber"
+   ],
+   "gloss": "a medium brown to dark-brown color"
+  },
+  {
+   "answer": "Chestnut",
+   "aliases": [],
+   "gloss": "the brown color of chestnuts"
+  },
+  {
+   "answer": "Vandyke brown",
+   "aliases": [],
+   "gloss": "a moderate brown color"
+  },
+  {
+   "answer": "Pink",
+   "aliases": [],
+   "gloss": "a light shade of red"
+  },
+  {
+   "answer": "Coral",
+   "aliases": [],
+   "gloss": "a variable color averaging a deep pink"
+  },
+  {
+   "answer": "Yellowish pink",
+   "aliases": [
+    "apricot",
+    "peach",
+    "salmon pink"
+   ],
+   "gloss": "a shade of pink tinged with yellow"
+  },
+  {
+   "answer": "Solferino",
+   "aliases": [
+    "purplish pink"
+   ],
+   "gloss": "a pink dye that was discovered in 1859, the year a battle was fought at Solferino"
+  },
+  {
+   "answer": "Rose",
+   "aliases": [
+    "rosiness"
+   ],
+   "gloss": "a dusty pink color"
+  },
+  {
+   "answer": "Old rose",
+   "aliases": [],
+   "gloss": "a greyish-pink color"
+  },
+  {
+   "answer": "Carnation",
+   "aliases": [],
+   "gloss": "a pink or reddish-pink color"
+  },
+  {
+   "answer": "Pinkness",
+   "aliases": [],
+   "gloss": "the quality of being pink"
+  },
+  {
+   "answer": "Purple",
+   "aliases": [
+    "purpleness"
+   ],
+   "gloss": "a purple color or pigment"
+  },
+  {
+   "answer": "Violet",
+   "aliases": [
+    "reddish blue"
+   ],
+   "gloss": "a variable color that lies beyond blue in the spectrum"
+  },
+  {
+   "answer": "Indigo",
+   "aliases": [],
+   "gloss": "a blue-violet color"
+  },
+  {
+   "answer": "Reddish purple",
+   "aliases": [
+    "royal purple"
+   ],
+   "gloss": "a shade of purple tinged with red"
+  },
+  {
+   "answer": "Tyrian purple",
+   "aliases": [],
+   "gloss": "a vivid purplish-red color; in ancient Rome and Byzantium, it was the color worn by an emperor or senior magistrate"
+  },
+  {
+   "answer": "Mauve",
+   "aliases": [],
+   "gloss": "a moderate purple"
+  },
+  {
+   "answer": "Lavender",
+   "aliases": [],
+   "gloss": "a pale purple color"
+  },
+  {
+   "answer": "Blue",
+   "aliases": [
+    "blueness"
+   ],
+   "gloss": "blue color or pigment; resembling the color of the clear sky in the daytime; \"he had eyes of bright blue\""
+  },
+  {
+   "answer": "Ultramarine",
+   "aliases": [],
+   "gloss": "a vivid blue to purple-blue color"
+  },
+  {
+   "answer": "Purplish blue",
+   "aliases": [
+    "royal blue"
+   ],
+   "gloss": "a shade of blue tinged with purple"
+  },
+  {
+   "answer": "Greenish blue",
+   "aliases": [
+    "aqua",
+    "aquamarine",
+    "turquoise",
+    "cobalt blue",
+    "peacock blue"
+   ],
+   "gloss": "a shade of blue tinged with green"
+  },
+  {
+   "answer": "Dark blue",
+   "aliases": [
+    "navy",
+    "navy blue"
+   ],
+   "gloss": "a dark shade of blue"
+  },
+  {
+   "answer": "Prussian blue",
+   "aliases": [],
+   "gloss": "a dark greenish-blue color"
+  },
+  {
+   "answer": "Steel blue",
+   "aliases": [],
+   "gloss": "a greyish blue color"
+  },
+  {
+   "answer": "Powder blue",
+   "aliases": [],
+   "gloss": "a pale blue color with grey in it"
+  },
+  {
+   "answer": "Azure",
+   "aliases": [
+    "cerulean",
+    "sapphire",
+    "lazuline",
+    "sky-blue"
+   ],
+   "gloss": "a light shade of blue"
+  },
+  {
+   "answer": "Green",
+   "aliases": [
+    "greenness",
+    "viridity"
+   ],
+   "gloss": "green color or pigment; resembling the color of growing grass"
+  },
+  {
+   "answer": "Jade green",
+   "aliases": [
+    "jade"
+   ],
+   "gloss": "a light green color varying from bluish green to yellowish green"
+  },
+  {
+   "answer": "Bluish green",
+   "aliases": [
+    "blue green",
+    "teal"
+   ],
+   "gloss": "a blue-green color or pigment; \"they painted it a light shade of bluish green\""
+  },
+  {
+   "answer": "Cyan",
+   "aliases": [],
+   "gloss": "a primary subtractive color for light; has a blue-green color"
+  },
+  {
+   "answer": "Yellow green",
+   "aliases": [
+    "yellowish green",
+    "chartreuse",
+    "Paris green",
+    "pea green"
+   ],
+   "gloss": "a shade of green tinged with yellow"
+  },
+  {
+   "answer": "Olive green",
+   "aliases": [
+    "olive-green"
+   ],
+   "gloss": "a color that is lighter and greener than olive"
+  },
+  {
+   "answer": "Emerald",
+   "aliases": [],
+   "gloss": "the green color of an emerald"
+  },
+  {
+   "answer": "Chrome green",
+   "aliases": [],
+   "gloss": "a brilliant green color"
+  },
+  {
+   "answer": "Bottle green",
+   "aliases": [],
+   "gloss": "dark to moderate or greyish green"
+  },
+  {
+   "answer": "Sage green",
+   "aliases": [],
+   "gloss": "the color of sage leaves"
+  },
+  {
+   "answer": "Sea green",
+   "aliases": [],
+   "gloss": "the property of a moderate green color resembling the waters of the sea"
+  },
+  {
+   "answer": "Greenishness",
+   "aliases": [],
+   "gloss": "the property of being somewhat green"
+  },
+  {
+   "answer": "Blond",
+   "aliases": [
+    "blonde"
+   ],
+   "gloss": "a light grayish yellow to near white"
+  },
+  {
+   "answer": "Yellow",
+   "aliases": [
+    "yellowness"
+   ],
+   "gloss": "yellow color or pigment; the chromatic color resembling the hue of sunflowers or ripe lemons"
+  },
+  {
+   "answer": "Greenish yellow",
+   "aliases": [],
+   "gloss": "a shade of yellow tinged with green"
+  },
+  {
+   "answer": "Pale yellow",
+   "aliases": [
+    "straw",
+    "wheat"
+   ],
+   "gloss": "a variable yellow tint; dull yellow, often diluted with white"
+  },
+  {
+   "answer": "Orange yellow",
+   "aliases": [
+    "saffron"
+   ],
+   "gloss": "a shade of yellow tinged with orange"
+  },
+  {
+   "answer": "Ocher",
+   "aliases": [
+    "ochre"
+   ],
+   "gloss": "a moderate yellow-orange to orange color"
+  },
+  {
+   "answer": "Old gold",
+   "aliases": [],
+   "gloss": "a dark yellow"
+  },
+  {
+   "answer": "Gamboge",
+   "aliases": [
+    "lemon",
+    "lemon yellow",
+    "maize"
+   ],
+   "gloss": "a strong yellow color"
+  },
+  {
+   "answer": "Brownish yellow",
+   "aliases": [],
+   "gloss": "a yellow color of low lightness with a brownish tinge"
+  },
+  {
+   "answer": "Amber",
+   "aliases": [
+    "gold"
+   ],
+   "gloss": "a deep yellow color; \"an amber light illuminated the room\"; \"he admired the gold of her hair\""
+  },
+  {
+   "answer": "Canary yellow",
+   "aliases": [
+    "canary"
+   ],
+   "gloss": "a moderate yellow with a greenish tinge"
+  },
+  {
+   "answer": "Salmon",
+   "aliases": [],
+   "gloss": "a pale pinkish orange color"
+  },
+  {
+   "answer": "Orange",
+   "aliases": [
+    "orangeness"
+   ],
+   "gloss": "orange color or pigment; any of a range of colors between red and yellow"
+  },
+  {
+   "answer": "Reddish orange",
+   "aliases": [],
+   "gloss": "an orange color closer to red than to yellow"
+  },
+  {
+   "answer": "Tangerine",
+   "aliases": [],
+   "gloss": "a reddish to vivid orange color"
+  },
+  {
+   "answer": "Red",
+   "aliases": [
+    "redness"
+   ],
+   "gloss": "red color or pigment; the chromatic color resembling the hue of blood"
+  },
+  {
+   "answer": "Scarlet",
+   "aliases": [
+    "vermilion",
+    "orange red"
+   ],
+   "gloss": "a variable color that is vivid red but sometimes with an orange tinge"
+  },
+  {
+   "answer": "Cerise",
+   "aliases": [
+    "cherry",
+    "cherry red"
+   ],
+   "gloss": "a red the color of ripe cherries"
+  },
+  {
+   "answer": "Purplish red",
+   "aliases": [
+    "purplish-red"
+   ],
+   "gloss": "a red with a tinge of purple"
+  },
+  {
+   "answer": "Maroon",
+   "aliases": [],
+   "gloss": "a dark purplish-red to dark brownish-red color"
+  },
+  {
+   "answer": "Fuschia",
+   "aliases": [],
+   "gloss": "a dark purplish-red color"
+  },
+  {
+   "answer": "Magenta",
+   "aliases": [],
+   "gloss": "a primary subtractive color for light; a dark purple-red color; the dye for magenta was discovered in 1859, the year of "
+  },
+  {
+   "answer": "Dark red",
+   "aliases": [],
+   "gloss": "a red color that reflects little light"
+  },
+  {
+   "answer": "Wine",
+   "aliases": [
+    "wine-colored",
+    "wine-coloured"
+   ],
+   "gloss": "a red as dark as red wine"
+  },
+  {
+   "answer": "Oxblood red",
+   "aliases": [],
+   "gloss": "a dark brownish-red color"
+  },
+  {
+   "answer": "Claret",
+   "aliases": [],
+   "gloss": "a dark purplish-red color"
+  },
+  {
+   "answer": "Burgundy",
+   "aliases": [],
+   "gloss": "a dark purplish-red to blackish-red color"
+  },
+  {
+   "answer": "Crimson",
+   "aliases": [
+    "ruby",
+    "deep red"
+   ],
+   "gloss": "a deep and vivid red color"
+  },
+  {
+   "answer": "Cardinal",
+   "aliases": [
+    "carmine"
+   ],
+   "gloss": "a variable color averaging a vivid red"
+  },
+  {
+   "answer": "Turkey red",
+   "aliases": [
+    "alizarine red"
+   ],
+   "gloss": "a bright orange-red color produced in cotton cloth with alizarine dye"
+  },
+  {
+   "answer": "Chrome red",
+   "aliases": [],
+   "gloss": "a red pigment used in paints; basic lead chromate"
+  },
+  {
+   "answer": "Sanguine",
+   "aliases": [],
+   "gloss": "a blood-red color"
+  },
+  {
+   "answer": "Gray",
+   "aliases": [
+    "grayness",
+    "grey",
+    "greyness"
+   ],
+   "gloss": "a neutral achromatic color midway between white and black"
+  },
+  {
+   "answer": "Iron blue",
+   "aliases": [
+    "steel grey",
+    "steel gray",
+    "Davy's grey",
+    "Davy's gray"
+   ],
+   "gloss": "slightly purplish or bluish dark grey"
+  },
+  {
+   "answer": "Tattletale grey",
+   "aliases": [
+    "tattletale gray"
+   ],
+   "gloss": "a greyish white"
+  },
+  {
+   "answer": "Iron-grey",
+   "aliases": [
+    "iron-gray"
+   ],
+   "gloss": "the color of freshly broken cast iron"
+  },
+  {
+   "answer": "Dapple-grey",
+   "aliases": [
+    "dapple-gray",
+    "dappled-grey",
+    "dappled-gray"
+   ],
+   "gloss": "grey with a mottled pattern of darker grey markings"
+  },
+  {
+   "answer": "Charcoal",
+   "aliases": [
+    "charcoal grey",
+    "charcoal gray",
+    "oxford grey",
+    "oxford gray"
+   ],
+   "gloss": "a very dark grey color"
+  },
+  {
+   "answer": "Ash grey",
+   "aliases": [
+    "ash gray",
+    "silver",
+    "silver grey",
+    "silver gray"
+   ],
+   "gloss": "a light shade of grey"
+  },
+  {
+   "answer": "White",
+   "aliases": [
+    "whiteness"
+   ],
+   "gloss": "the quality or state of the achromatic color of greatest lightness (bearing the least resemblance to black)"
+  },
+  {
+   "answer": "Frostiness",
+   "aliases": [
+    "hoariness"
+   ],
+   "gloss": "a silvery-white color"
+  },
+  {
+   "answer": "Chalk",
+   "aliases": [],
+   "gloss": "a pure flat white with little reflectance"
+  },
+  {
+   "answer": "Bone",
+   "aliases": [
+    "ivory",
+    "pearl",
+    "off-white"
+   ],
+   "gloss": "a shade of white the color of bleached bones"
+  },
+  {
+   "answer": "Bleach",
+   "aliases": [],
+   "gloss": "the whiteness that results from removing the color from something; \"a complete bleach usually requires several applicati"
+  },
+  {
+   "answer": "Alabaster",
+   "aliases": [],
+   "gloss": "a very light white"
+  },
+  {
+   "answer": "Black",
+   "aliases": [
+    "blackness",
+    "inkiness"
+   ],
+   "gloss": "the quality or state of the achromatic color of least lightness (bearing the least resemblance to white)"
+  },
+  {
+   "answer": "Coal black",
+   "aliases": [
+    "ebony",
+    "jet black",
+    "pitch black",
+    "sable",
+    "soot black"
+   ],
+   "gloss": "a very dark black"
+  }
+ ]
+}

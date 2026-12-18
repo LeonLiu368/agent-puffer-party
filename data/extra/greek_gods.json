@@ -1,0 +1,517 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "Greek deity",
+   ""
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Zeus",
+   "aliases": [],
+   "gloss": "(Greek mythology) the supreme god of ancient Greek mythology; son of Rhea and Cronus whom he dethroned; husband and brot"
+  },
+  {
+   "answer": "Zephyr",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Greek god of the west wind"
+  },
+  {
+   "answer": "Tyche",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of fortune; identified with Roman Fortuna"
+  },
+  {
+   "answer": "Triton",
+   "aliases": [],
+   "gloss": "(Greek mythology) a sea god; son of Poseidon"
+  },
+  {
+   "answer": "Titaness",
+   "aliases": [],
+   "gloss": "(Greek mythology) any of the primordial giant goddesses who were offspring of Uranus (heaven) and Gaea (earth) in ancien"
+  },
+  {
+   "answer": "Tethys",
+   "aliases": [],
+   "gloss": "(Greek mythology) a Titaness and sea goddess; wife of Oceanus"
+  },
+  {
+   "answer": "Phoebe",
+   "aliases": [],
+   "gloss": "(Greek mythology) a Titaness who became identified with Artemis as goddess of the Moon"
+  },
+  {
+   "answer": "Mnemosyne",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Titaness who was goddess of memory; mother of the Muses"
+  },
+  {
+   "answer": "Themis",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Titaness who was goddess of justice in ancient mythology"
+  },
+  {
+   "answer": "Rhea",
+   "aliases": [],
+   "gloss": "fertility goddess in ancient Greek mythology; wife of Cronus and mother of Zeus; identified with Roman Ops and Cybele of"
+  },
+  {
+   "answer": "Agdistis",
+   "aliases": [],
+   "gloss": "Asiatic epithet for Rhea or Cybele"
+  },
+  {
+   "answer": "Thea",
+   "aliases": [
+    "Theia"
+   ],
+   "gloss": "(Greek mythology) the Titaness who was mother of Helios and Selene and Eos in ancient mythology"
+  },
+  {
+   "answer": "Titan",
+   "aliases": [],
+   "gloss": "(Greek mythology) any of the primordial giant gods who ruled the Earth until overthrown by Zeus; the Titans were offspri"
+  },
+  {
+   "answer": "Prometheus",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Titan who stole fire from Olympus and gave it to mankind; Zeus punished him by chaining him to a r"
+  },
+  {
+   "answer": "Epimetheus",
+   "aliases": [],
+   "gloss": "(Greek mythology) brother of Prometheus; despite Prometheus's warning against gifts from Zeus he accepted Pandora as his"
+  },
+  {
+   "answer": "Atlas",
+   "aliases": [],
+   "gloss": "(Greek mythology) a Titan who was forced by Zeus to bear the sky on his shoulders"
+  },
+  {
+   "answer": "Iapetus",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Titan who was father of Atlas and Epimetheus and Prometheus in ancient mythology"
+  },
+  {
+   "answer": "Crius",
+   "aliases": [],
+   "gloss": "(Greek mythology) one of the Titans"
+  },
+  {
+   "answer": "Cocus",
+   "aliases": [],
+   "gloss": "(Greek mythology) one of the Titans"
+  },
+  {
+   "answer": "Oceanus",
+   "aliases": [],
+   "gloss": "(Greek mythology) god of the stream that flowed around the earth in ancient mythology"
+  },
+  {
+   "answer": "Hyperion",
+   "aliases": [],
+   "gloss": "(Greek mythology) a Titan who was the son of Gaea and Uranus and the father of Helios and Selene and Eos in ancient myth"
+  },
+  {
+   "answer": "Cronus",
+   "aliases": [],
+   "gloss": "(Greek mythology) the supreme god until Zeus dethroned him; son of Uranus and Gaea in ancient Greek mythology; identifie"
+  },
+  {
+   "answer": "Eos",
+   "aliases": [],
+   "gloss": "(Greek mythology) the winged goddess of the dawn in ancient mythology; daughter of Hyperion; identified with Roman Auror"
+  },
+  {
+   "answer": "Selene",
+   "aliases": [],
+   "gloss": "(Greek mythology) goddess of the Moon in ancient mythology; identified with Roman Luna"
+  },
+  {
+   "answer": "Rhadamanthus",
+   "aliases": [],
+   "gloss": "(Greek mythology) a judge of the dead in the underworld"
+  },
+  {
+   "answer": "Pythia",
+   "aliases": [
+    "Pythoness"
+   ],
+   "gloss": "(Greek mythology) the priestess of Apollo at Delphi who transmitted the oracles"
+  },
+  {
+   "answer": "Hades",
+   "aliases": [
+    "Aides",
+    "Aidoneus"
+   ],
+   "gloss": "(Greek mythology) the god of the underworld in ancient mythology; brother of Zeus and husband of Persephone"
+  },
+  {
+   "answer": "Phaethon",
+   "aliases": [],
+   "gloss": "(Greek mythology) son of Helios; killed when trying to drive his father's chariot and came too close to earth"
+  },
+  {
+   "answer": "Persephone",
+   "aliases": [
+    "Despoina",
+    "Kore",
+    "Cora"
+   ],
+   "gloss": "(Greek mythology) daughter of Zeus and Demeter; made queen of the underworld by Pluto in ancient mythology; identified w"
+  },
+  {
+   "answer": "Proteus",
+   "aliases": [],
+   "gloss": "(Greek mythology) a prophetic god who served Poseidon; was capable of changing his shape at will"
+  },
+  {
+   "answer": "Poseidon",
+   "aliases": [],
+   "gloss": "(Greek mythology) the god of the sea and earthquakes in ancient mythology; brother of Zeus and Hades and Hera; identifie"
+  },
+  {
+   "answer": "Pontus",
+   "aliases": [
+    "Pontos"
+   ],
+   "gloss": "(Greek mythology) ancient personification of the sea; father of Nereus"
+  },
+  {
+   "answer": "Pasiphae",
+   "aliases": [],
+   "gloss": "(Greek mythology) daughter of Helios and mother of Ariadne"
+  },
+  {
+   "answer": "Pan",
+   "aliases": [
+    "goat god"
+   ],
+   "gloss": "(Greek mythology) god of fields and woods and shepherds and flocks; represented as a man with goat's legs and horns and "
+  },
+  {
+   "answer": "Ouranos",
+   "aliases": [
+    "Uranus"
+   ],
+   "gloss": "(Greek mythology) god of the heavens; son and husband of Gaea and father of the Titans in ancient mythology"
+  },
+  {
+   "answer": "Nike",
+   "aliases": [],
+   "gloss": "(Greek mythology) winged goddess of victory; identified with Roman Victoria"
+  },
+  {
+   "answer": "Nereus",
+   "aliases": [],
+   "gloss": "(Greek mythology) a sea god son of Pontus and Gaea; lived in the depths of the sea with his wife Doris and their daughte"
+  },
+  {
+   "answer": "Nemesis",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of divine retribution and vengeance"
+  },
+  {
+   "answer": "Muse",
+   "aliases": [],
+   "gloss": "in ancient Greek mythology any of 9 daughters of Zeus and Mnemosyne; protector of an art or science"
+  },
+  {
+   "answer": "Urania",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of astronomy"
+  },
+  {
+   "answer": "Thalia",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of comedy and pastoral poetry"
+  },
+  {
+   "answer": "Terpsichore",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of the dance and of choral song"
+  },
+  {
+   "answer": "Polyhymnia",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of singing and mime and sacred dance"
+  },
+  {
+   "answer": "Melpomene",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of tragedy"
+  },
+  {
+   "answer": "Euterpe",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of music (or the flute)"
+  },
+  {
+   "answer": "Erato",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of lyric and love poetry"
+  },
+  {
+   "answer": "Clio",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of history"
+  },
+  {
+   "answer": "Calliope",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Muse of epic poetry"
+  },
+  {
+   "answer": "Momus",
+   "aliases": [
+    "Momos"
+   ],
+   "gloss": "god of blame and mockery"
+  },
+  {
+   "answer": "Atropos",
+   "aliases": [],
+   "gloss": "the Greek goddess of fate who cuts the thread of life"
+  },
+  {
+   "answer": "Lachesis",
+   "aliases": [],
+   "gloss": "the Greek goddess of fate who determines the length of the thread of life"
+  },
+  {
+   "answer": "Clotho",
+   "aliases": [
+    "Klotho"
+   ],
+   "gloss": "the Greek goddess of fate who spins the thread of life"
+  },
+  {
+   "answer": "Moirai",
+   "aliases": [
+    "Moirae"
+   ],
+   "gloss": "any of the three Greek goddesses of fate or destiny; identified with the Roman Parcae and similar to the Norse Norns"
+  },
+  {
+   "answer": "Ariadne",
+   "aliases": [],
+   "gloss": "beautiful daughter of Minos and Pasiphae; she fell in love with Theseus and gave him the thread with which he found his "
+  },
+  {
+   "answer": "Minos",
+   "aliases": [],
+   "gloss": "son of Zeus and Europa; king of ancient Crete; ordered Daedalus to build the labyrinth; after death Minos became a judge"
+  },
+  {
+   "answer": "Hymen",
+   "aliases": [],
+   "gloss": "(Greek mythology) the god of marriage"
+  },
+  {
+   "answer": "Hestia",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of the hearth and its fire in ancient mythology; identified with Roman Vesta"
+  },
+  {
+   "answer": "Hera",
+   "aliases": [
+    "Here"
+   ],
+   "gloss": "queen of the Olympian gods in ancient Greek mythology; sister and wife of Zeus remembered for her jealously of the many "
+  },
+  {
+   "answer": "Panacea",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of healing; daughter of Aesculapius and sister of Hygeia"
+  },
+  {
+   "answer": "Hygeia",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of health; daughter of Aesculapius and sister of Panacea"
+  },
+  {
+   "answer": "Hermaphroditus",
+   "aliases": [],
+   "gloss": "(Greek mythology) son of Hermes and Aphrodite who merged with the nymph Salmacis to form one body"
+  },
+  {
+   "answer": "Hermes",
+   "aliases": [],
+   "gloss": "(Greek mythology) messenger and herald of the gods; god of commerce and cunning and invention and theft; identified with"
+  },
+  {
+   "answer": "Hephaestus",
+   "aliases": [
+    "Hephaistos"
+   ],
+   "gloss": "(Greek mythology) the lame god of fire and metalworking in ancient mythology; identified with Roman Vulcan"
+  },
+  {
+   "answer": "Hecate",
+   "aliases": [],
+   "gloss": "(Greek mythology) Greek goddess of fertility who later became associated with Persephone as goddess of the underworld an"
+  },
+  {
+   "answer": "Helios",
+   "aliases": [],
+   "gloss": "(Greek mythology) ancient god of the sun; drove his chariot across the sky each day; identified with Roman Sol"
+  },
+  {
+   "answer": "Hebe",
+   "aliases": [],
+   "gloss": "(Greek mythology) the goddess of youth and spring; wife of Hercules; daughter of Zeus and Hera; cupbearer to the Olympia"
+  },
+  {
+   "answer": "Gaea",
+   "aliases": [
+    "Gaia",
+    "Ge"
+   ],
+   "gloss": "(Greek mythology) goddess of the earth and mother of Cronus and the Titans in ancient mythology"
+  },
+  {
+   "answer": "Eros",
+   "aliases": [],
+   "gloss": "(Greek mythology) god of love; son of Aphrodite; identified with Roman Cupid"
+  },
+  {
+   "answer": "Erebus",
+   "aliases": [],
+   "gloss": "(Greek mythology) Greek god of darkness who dwelt in the underworld; son of Chaos; brother of Nox; father of Aether and "
+  },
+  {
+   "answer": "Doris",
+   "aliases": [],
+   "gloss": "(Greek mythology) wife of Nereus and mother of the Nereids"
+  },
+  {
+   "answer": "Dionysus",
+   "aliases": [],
+   "gloss": "(Greek mythology) god of wine and fertility and drama; the Greek name of Bacchus"
+  },
+  {
+   "answer": "Demeter",
+   "aliases": [],
+   "gloss": "(Greek mythology) goddess of fertility and protector of marriage in ancient mythology; counterpart of Roman Ceres"
+  },
+  {
+   "answer": "Chaos",
+   "aliases": [],
+   "gloss": "(Greek mythology) the most ancient of gods; the personification of the infinity of space preceding creation of the unive"
+  },
+  {
+   "answer": "Athena",
+   "aliases": [
+    "Athene",
+    "Pallas",
+    "Pallas Athena",
+    "Pallas Athene"
+   ],
+   "gloss": "(Greek mythology) goddess of wisdom and useful arts and prudent warfare; guardian of Athens; identified with Roman Miner"
+  },
+  {
+   "answer": "Ate",
+   "aliases": [],
+   "gloss": "goddess of criminal rashness and its punishment"
+  },
+  {
+   "answer": "Boreas",
+   "aliases": [],
+   "gloss": "(Greek mythology) the god who personified the north wind; \"Boreas was pictured as bearded and powerful and winged and dr"
+  },
+  {
+   "answer": "Artemis",
+   "aliases": [
+    "Cynthia"
+   ],
+   "gloss": "(Greek mythology) the virgin goddess of the hunt and the Moon; daughter of Leto and twin sister of Apollo; identified wi"
+  },
+  {
+   "answer": "Nyx",
+   "aliases": [],
+   "gloss": "(Greek mythology) Greek goddess of the night; daughter of Chaos; counterpart of Roman Nox"
+  },
+  {
+   "answer": "Thanatos",
+   "aliases": [],
+   "gloss": "(Greek mythology) the Greek personification of death; son of Nyx"
+  },
+  {
+   "answer": "Eris",
+   "aliases": [],
+   "gloss": "(Greek mythology) goddess of discord; sister of Ares"
+  },
+  {
+   "answer": "Ares",
+   "aliases": [],
+   "gloss": "(Greek mythology) Greek god of war; son of Zeus and Hera; identified with Roman Mars"
+  },
+  {
+   "answer": "Aphrodite",
+   "aliases": [
+    "Cytherea"
+   ],
+   "gloss": "goddess of love and beauty and daughter of Zeus in ancient mythology; identified with Roman Venus"
+  },
+  {
+   "answer": "Apollo",
+   "aliases": [
+    "Phoebus",
+    "Phoebus Apollo"
+   ],
+   "gloss": "(Greek mythology) Greek god of light; god of prophecy and poetry and music and healing; son of Zeus and Leto; twin broth"
+  },
+  {
+   "answer": "Pythius",
+   "aliases": [],
+   "gloss": "epithet for Apollo; from the dragon Python which he killed"
+  },
+  {
+   "answer": "Aether",
+   "aliases": [],
+   "gloss": "personification of the sky or upper air breathed by the Olympians; son of Erebus and night or of Chaos and darkness"
+  },
+  {
+   "answer": "Aeolus",
+   "aliases": [],
+   "gloss": "god of the winds in ancient mythology"
+  },
+  {
+   "answer": "Olympian",
+   "aliases": [
+    "Olympic god"
+   ],
+   "gloss": "a classical Greek god after the overthrow of the Titans"
+  },
+  {
+   "answer": "Silenus",
+   "aliases": [],
+   "gloss": "any of the minor woodland deities who were companions of Dionysus (similar to the satyrs)"
+  },
+  {
+   "answer": "Satyr",
+   "aliases": [
+    "forest god"
+   ],
+   "gloss": "one of a class of woodland deities; attendant on Bacchus; identified with Roman fauns"
+  },
+  {
+   "answer": "Grace",
+   "aliases": [],
+   "gloss": "(Greek mythology) one of three sisters who were the givers of beauty and charm; a favorite subject for sculptors"
+  },
+  {
+   "answer": "Euphrosyne",
+   "aliases": [],
+   "gloss": "(Greek mythology) one of the three Graces"
+  },
+  {
+   "answer": "Aglaia",
+   "aliases": [],
+   "gloss": "(Greek mythology) one of the three Graces"
+  }
+ ]
+}

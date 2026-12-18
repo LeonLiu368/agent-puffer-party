@@ -40,8 +40,10 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 
 | Path | What it does |
 | --- | --- |
-| `data/categories.txt` | 30 starter categories, hand-written: `Answer\|alias\|alias` |
-| `tools/build_tiers.py` | ranks answers with `wordfreq`, cuts them into the 6 tiers → `data/categories.json` |
+| `data/categories.txt` | 30 categories, hand-written seed answers: `Answer\|alias\|alias`, plus hand-set tiers |
+| `tools/wordnet_answers.py` | grows open categories from WordNet → `data/extra/<category>.json` |
+| `tools/rate_familiarity.py` | an LLM rates how many of 100 adults would name each answer → `data/ratings.json` |
+| `tools/build_tiers.py` | merges seed + extra answers, sets the 6 tiers → `data/categories.json` |
 | `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter fuzzy match |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
@@ -82,11 +84,57 @@ First measurement (Dec 2026, 68 calls): Claude Haiku 5.5 ≈ 341 ms + 7.8 ms/tok
 Related work: [Real-Time Reasoning Gym](https://arxiv.org/abs/2511.04898) also
 turns output tokens into time, and reports results at several time pressures.
 
+## Answer bank
+
+| | Count |
+| --- | --- |
+| Categories | 30 (5 closed lists, 25 open) |
+| Answers | 6,485 (2,110 hand-written + 4,375 from WordNet) |
+
+How it is built:
+
+1. **Seed**: `data/categories.txt`, written by hand. Seed answers are always kept.
+2. **Grow**: `tools/wordnet_answers.py` takes every noun under a category's WordNet sense
+   (e.g. everything under *mammal*), minus noisy branches (teeth under *bone*). Closed
+   categories (countries, US states, elements, Shakespeare, European capitals) are not grown.
+3. **Rate**: `tools/rate_familiarity.py` asks a rater model, *not one of the benchmarked
+   players* (default `anthropic/claude-haiku-5.5`): "of 100 adults with one minute, how many
+   would name this?" It also flags grown answers a fair judge would reject (generic words like
+   "contact sport"); those are dropped. Full bank: ~$0.15.
+4. **Tier** (`build_tiers.py`), fixed cut points so list length does not matter:
+
+| Tier | Rated n of 100 | Example (mammals) |
+| --- | --- | --- |
+| plankton | 40+ | Dog 95, Lion 80 |
+| schooler | 15–39 | Gibbon 30, Otter 20 |
+| rare | 3–14 | Pika 5 |
+| deep cut | 0–2 | Kinkajou 2, Okapi 1 |
+| too clever / krillion | set by hand | Platypus / Solenodon |
+
+Without `data/ratings.json`, tiers fall back to `wordfreq`, which is weak on names made of
+common words ("Hand cheese" scores above "Cheddar"). Rebuild:
+
+```bash
+npm pack wordnet-db && tar xzf wordnet-db-*.tgz     # WordNet 3.0 files
+python tools/wordnet_answers.py package/dict
+python tools/build_tiers.py
+OPENROUTER_API_KEY=... python tools/rate_familiarity.py   # only rates new answers
+python tools/build_tiers.py
+```
+
+WordNet 3.0 © 2006 Princeton University, used under the
+[WordNet license](https://wordnet.princeton.edu/license-and-commercial-use).
+
+In today's test games, 214 fair-looking answers were rejected by the old 2,110-answer bank;
+103 of them (48%) now count.
+
 ## Known limits (phase 1)
 
-- Answer lists are hand-written seed data, not Krillion's lists. Open categories are partial,
-  so an agent can give a fair answer that is rejected. Every rejected answer is logged.
-- Rarity uses word frequency of the main name. This is rough for words with other meanings.
+- Answer lists are not Krillion's lists. Open categories are still partial (very niche or
+  recent terms such as "Odissi" or "Grandidierite" are missing), so an agent can give a fair
+  answer that is rejected. Every rejected answer is logged.
+- Rarity is one LLM's estimate (see "Answer bank"). Krillion uses word counts for some prompts
+  and LLM help plus a manual pass for others.
 - Under the official rules, a player who always answers in under 8 s only pops when out of
   answers, and the meter refills hearts. Games between fast players may never end.
 

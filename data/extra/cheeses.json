@@ -1,0 +1,222 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "cheese",
+   "pressed curd"
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Velveeta",
+   "aliases": [],
+   "gloss": "trademark: soft processed American cheese"
+  },
+  {
+   "answer": "Swiss cheese",
+   "aliases": [],
+   "gloss": "hard pale yellow cheese with many holes from Switzerland"
+  },
+  {
+   "answer": "Sapsago",
+   "aliases": [],
+   "gloss": "a hard green Swiss cheese made with skim-milk curd and flavored with clover"
+  },
+  {
+   "answer": "Gruyere",
+   "aliases": [],
+   "gloss": "Swiss cheese with small holes"
+  },
+  {
+   "answer": "Emmenthal",
+   "aliases": [
+    "Emmental",
+    "Emmenthaler",
+    "Emmentaler"
+   ],
+   "gloss": "Swiss cheese with large holes"
+  },
+  {
+   "answer": "String cheese",
+   "aliases": [],
+   "gloss": "cheese formed in long strings twisted together"
+  },
+  {
+   "answer": "Ricotta",
+   "aliases": [],
+   "gloss": "soft Italian cheese like cottage cheese"
+  },
+  {
+   "answer": "Quark cheese",
+   "aliases": [
+    "quark"
+   ],
+   "gloss": "fresh unripened cheese of a smooth texture made from pasteurized milk, a starter, and rennet"
+  },
+  {
+   "answer": "Parmesan",
+   "aliases": [],
+   "gloss": "hard dry sharp-flavored Italian cheese; often grated"
+  },
+  {
+   "answer": "Muenster",
+   "aliases": [],
+   "gloss": "semisoft pale-yellow cheese"
+  },
+  {
+   "answer": "Mozzarella",
+   "aliases": [],
+   "gloss": "mild white Italian cheese"
+  },
+  {
+   "answer": "Limburger",
+   "aliases": [],
+   "gloss": "a soft white cheese with a very strong pungent odor and flavor"
+  },
+  {
+   "answer": "Liederkranz",
+   "aliases": [],
+   "gloss": "a soft cheese with a strong odor and flavor"
+  },
+  {
+   "answer": "Hand cheese",
+   "aliases": [],
+   "gloss": "any cheese originally molded by hand"
+  },
+  {
+   "answer": "Grated cheese",
+   "aliases": [],
+   "gloss": "hard or semihard cheese grated"
+  },
+  {
+   "answer": "Gouda",
+   "aliases": [
+    "Gouda cheese"
+   ],
+   "gloss": "mild cream-colored Dutch cheese shaped in balls"
+  },
+  {
+   "answer": "Goat cheese",
+   "aliases": [
+    "chevre"
+   ],
+   "gloss": "made from goats' milk"
+  },
+  {
+   "answer": "Edam",
+   "aliases": [],
+   "gloss": "mild yellow Dutch cheese made in balls encased in a red covering"
+  },
+  {
+   "answer": "Double Gloucester",
+   "aliases": [],
+   "gloss": "a smooth firm mild orange-red cheese"
+  },
+  {
+   "answer": "Cheshire cheese",
+   "aliases": [],
+   "gloss": "a mild yellow English cheese with a crumbly texture"
+  },
+  {
+   "answer": "Cheddar",
+   "aliases": [
+    "cheddar cheese",
+    "Armerican cheddar",
+    "American cheese"
+   ],
+   "gloss": "hard smooth-textured cheese; originally made in Cheddar in southwestern England"
+  },
+  {
+   "answer": "Rat cheese",
+   "aliases": [
+    "store cheese"
+   ],
+   "gloss": "informal names for American cheddar"
+  },
+  {
+   "answer": "Camembert",
+   "aliases": [],
+   "gloss": "rich soft creamy French cheese"
+  },
+  {
+   "answer": "Brick cheese",
+   "aliases": [],
+   "gloss": "semisoft sweet American cheese from whole milk in a brick form"
+  },
+  {
+   "answer": "Brie",
+   "aliases": [],
+   "gloss": "soft creamy white cheese; milder than Camembert"
+  },
+  {
+   "answer": "Bleu",
+   "aliases": [
+    "blue cheese"
+   ],
+   "gloss": "cheese containing a blue mold"
+  },
+  {
+   "answer": "Bavarian blue",
+   "aliases": [],
+   "gloss": "blue cheese of Bavaria"
+  },
+  {
+   "answer": "Danish blue",
+   "aliases": [],
+   "gloss": "blue cheese of Denmark"
+  },
+  {
+   "answer": "Gorgonzola",
+   "aliases": [],
+   "gloss": "Italian blue cheese"
+  },
+  {
+   "answer": "Roquefort",
+   "aliases": [],
+   "gloss": "French blue cheese"
+  },
+  {
+   "answer": "Stilton",
+   "aliases": [],
+   "gloss": "English blue cheese"
+  },
+  {
+   "answer": "Process cheese",
+   "aliases": [
+    "processed cheese"
+   ],
+   "gloss": "made by blending several lots of cheese"
+  },
+  {
+   "answer": "Cottage cheese",
+   "aliases": [
+    "pot cheese",
+    "farm cheese",
+    "farmer's cheese"
+   ],
+   "gloss": "mild white cheese made from curds of soured skim milk"
+  },
+  {
+   "answer": "Triple cream",
+   "aliases": [
+    "triple creme"
+   ],
+   "gloss": "fresh soft French cheese containing at least 72% fat"
+  },
+  {
+   "answer": "Cream cheese",
+   "aliases": [],
+   "gloss": "soft unripened cheese made of sweet milk and cream"
+  },
+  {
+   "answer": "Mascarpone",
+   "aliases": [],
+   "gloss": "soft mild Italian cream cheese"
+  },
+  {
+   "answer": "Double cream",
+   "aliases": [],
+   "gloss": "fresh soft French cheese containing at least 60% fat"
+  }
+ ]
+}

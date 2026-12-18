@@ -28,6 +28,7 @@ class Category:
     tiers: dict[str, str] = field(default_factory=dict)
     too_clever: list[str] = field(default_factory=list)
     krillion: str | None = None
+    overrides: dict[str, str] = field(default_factory=dict)   # hand-set tiers (word-frequency mistakes)
     _validator: Validator | None = field(default=None, repr=False, compare=False)
 
     @property
@@ -76,6 +77,12 @@ def parse_txt(text: str) -> list[Category]:
                     cur.too_clever = [x.strip() for x in v.split(";") if x.strip()]
                 elif k == "krillion":
                     cur.krillion = v.strip()
+                elif k == "tiers":              # tiers=Georgia:schooler;Chad:rare
+                    for pair in v.split(";"):
+                        name, _, t = pair.rpartition(":")
+                        if t.strip() not in TIERS:
+                            raise ValueError(f"{cur.id}: unknown tier {t!r}")
+                        cur.overrides[name.strip()] = t.strip()
             cats.append(cur)
             continue
         if cur is None:
@@ -89,7 +96,7 @@ def parse_txt(text: str) -> list[Category]:
                 raise ValueError(f"{cur.id}: duplicate answer {names[0]!r}")
             cur.answers[names[0]] = names[1:]
     for c in cats:
-        for name in [*c.too_clever, *([c.krillion] if c.krillion else [])]:
+        for name in [*c.too_clever, *([c.krillion] if c.krillion else []), *c.overrides]:
             if name not in c.answers:
                 raise ValueError(f"{c.id}: manual tier answer {name!r} is not in the list")
     return cats
@@ -114,7 +121,52 @@ def assign_tiers(cat: Category, familiarity: Callable[[str, list[str]], float]) 
         start += share
     for a in rest:              # rounding leftovers go to the rarest tier
         tiers.setdefault(a, "deepcut")
-    cat.tiers = tiers
+    cat.tiers = {**tiers, **cat.overrides}
+
+
+# Tiers by share of total familiarity (word frequency), most familiar first. A long
+# tail of obscure answers barely moves the famous ones, unlike count cuts.
+MASS_CUTS: list[tuple[str, float]] = [
+    ("plankton", 0.50),
+    ("schooler", 0.80),
+    ("rare", 0.95),
+    ("deepcut", 1.00),
+]
+MASS_POWER = 0.5    # < 1 flattens the head so plankton is not just 3 answers
+
+
+def assign_tiers_by_mass(cat: Category, views: dict[str, float],
+                         cuts: list[tuple[str, float]] = MASS_CUTS, power: float = MASS_POWER) -> None:
+    """Sort by views; an answer's tier is set by the share of all views above it."""
+    manual = {a: "tooclever" for a in cat.too_clever}
+    if cat.krillion:
+        manual[cat.krillion] = "krillion"
+    order = {a: i for i, a in enumerate(cat.answers)}
+    rest = sorted((a for a in cat.answers if a not in manual),
+                  key=lambda a: (-views.get(a, 0.0), order[a]))
+    w = {a: max(views.get(a, 0.0), 0.0) ** power for a in rest}
+    total = sum(w.values()) or 1.0
+    tiers: dict[str, str] = dict(manual)
+    seen = 0.0
+    for a in rest:
+        share = seen / total                    # attention held by answers more familiar than a
+        tiers[a] = next((name for name, hi in cuts if share < hi), cuts[-1][0])
+        seen += w[a]
+    cat.tiers = {**tiers, **cat.overrides}
+
+
+# Tiers from an LLM rating: how many of 100 adults would name the answer.
+# Fixed cut points, so list length does not matter.
+RATING_CUTS: list[tuple[str, int]] = [("plankton", 40), ("schooler", 15), ("rare", 3), ("deepcut", 0)]
+
+
+def assign_tiers_by_rating(cat: Category, n: dict[str, int],
+                           cuts: list[tuple[str, int]] = RATING_CUTS) -> None:
+    tiers = {a: next(t for t, lo in cuts if n.get(a, 0) >= lo) for a in cat.answers}
+    tiers.update({a: "tooclever" for a in cat.too_clever})
+    if cat.krillion:
+        tiers[cat.krillion] = "krillion"
+    cat.tiers = {**tiers, **cat.overrides}
 
 
 def position_familiarity(cat: Category) -> Callable[[str, list[str]], float]:

@@ -1,0 +1,1050 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "musical instrument",
+   ""
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Wind instrument",
+   "aliases": [
+    "wind"
+   ],
+   "gloss": "a musical instrument in which the sound is produced by an enclosed column of air that is moved by bellows or the human b"
+  },
+  {
+   "answer": "Woodwind",
+   "aliases": [
+    "woodwind instrument",
+    "wood"
+   ],
+   "gloss": "any wind instrument other than the brass instruments"
+  },
+  {
+   "answer": "Flute",
+   "aliases": [
+    "transverse flute"
+   ],
+   "gloss": "a high-pitched woodwind instrument; a slender tube closed at one end with finger holes on one end and an opening near th"
+  },
+  {
+   "answer": "Piccolo",
+   "aliases": [],
+   "gloss": "a small flute; pitched an octave above the standard flute"
+  },
+  {
+   "answer": "Nose flute",
+   "aliases": [],
+   "gloss": "a flute that is played by blowing through the nostrils (used in some Asian countries)"
+  },
+  {
+   "answer": "Fife",
+   "aliases": [],
+   "gloss": "a small high-pitched flute similar to a piccolo; has a shrill tone and is used chiefly to accompany drums in a marching "
+  },
+  {
+   "answer": "Beating-reed instrument",
+   "aliases": [
+    "reed instrument",
+    "reed"
+   ],
+   "gloss": "a musical instrument that sounds by means of a vibrating reed"
+  },
+  {
+   "answer": "Single-reed instrument",
+   "aliases": [
+    "single-reed woodwind"
+   ],
+   "gloss": "a beating-reed instrument with a single reed (as a clarinet or saxophone)"
+  },
+  {
+   "answer": "Sax",
+   "aliases": [
+    "saxophone"
+   ],
+   "gloss": "a single-reed woodwind with a conical bore"
+  },
+  {
+   "answer": "Hornpipe",
+   "aliases": [
+    "pibgorn",
+    "stockhorn"
+   ],
+   "gloss": "an ancient (now obsolete) single-reed woodwind; usually made of bone"
+  },
+  {
+   "answer": "Clarinet",
+   "aliases": [],
+   "gloss": "a single-reed instrument with a straight tube"
+  },
+  {
+   "answer": "B-flat clarinet",
+   "aliases": [
+    "licorice stick"
+   ],
+   "gloss": "the ordinary clarinet with a middle range"
+  },
+  {
+   "answer": "Basset horn",
+   "aliases": [],
+   "gloss": "a tenor clarinet; pitched in the key of F below the B-flat clarinet"
+  },
+  {
+   "answer": "Bass clarinet",
+   "aliases": [],
+   "gloss": "a large clarinet whose range is an octave below the B-flat clarinet"
+  },
+  {
+   "answer": "Free-reed",
+   "aliases": [],
+   "gloss": "a reed that does not fit closely over the aperture"
+  },
+  {
+   "answer": "Double-reed instrument",
+   "aliases": [
+    "double reed"
+   ],
+   "gloss": "a woodwind that has a pair of joined reeds that vibrate together"
+  },
+  {
+   "answer": "Oboe",
+   "aliases": [
+    "hautboy",
+    "hautbois"
+   ],
+   "gloss": "a slender double-reed instrument; a woodwind with a conical bore and a double-reed mouthpiece"
+  },
+  {
+   "answer": "Shawm",
+   "aliases": [],
+   "gloss": "a medieval oboe"
+  },
+  {
+   "answer": "Bombardon",
+   "aliases": [
+    "bombard"
+   ],
+   "gloss": "a large shawm; the bass member of the shawm family"
+  },
+  {
+   "answer": "Oboe d'amore",
+   "aliases": [],
+   "gloss": "an oboe pitched a minor third lower than the ordinary oboe; used to perform baroque music"
+  },
+  {
+   "answer": "Oboe da caccia",
+   "aliases": [],
+   "gloss": "an alto oboe; precursor of the English horn"
+  },
+  {
+   "answer": "Musette pipe",
+   "aliases": [],
+   "gloss": "a small simple oboe"
+  },
+  {
+   "answer": "Heckelphone",
+   "aliases": [
+    "basset oboe"
+   ],
+   "gloss": "an oboe pitched an octave below the ordinary oboe"
+  },
+  {
+   "answer": "Krummhorn",
+   "aliases": [
+    "crumhorn",
+    "cromorne"
+   ],
+   "gloss": "a Renaissance woodwind with a double reed and a curving tube (crooked horn)"
+  },
+  {
+   "answer": "English horn",
+   "aliases": [
+    "cor anglais"
+   ],
+   "gloss": "a double-reed woodwind instrument similar to an oboe but lower in pitch"
+  },
+  {
+   "answer": "Bassoon",
+   "aliases": [],
+   "gloss": "a double-reed instrument; the tenor of the oboe family"
+  },
+  {
+   "answer": "Tenoroon",
+   "aliases": [],
+   "gloss": "a tenor bassoon; pitched a fifth higher than the ordinary bassoon"
+  },
+  {
+   "answer": "Contrabassoon",
+   "aliases": [
+    "contrafagotto",
+    "double bassoon"
+   ],
+   "gloss": "the bassoon that is the largest instrument in the oboe family"
+  },
+  {
+   "answer": "Whistle",
+   "aliases": [],
+   "gloss": "a small wind instrument that produces a whistling sound by blowing into it"
+  },
+  {
+   "answer": "Post horn",
+   "aliases": [],
+   "gloss": "wind instrument used by postilions of the 18th and 19th centuries"
+  },
+  {
+   "answer": "Pipe",
+   "aliases": [],
+   "gloss": "a tubular wind instrument"
+  },
+  {
+   "answer": "Pitch pipe",
+   "aliases": [],
+   "gloss": "a small pipe sounding a tone of standard frequency; used to establish the starting pitch for unaccompanied singing"
+  },
+  {
+   "answer": "Panpipe",
+   "aliases": [
+    "pandean pipe",
+    "syrinx"
+   ],
+   "gloss": "a primitive wind instrument consisting of several parallel pipes bound together"
+  },
+  {
+   "answer": "Fipple flute",
+   "aliases": [
+    "fipple pipe",
+    "recorder",
+    "vertical flute"
+   ],
+   "gloss": "a tubular wind instrument with 8 finger holes and a fipple mouthpiece"
+  },
+  {
+   "answer": "Pennywhistle",
+   "aliases": [
+    "tin whistle",
+    "whistle"
+   ],
+   "gloss": "an inexpensive fipple flute"
+  },
+  {
+   "answer": "Flageolet",
+   "aliases": [
+    "treble recorder",
+    "shepherd's pipe"
+   ],
+   "gloss": "a small fipple flute with four finger holes and two thumb holes"
+  },
+  {
+   "answer": "Tabor pipe",
+   "aliases": [],
+   "gloss": "a small fipple flute that is played with the left hand while the right hand is free to beat a tabor"
+  },
+  {
+   "answer": "Drone",
+   "aliases": [
+    "drone pipe",
+    "bourdon"
+   ],
+   "gloss": "a pipe of the bagpipe that is tuned to produce a single continuous tone"
+  },
+  {
+   "answer": "Chanter",
+   "aliases": [
+    "melody pipe"
+   ],
+   "gloss": "reed pipe with finger holes on which the melody is played"
+  },
+  {
+   "answer": "Bagpipe",
+   "aliases": [],
+   "gloss": "a tubular wind instrument; the player blows air into a bag and squeezes it out through the drone"
+  },
+  {
+   "answer": "Musette",
+   "aliases": [
+    "shepherd's pipe"
+   ],
+   "gloss": "a small bagpipe formerly popular in France"
+  },
+  {
+   "answer": "Organ pipe",
+   "aliases": [
+    "pipe",
+    "pipework"
+   ],
+   "gloss": "the flues and stops on a pipe organ"
+  },
+  {
+   "answer": "Reed pipe",
+   "aliases": [],
+   "gloss": "organ pipe with a vibrating reed"
+  },
+  {
+   "answer": "Organ stop",
+   "aliases": [],
+   "gloss": "a graduated set of organ pipes of like tone quality"
+  },
+  {
+   "answer": "Vox angelica",
+   "aliases": [
+    "voix celeste"
+   ],
+   "gloss": "an organ stop producing a gentle tremolo effect"
+  },
+  {
+   "answer": "Sourdine",
+   "aliases": [],
+   "gloss": "an organ stop resulting in a soft muted sound"
+  },
+  {
+   "answer": "Reed stop",
+   "aliases": [],
+   "gloss": "an organ stop with the tone of a reed instrument"
+  },
+  {
+   "answer": "Vox humana",
+   "aliases": [],
+   "gloss": "an organ reed stop producing tones imitative of the human voice"
+  },
+  {
+   "answer": "Flue stop",
+   "aliases": [],
+   "gloss": "an organ stop with the tone of a flue pipe"
+  },
+  {
+   "answer": "Dulciana",
+   "aliases": [],
+   "gloss": "the organ stop having a tone of soft sweet string quality"
+  },
+  {
+   "answer": "Diapason",
+   "aliases": [
+    "diapason stop"
+   ],
+   "gloss": "either of the two main stops on a pipe organ"
+  },
+  {
+   "answer": "Flue pipe",
+   "aliases": [
+    "flue",
+    "labial pipe"
+   ],
+   "gloss": "organ pipe whose tone is produced by air passing across the sharp edge of a fissure or lip"
+  },
+  {
+   "answer": "Organ",
+   "aliases": [
+    "pipe organ"
+   ],
+   "gloss": "wind instrument whose sound is produced by means of pipes arranged in sets supplied with air from a bellows and controll"
+  },
+  {
+   "answer": "Ocarina",
+   "aliases": [
+    "sweet potato"
+   ],
+   "gloss": "egg-shaped terra cotta wind instrument with a mouthpiece and finger holes"
+  },
+  {
+   "answer": "Kazoo",
+   "aliases": [],
+   "gloss": "a toy wind instrument that has a membrane that makes a sound when you hum into the mouthpiece"
+  },
+  {
+   "answer": "Free-reed instrument",
+   "aliases": [],
+   "gloss": "a wind instrument with a free reed"
+  },
+  {
+   "answer": "Harmonica",
+   "aliases": [
+    "mouth organ",
+    "harp",
+    "mouth harp"
+   ],
+   "gloss": "a small rectangular free-reed instrument having a row of free reeds set back in air holes and played by blowing into the"
+  },
+  {
+   "answer": "Concertina",
+   "aliases": [],
+   "gloss": "free-reed instrument played like an accordion by pushing its ends together to force air through the reeds"
+  },
+  {
+   "answer": "Anglo-German concertina",
+   "aliases": [],
+   "gloss": "a concertina with bellows and buttons on both ends"
+  },
+  {
+   "answer": "English concertina",
+   "aliases": [],
+   "gloss": "a concertina developed in England"
+  },
+  {
+   "answer": "Chemnitzer concertina",
+   "aliases": [],
+   "gloss": "a hand-held and bellows-driven accordion"
+  },
+  {
+   "answer": "Bandoneon",
+   "aliases": [],
+   "gloss": "a type of concertina popular in South America"
+  },
+  {
+   "answer": "American organ",
+   "aliases": [],
+   "gloss": "a free-reed instrument in which air is drawn in through reeds by suction bellows"
+  },
+  {
+   "answer": "Accordion",
+   "aliases": [
+    "squeeze box"
+   ],
+   "gloss": "a portable box-shaped free-reed instrument; the reeds are made to vibrate by air from the bellows controlled by the play"
+  },
+  {
+   "answer": "Button accordion",
+   "aliases": [],
+   "gloss": "an accordion with buttons rather than keys"
+  },
+  {
+   "answer": "Piano accordion",
+   "aliases": [],
+   "gloss": "an accordion with a right-hand keyboard"
+  },
+  {
+   "answer": "Brass",
+   "aliases": [
+    "brass instrument"
+   ],
+   "gloss": "a wind instrument that consists of a brass tube (usually of variable length) that is blown by means of a cup-shaped or f"
+  },
+  {
+   "answer": "Trombone",
+   "aliases": [],
+   "gloss": "a brass instrument consisting of a long tube whose length can be varied by a U-shaped slide"
+  },
+  {
+   "answer": "Sackbut",
+   "aliases": [],
+   "gloss": "a medieval musical instrument resembling a trombone"
+  },
+  {
+   "answer": "Saxhorn",
+   "aliases": [],
+   "gloss": "any of a family of brass wind instruments that resemble a bugle with valves"
+  },
+  {
+   "answer": "French horn",
+   "aliases": [
+    "horn"
+   ],
+   "gloss": "a brass musical instrument consisting of a conical tube that is coiled into a spiral and played by means of valves"
+  },
+  {
+   "answer": "Flugelhorn",
+   "aliases": [
+    "fluegelhorn"
+   ],
+   "gloss": "a brass instrument resembling a cornet but with a wider bore"
+  },
+  {
+   "answer": "Cornet",
+   "aliases": [
+    "horn",
+    "trumpet",
+    "trump"
+   ],
+   "gloss": "a brass musical instrument with a brilliant tone; has a narrow tube and a flared bell and is played by means of valves"
+  },
+  {
+   "answer": "Serpent",
+   "aliases": [],
+   "gloss": "an obsolete bass cornet; resembles a snake"
+  },
+  {
+   "answer": "Clarion",
+   "aliases": [],
+   "gloss": "a medieval brass instrument with a clear shrill tone"
+  },
+  {
+   "answer": "Bugle",
+   "aliases": [],
+   "gloss": "a brass instrument without valves; used for military calls and fanfares"
+  },
+  {
+   "answer": "Bass horn",
+   "aliases": [
+    "sousaphone",
+    "tuba"
+   ],
+   "gloss": "the lowest brass wind instrument"
+  },
+  {
+   "answer": "Helicon",
+   "aliases": [
+    "bombardon"
+   ],
+   "gloss": "a tuba that coils over the shoulder of the musician"
+  },
+  {
+   "answer": "Euphonium",
+   "aliases": [],
+   "gloss": "a bass horn (brass wind instrument) that is the tenor of the tuba family"
+  },
+  {
+   "answer": "Baritone",
+   "aliases": [
+    "baritone horn"
+   ],
+   "gloss": "the second lowest brass wind instrument"
+  },
+  {
+   "answer": "Stringed instrument",
+   "aliases": [],
+   "gloss": "a musical instrument in which taut strings provide the source of sound"
+  },
+  {
+   "answer": "Zither",
+   "aliases": [
+    "cither",
+    "zithern"
+   ],
+   "gloss": "a musical stringed instrument with strings stretched over a flat sounding board; it is laid flat and played with a plect"
+  },
+  {
+   "answer": "Dulcimer",
+   "aliases": [],
+   "gloss": "a trapezoidal zither whose metal strings are struck with light hammers"
+  },
+  {
+   "answer": "Sitar",
+   "aliases": [],
+   "gloss": "a stringed instrument of India; has a long neck and movable frets; has 6 or 7 metal strings for playing and usually 13 r"
+  },
+  {
+   "answer": "Samisen",
+   "aliases": [
+    "shamisen"
+   ],
+   "gloss": "a Japanese stringed instrument resembling a banjo with a long neck and three strings and a fretted fingerboard and a rec"
+  },
+  {
+   "answer": "Psaltery",
+   "aliases": [],
+   "gloss": "an ancient stringed instrument similar to the lyre or zither but having a trapezoidal sounding board under the strings"
+  },
+  {
+   "answer": "Piano",
+   "aliases": [
+    "pianoforte",
+    "forte-piano"
+   ],
+   "gloss": "a keyboard instrument that is played by depressing keys that cause hammers to strike tuned strings and produce sounds"
+  },
+  {
+   "answer": "Upright",
+   "aliases": [
+    "upright piano"
+   ],
+   "gloss": "a piano with a vertical sounding board"
+  },
+  {
+   "answer": "Spinet",
+   "aliases": [],
+   "gloss": "a small and compactly built upright piano"
+  },
+  {
+   "answer": "Mechanical piano",
+   "aliases": [
+    "Pianola",
+    "player piano"
+   ],
+   "gloss": "a mechanically operated piano that uses a roll of perforated paper to activate the keys"
+  },
+  {
+   "answer": "Grand piano",
+   "aliases": [
+    "grand"
+   ],
+   "gloss": "a piano with the strings on a horizontal harp-shaped frame; usually supported by three legs"
+  },
+  {
+   "answer": "Concert grand",
+   "aliases": [
+    "concert piano"
+   ],
+   "gloss": "a grand piano suitable for concert performances"
+  },
+  {
+   "answer": "Parlor grand",
+   "aliases": [
+    "parlor grand piano",
+    "parlour grand",
+    "parlour grand piano"
+   ],
+   "gloss": "a small grand piano"
+  },
+  {
+   "answer": "Koto",
+   "aliases": [],
+   "gloss": "Japanese stringed instrument that resembles a zither; has a rectangular wooden sounding board and usually 13 silk string"
+  },
+  {
+   "answer": "Guitar",
+   "aliases": [],
+   "gloss": "a stringed instrument usually having six strings; played by strumming or plucking"
+  },
+  {
+   "answer": "Uke",
+   "aliases": [
+    "ukulele"
+   ],
+   "gloss": "a small guitar having four strings"
+  },
+  {
+   "answer": "Hawaiian guitar",
+   "aliases": [
+    "steel guitar"
+   ],
+   "gloss": "guitar whose steel strings are twanged while being pressed with a movable steel bar for a glissando effect"
+  },
+  {
+   "answer": "Electric guitar",
+   "aliases": [],
+   "gloss": "a guitar whose sound is amplified by electrical means"
+  },
+  {
+   "answer": "Cittern",
+   "aliases": [
+    "cithern",
+    "cither",
+    "citole",
+    "gittern"
+   ],
+   "gloss": "a 16th century musical instrument resembling a guitar with a pear-shaped soundbox and wire strings"
+  },
+  {
+   "answer": "Bass guitar",
+   "aliases": [],
+   "gloss": "the guitar with six strings that has the lowest pitch"
+  },
+  {
+   "answer": "Acoustic guitar",
+   "aliases": [],
+   "gloss": "sound is not amplified by electrical means"
+  },
+  {
+   "answer": "Clavier",
+   "aliases": [
+    "Klavier"
+   ],
+   "gloss": "a stringed instrument that has a keyboard"
+  },
+  {
+   "answer": "Harpsichord",
+   "aliases": [
+    "cembalo"
+   ],
+   "gloss": "a clavier with strings that are plucked by plectra mounted on pivots"
+  },
+  {
+   "answer": "Virginal",
+   "aliases": [
+    "pair of virginals"
+   ],
+   "gloss": "a legless rectangular harpsichord; played (usually by women) in the 16th and 17th centuries"
+  },
+  {
+   "answer": "Clavichord",
+   "aliases": [],
+   "gloss": "an early stringed instrument like a piano but with more delicate sound"
+  },
+  {
+   "answer": "Chordophone",
+   "aliases": [],
+   "gloss": "a stringed instrument of the group including harps, lutes, lyres, and zithers"
+  },
+  {
+   "answer": "Mandolin",
+   "aliases": [],
+   "gloss": "a stringed instrument related to the lute, usually played with a plectrum"
+  },
+  {
+   "answer": "Mandola",
+   "aliases": [],
+   "gloss": "an early type of mandolin"
+  },
+  {
+   "answer": "Lute",
+   "aliases": [],
+   "gloss": "chordophone consisting of a plucked instrument having a pear-shaped body, a usually bent neck, and a fretted fingerboard"
+  },
+  {
+   "answer": "Harp",
+   "aliases": [],
+   "gloss": "a chordophone that has a triangular frame consisting of a sounding board and a pillar and a curved neck; the strings str"
+  },
+  {
+   "answer": "Lyre",
+   "aliases": [],
+   "gloss": "a harp used by ancient Greeks for accompaniment"
+  },
+  {
+   "answer": "Trigon",
+   "aliases": [],
+   "gloss": "a triangular lyre of ancient Greece and Rome"
+  },
+  {
+   "answer": "Aeolian harp",
+   "aliases": [
+    "aeolian lyre",
+    "wind harp"
+   ],
+   "gloss": "a harp having strings tuned in unison; they sound when wind passes over them"
+  },
+  {
+   "answer": "Balalaika",
+   "aliases": [],
+   "gloss": "a stringed instrument that has a triangular body and three strings"
+  },
+  {
+   "answer": "Bowed stringed instrument",
+   "aliases": [
+    "string"
+   ],
+   "gloss": "stringed instruments that are played with a bow; \"the strings played superlatively well\""
+  },
+  {
+   "answer": "Violin",
+   "aliases": [
+    "fiddle"
+   ],
+   "gloss": "bowed stringed instrument that is the highest member of the violin family; this instrument has four strings and a hollow"
+  },
+  {
+   "answer": "Stradavarius",
+   "aliases": [
+    "Strad"
+   ],
+   "gloss": "a violin made by Antonio Stradivari or a member of his family"
+  },
+  {
+   "answer": "Guarnerius",
+   "aliases": [],
+   "gloss": "a violin made by a member of the Guarneri family"
+  },
+  {
+   "answer": "Amati",
+   "aliases": [],
+   "gloss": "a violin made by Nicolo Amati or a member of his family"
+  },
+  {
+   "answer": "Viola",
+   "aliases": [],
+   "gloss": "a bowed stringed instrument slightly larger than a violin, tuned a fifth lower"
+  },
+  {
+   "answer": "Viol",
+   "aliases": [],
+   "gloss": "any of a family of bowed stringed instruments that preceded the violin family"
+  },
+  {
+   "answer": "Viola d'amore",
+   "aliases": [],
+   "gloss": "viol that is the tenor of the viol family"
+  },
+  {
+   "answer": "Viola da gamba",
+   "aliases": [
+    "gamba",
+    "bass viol"
+   ],
+   "gloss": "viol that is the bass member of the viol family with approximately the range of the cello"
+  },
+  {
+   "answer": "Viola da braccio",
+   "aliases": [],
+   "gloss": "a member of the viol family with approximately the range of a viola"
+  },
+  {
+   "answer": "Cello",
+   "aliases": [
+    "violoncello"
+   ],
+   "gloss": "a large stringed instrument; seated player holds it upright while playing"
+  },
+  {
+   "answer": "Bass fiddle",
+   "aliases": [
+    "bass viol",
+    "bull fiddle",
+    "double bass",
+    "contrabass",
+    "string bass"
+   ],
+   "gloss": "largest and lowest member of the violin family"
+  },
+  {
+   "answer": "Banjo",
+   "aliases": [],
+   "gloss": "a stringed instrument of the guitar family that has long neck and circular body"
+  },
+  {
+   "answer": "Percussion instrument",
+   "aliases": [
+    "percussive instrument"
+   ],
+   "gloss": "a musical instrument in which the sound is produced by one object striking another"
+  },
+  {
+   "answer": "Vibraphone",
+   "aliases": [
+    "vibraharp",
+    "vibes"
+   ],
+   "gloss": "a percussion instrument similar to a xylophone but having metal bars and rotating disks in the resonators that produce a"
+  },
+  {
+   "answer": "Triangle",
+   "aliases": [],
+   "gloss": "a percussion instrument consisting of a metal bar bent in the shape of an open triangle"
+  },
+  {
+   "answer": "Steel drum",
+   "aliases": [],
+   "gloss": "a concave percussion instrument made from the metal top of an oil drum; has an array of flattened areas that produce dif"
+  },
+  {
+   "answer": "Rain stick",
+   "aliases": [],
+   "gloss": "a percussion instrument that is made from a dried cactus branch that is hollowed out and filled with small pebbles and c"
+  },
+  {
+   "answer": "Marimba",
+   "aliases": [
+    "xylophone"
+   ],
+   "gloss": "a percussion instrument with wooden bars tuned to produce a chromatic scale and with resonators; played with small malle"
+  },
+  {
+   "answer": "Maraca",
+   "aliases": [],
+   "gloss": "a percussion instrument consisting of a hollow gourd containing pebbles or beans; often played in pairs"
+  },
+  {
+   "answer": "Lagerphone",
+   "aliases": [],
+   "gloss": "an Australian percussion instrument used for playing bush music; a long stick with bottle caps nailed loosely to it; pla"
+  },
+  {
+   "answer": "Kettle",
+   "aliases": [
+    "kettledrum",
+    "tympanum",
+    "tympani",
+    "timpani"
+   ],
+   "gloss": "a large hemispherical brass or copper percussion instrument with a drumhead that can be tuned by adjusting the tension o"
+  },
+  {
+   "answer": "Gong",
+   "aliases": [
+    "tam-tam"
+   ],
+   "gloss": "a percussion instrument consisting of a metal plate that is struck with a softheaded drumstick"
+  },
+  {
+   "answer": "Glockenspiel",
+   "aliases": [
+    "orchestral bells"
+   ],
+   "gloss": "a percussion instrument consisting of a set of graduated metal bars mounted on a frame and played with small hammers"
+  },
+  {
+   "answer": "Drum",
+   "aliases": [
+    "membranophone",
+    "tympan"
+   ],
+   "gloss": "a musical percussion instrument; usually consists of a hollow cylinder with a membrane stretched across each end"
+  },
+  {
+   "answer": "Timbrel",
+   "aliases": [],
+   "gloss": "small hand drum similar to a tambourine; formerly carried by itinerant jugglers"
+  },
+  {
+   "answer": "Tenor drum",
+   "aliases": [
+    "tom-tom"
+   ],
+   "gloss": "any of various drums with small heads"
+  },
+  {
+   "answer": "Tambourine",
+   "aliases": [],
+   "gloss": "a shallow drum with a single drumhead and with metallic disks in the sides"
+  },
+  {
+   "answer": "Tambour",
+   "aliases": [],
+   "gloss": "a drum"
+  },
+  {
+   "answer": "Tabor",
+   "aliases": [
+    "tabour"
+   ],
+   "gloss": "a small drum with one head of soft calfskin"
+  },
+  {
+   "answer": "Snare drum",
+   "aliases": [
+    "snare",
+    "side drum"
+   ],
+   "gloss": "a small drum with two heads and a snare stretched across the lower head"
+  },
+  {
+   "answer": "Bongo",
+   "aliases": [
+    "bongo drum"
+   ],
+   "gloss": "a small drum; played with the hands"
+  },
+  {
+   "answer": "Bass drum",
+   "aliases": [
+    "gran casa"
+   ],
+   "gloss": "a large drum with two heads; makes a sound of indefinite but very low pitch"
+  },
+  {
+   "answer": "Cymbal",
+   "aliases": [],
+   "gloss": "a percussion instrument consisting of a concave brass disk; makes a loud crashing sound when hit with a drumstick or whe"
+  },
+  {
+   "answer": "Zill",
+   "aliases": [],
+   "gloss": "one of a pair of small metallic cymbals worn on the thumb and middle finger; used in belly dancing in rhythm with the da"
+  },
+  {
+   "answer": "High-hat cymbal",
+   "aliases": [
+    "high hat"
+   ],
+   "gloss": "cymbals that are operated by a foot pedal"
+  },
+  {
+   "answer": "Chime",
+   "aliases": [
+    "bell",
+    "gong"
+   ],
+   "gloss": "a percussion instrument consisting of a set of tuned bells that are struck with a hammer; used as an orchestral instrume"
+  },
+  {
+   "answer": "Handbell",
+   "aliases": [],
+   "gloss": "a bell that is held in the hand"
+  },
+  {
+   "answer": "Carillon",
+   "aliases": [],
+   "gloss": "set of bells hung in a bell tower"
+  },
+  {
+   "answer": "Bones",
+   "aliases": [
+    "castanets",
+    "clappers",
+    "finger cymbals"
+   ],
+   "gloss": "(used in the plural) a percussion instrument consisting of a pair of hollow pieces of wood or bone (usually held between"
+  },
+  {
+   "answer": "Music box",
+   "aliases": [
+    "musical box"
+   ],
+   "gloss": "produces music by means of pins on a revolving cylinder that strike the tuned teeth of a comb-like metal plate"
+  },
+  {
+   "answer": "Keyboard instrument",
+   "aliases": [],
+   "gloss": "a musical instrument that is played by means of a keyboard"
+  },
+  {
+   "answer": "Synthesizer",
+   "aliases": [
+    "synthesiser"
+   ],
+   "gloss": "(music) an electronic instrument (usually played with a keyboard) that generates and modifies sounds electronically and "
+  },
+  {
+   "answer": "Celesta",
+   "aliases": [],
+   "gloss": "a musical instrument consisting of graduated steel plates that are struck by hammers activated by a keyboard"
+  },
+  {
+   "answer": "Jew's harp",
+   "aliases": [
+    "jews' harp",
+    "mouth bow"
+   ],
+   "gloss": "a small lyre-shaped musical instrument that is placed between the teeth and played by twanging a wire tongue while chang"
+  },
+  {
+   "answer": "Electronic instrument",
+   "aliases": [
+    "electronic musical instrument"
+   ],
+   "gloss": "a musical instrument that generates sounds electronically"
+  },
+  {
+   "answer": "Theremin",
+   "aliases": [],
+   "gloss": "an electronic musical instrument; melodies can be played by moving the right hand between two rods that serve as antenna"
+  },
+  {
+   "answer": "Electric organ",
+   "aliases": [
+    "electronic organ",
+    "Hammond organ",
+    "organ"
+   ],
+   "gloss": "(music) an electronic simulation of a pipe organ"
+  },
+  {
+   "answer": "Calliope",
+   "aliases": [
+    "steam organ"
+   ],
+   "gloss": "a musical instrument consisting of a series of steam whistles played from a keyboard"
+  },
+  {
+   "answer": "Bass",
+   "aliases": [],
+   "gloss": "the member with the lowest range of a family of musical instruments"
+  },
+  {
+   "answer": "Hurdy gurdy",
+   "aliases": [
+    "hurdy-gurdy",
+    "wheel fiddle"
+   ],
+   "gloss": "a stringed instrument that produces sounds by means of a wheel that rubs against the strings"
+  },
+  {
+   "answer": "Barrel organ",
+   "aliases": [
+    "grind organ",
+    "hand organ"
+   ],
+   "gloss": "a musical instrument that makes music by rotation of a cylinder studded with pegs"
+  }
+ ]
+}

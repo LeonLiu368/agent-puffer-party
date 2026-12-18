@@ -1,0 +1,562 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "headdress",
+   "clothing for the head"
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Wimple",
+   "aliases": [],
+   "gloss": "headdress of cloth; worn over the head and around the neck and ears by medieval women"
+  },
+  {
+   "answer": "Turban",
+   "aliases": [],
+   "gloss": "a traditional Muslim headdress consisting of a long scarf wrapped around the head"
+  },
+  {
+   "answer": "Topknot",
+   "aliases": [],
+   "gloss": "headdress consisting of a decorative ribbon or bow worn in the hair"
+  },
+  {
+   "answer": "Miter",
+   "aliases": [
+    "mitre"
+   ],
+   "gloss": "a liturgical headdress worn by bishops on formal occasions"
+  },
+  {
+   "answer": "Kaffiyeh",
+   "aliases": [],
+   "gloss": "an Arab headdress consisting of a square piece of cloth folded into a triangle and fastened over the crown by an agal"
+  },
+  {
+   "answer": "Jewelled headdress",
+   "aliases": [
+    "jeweled headdress"
+   ],
+   "gloss": "a headdress adorned with jewels"
+  },
+  {
+   "answer": "Tiara",
+   "aliases": [],
+   "gloss": "a jeweled headdress worn by women on formal occasions"
+  },
+  {
+   "answer": "Crown",
+   "aliases": [
+    "diadem"
+   ],
+   "gloss": "an ornamental jeweled headdress signifying sovereignty"
+  },
+  {
+   "answer": "Crown of thorns",
+   "aliases": [],
+   "gloss": "a mock crown made of thorn branches that Roman soldiers placed on Jesus before the Crucifixion"
+  },
+  {
+   "answer": "Coronet",
+   "aliases": [],
+   "gloss": "a small crown; usually indicates a high rank but below that of sovereign"
+  },
+  {
+   "answer": "Hood",
+   "aliases": [],
+   "gloss": "a headdress that protects the head and face"
+  },
+  {
+   "answer": "Cowl",
+   "aliases": [],
+   "gloss": "a loose hood or hooded robe (as worn by a monk)"
+  },
+  {
+   "answer": "Camail",
+   "aliases": [
+    "aventail",
+    "ventail"
+   ],
+   "gloss": "a medieval hood of mail suspended from a basinet to protect the head and neck"
+  },
+  {
+   "answer": "Calash",
+   "aliases": [
+    "caleche"
+   ],
+   "gloss": "a woman's large folded hooped hood; worn in the 18th century"
+  },
+  {
+   "answer": "Helmet",
+   "aliases": [],
+   "gloss": "a protective headgear made of hard material to resist blows"
+  },
+  {
+   "answer": "Space helmet",
+   "aliases": [],
+   "gloss": "a helmet worn by astronauts while in outer space"
+  },
+  {
+   "answer": "Headpiece",
+   "aliases": [],
+   "gloss": "a protective helmet for the head"
+  },
+  {
+   "answer": "Hard hat",
+   "aliases": [
+    "tin hat",
+    "safety hat"
+   ],
+   "gloss": "a lightweight protective helmet (plastic or metal) worn by construction workers"
+  },
+  {
+   "answer": "Football helmet",
+   "aliases": [],
+   "gloss": "a padded helmet with a face mask to protect the head of football players"
+  },
+  {
+   "answer": "Crash helmet",
+   "aliases": [],
+   "gloss": "a padded helmet worn by people riding bicycles or motorcycles; protects the head in case of accidents"
+  },
+  {
+   "answer": "Skid lid",
+   "aliases": [],
+   "gloss": "a crash helmet"
+  },
+  {
+   "answer": "Batting helmet",
+   "aliases": [],
+   "gloss": "a helmet worn by the batter in baseball"
+  },
+  {
+   "answer": "Hat",
+   "aliases": [
+    "chapeau",
+    "lid"
+   ],
+   "gloss": "headdress that protects the head from bad weather; has shaped crown and usually a brim"
+  },
+  {
+   "answer": "Tyrolean",
+   "aliases": [
+    "tirolean"
+   ],
+   "gloss": "soft green felt hat with a feather or brush cockade"
+  },
+  {
+   "answer": "Toque",
+   "aliases": [],
+   "gloss": "a tall white hat with a pouched crown; worn by chefs"
+  },
+  {
+   "answer": "Titfer",
+   "aliases": [],
+   "gloss": "a hat (Cockney rhyming slang: `tit for tat' rhymes with `hat')"
+  },
+  {
+   "answer": "Sunhat",
+   "aliases": [
+    "sun hat"
+   ],
+   "gloss": "a hat with a broad brim that protects the face from direct exposure to the sun"
+  },
+  {
+   "answer": "Sunbonnet",
+   "aliases": [],
+   "gloss": "a large bonnet that shades the face; worn by girls and women"
+  },
+  {
+   "answer": "Pith hat",
+   "aliases": [
+    "pith helmet",
+    "sun helmet",
+    "topee",
+    "topi"
+   ],
+   "gloss": "a lightweight hat worn in tropical countries for protection from the sun"
+  },
+  {
+   "answer": "Sou'wester",
+   "aliases": [],
+   "gloss": "waterproof hat with wide slanting brim longer in back than in front"
+  },
+  {
+   "answer": "Sombrero",
+   "aliases": [],
+   "gloss": "a straw hat with a tall crown and broad brim; worn in American southwest and in Mexico"
+  },
+  {
+   "answer": "Snap-brim hat",
+   "aliases": [],
+   "gloss": "a hat with a snap brim"
+  },
+  {
+   "answer": "Porkpie",
+   "aliases": [
+    "porkpie hat"
+   ],
+   "gloss": "man's hat with a low, flat crown and a snap brim"
+  },
+  {
+   "answer": "Shovel hat",
+   "aliases": [],
+   "gloss": "a stiff broad-brimmed hat with the brim turned up at the sides and projecting in front; worn by some clergymen in Britai"
+  },
+  {
+   "answer": "Millinery",
+   "aliases": [
+    "woman's hat"
+   ],
+   "gloss": "hats for women; the wares sold by a milliner"
+  },
+  {
+   "answer": "Pillbox",
+   "aliases": [
+    "toque",
+    "turban"
+   ],
+   "gloss": "a small round woman's hat"
+  },
+  {
+   "answer": "Picture hat",
+   "aliases": [],
+   "gloss": "a woman's dressy hat with a wide brim"
+  },
+  {
+   "answer": "Cloche",
+   "aliases": [],
+   "gloss": "a woman's close-fitting hat that resembles a helmet"
+  },
+  {
+   "answer": "Church hat",
+   "aliases": [],
+   "gloss": "a fanciful hat of the kind worn by Black women for Sunday worship"
+  },
+  {
+   "answer": "Fur hat",
+   "aliases": [],
+   "gloss": "a hat made of fur"
+  },
+  {
+   "answer": "Beaver",
+   "aliases": [
+    "castor"
+   ],
+   "gloss": "a hat made with the fur of a beaver (or similar material)"
+  },
+  {
+   "answer": "Fedora",
+   "aliases": [
+    "felt hat",
+    "homburg",
+    "Stetson",
+    "trilby"
+   ],
+   "gloss": "a hat made of felt with a creased crown"
+  },
+  {
+   "answer": "Dunce cap",
+   "aliases": [
+    "dunce's cap",
+    "fool's cap"
+   ],
+   "gloss": "a cone-shaped paper hat formerly placed on the head of slow or lazy pupils"
+  },
+  {
+   "answer": "Dress hat",
+   "aliases": [
+    "high hat",
+    "opera hat",
+    "silk hat",
+    "stovepipe",
+    "top hat",
+    "topper",
+    "beaver"
+   ],
+   "gloss": "a man's hat with a tall crown; usually covered with silk or with beaver fur"
+  },
+  {
+   "answer": "Deerstalker",
+   "aliases": [],
+   "gloss": "a tight-fitting hat with visors front and back; formerly worn by hunters"
+  },
+  {
+   "answer": "Cowboy hat",
+   "aliases": [
+    "ten-gallon hat"
+   ],
+   "gloss": "a hat with a wide brim and a soft crown; worn by American ranch hands"
+  },
+  {
+   "answer": "Cocked hat",
+   "aliases": [],
+   "gloss": "hat with opposing brims turned up and caught together to form points"
+  },
+  {
+   "answer": "Tricorn",
+   "aliases": [
+    "tricorne"
+   ],
+   "gloss": "cocked hat with the brim turned up to form three points"
+  },
+  {
+   "answer": "Bicorn",
+   "aliases": [
+    "bicorne"
+   ],
+   "gloss": "a cocked hat with the brim turned up to form two points"
+  },
+  {
+   "answer": "Cavalier hat",
+   "aliases": [
+    "slouch hat"
+   ],
+   "gloss": "a soft felt hat with a wide flexible brim"
+  },
+  {
+   "answer": "Campaign hat",
+   "aliases": [],
+   "gloss": "a broad-brimmed felt hat with a high crown; formerly worn by the United States Army and Marine personnel"
+  },
+  {
+   "answer": "Bowler hat",
+   "aliases": [
+    "bowler",
+    "derby hat",
+    "derby",
+    "plug hat"
+   ],
+   "gloss": "a felt hat that is round and hard with a narrow brim"
+  },
+  {
+   "answer": "Bonnet",
+   "aliases": [
+    "poke bonnet"
+   ],
+   "gloss": "a hat tied under the chin"
+  },
+  {
+   "answer": "Boater",
+   "aliases": [
+    "leghorn",
+    "Panama",
+    "Panama hat",
+    "sailor",
+    "skimmer",
+    "straw hat"
+   ],
+   "gloss": "a stiff hat made of straw with a flat crown"
+  },
+  {
+   "answer": "Bearskin",
+   "aliases": [
+    "busby",
+    "shako"
+   ],
+   "gloss": "tall hat; worn by some British soldiers on ceremonial occasions"
+  },
+  {
+   "answer": "Cap",
+   "aliases": [],
+   "gloss": "a tight-fitting headdress"
+  },
+  {
+   "answer": "Wishing cap",
+   "aliases": [],
+   "gloss": "a magical cap that secures whatever one wishes for"
+  },
+  {
+   "answer": "Watch cap",
+   "aliases": [],
+   "gloss": "a knitted dark blue wool cap worn by seamen in cold or stormy weather"
+  },
+  {
+   "answer": "Tam",
+   "aliases": [
+    "tam-o'-shanter",
+    "tammy"
+   ],
+   "gloss": "a woolen cap of Scottish origin"
+  },
+  {
+   "answer": "Skullcap",
+   "aliases": [],
+   "gloss": "rounded brimless cap fitting the crown of the head"
+  },
+  {
+   "answer": "Yarmulke",
+   "aliases": [
+    "yarmulka",
+    "yarmelke"
+   ],
+   "gloss": "a skullcap worn by religious Jews (especially at prayer)"
+  },
+  {
+   "answer": "Coif",
+   "aliases": [],
+   "gloss": "a skullcap worn by nuns under a veil or by soldiers under a hood of mail or formerly by British sergeants-at-law"
+  },
+  {
+   "answer": "Beanie",
+   "aliases": [
+    "beany"
+   ],
+   "gloss": "a small skullcap; formerly worn by schoolboys and college freshmen"
+  },
+  {
+   "answer": "Ski cap",
+   "aliases": [
+    "stocking cap",
+    "toboggan cap"
+   ],
+   "gloss": "a close-fitting woolen cap; often has a tapering tail with a tassel"
+  },
+  {
+   "answer": "Shower cap",
+   "aliases": [],
+   "gloss": "a tight cap worn to keep hair dry while showering"
+  },
+  {
+   "answer": "Sailor cap",
+   "aliases": [],
+   "gloss": "a cap worn by sailors"
+  },
+  {
+   "answer": "Pinner",
+   "aliases": [],
+   "gloss": "a woman's cap with two long flaps pinned on"
+  },
+  {
+   "answer": "Nightcap",
+   "aliases": [],
+   "gloss": "a cloth cap worn in bed"
+  },
+  {
+   "answer": "Mortarboard",
+   "aliases": [],
+   "gloss": "an academic cap with a flat square with a tassel on top"
+  },
+  {
+   "answer": "Mobcap",
+   "aliases": [],
+   "gloss": "large high frilly cap with a full crown; formerly worn indoors by women"
+  },
+  {
+   "answer": "Liberty cap",
+   "aliases": [],
+   "gloss": "close-fitting conical cap worn as a symbol of liberty during the French Revolution and in the U.S. before 1800"
+  },
+  {
+   "answer": "Kepi",
+   "aliases": [
+    "peaked cap",
+    "service cap",
+    "yachting cap"
+   ],
+   "gloss": "a cap with a flat circular top and a visor"
+  },
+  {
+   "answer": "Kalansuwa",
+   "aliases": [],
+   "gloss": "a cap that is wrapped around by a turban and worn by Muslim religious elders"
+  },
+  {
+   "answer": "Glengarry",
+   "aliases": [],
+   "gloss": "a Scottish cap with straight sides and a crease along the top from front to back; worn by Highlanders as part of militar"
+  },
+  {
+   "answer": "Garrison cap",
+   "aliases": [
+    "overseas cap"
+   ],
+   "gloss": "a wedge-shaped wool or cotton cap; worn as part of a uniform"
+  },
+  {
+   "answer": "Fez",
+   "aliases": [
+    "tarboosh"
+   ],
+   "gloss": "a felt cap (usually red) for a man; shaped like a flat-topped cone with a tassel that hangs from the crown"
+  },
+  {
+   "answer": "Coonskin cap",
+   "aliases": [
+    "coonskin"
+   ],
+   "gloss": "a raccoon cap with the tail hanging down the back"
+  },
+  {
+   "answer": "Cockscomb",
+   "aliases": [
+    "coxcomb"
+   ],
+   "gloss": "a cap worn by court jesters; adorned with a strip of red"
+  },
+  {
+   "answer": "Cloth cap",
+   "aliases": [
+    "flat cap"
+   ],
+   "gloss": "a flat woolen cap with a stiff peak"
+  },
+  {
+   "answer": "Calpac",
+   "aliases": [
+    "calpack",
+    "kalpac"
+   ],
+   "gloss": "a high-crowned black cap (usually made of felt or sheepskin) worn by men in Turkey and Iran and the Caucasus"
+  },
+  {
+   "answer": "Biretta",
+   "aliases": [
+    "berretta",
+    "birretta"
+   ],
+   "gloss": "a stiff cap with ridges across the crown; worn by Roman Catholic clergy"
+  },
+  {
+   "answer": "Biggin",
+   "aliases": [],
+   "gloss": "a child's tight-fitting cap; often ties under the chin"
+  },
+  {
+   "answer": "Beret",
+   "aliases": [],
+   "gloss": "a cap with no brim or bill; made of soft cloth"
+  },
+  {
+   "answer": "Bathing cap",
+   "aliases": [
+    "swimming cap"
+   ],
+   "gloss": "a tight-fitting cap that keeps hair dry while swimming"
+  },
+  {
+   "answer": "Baseball cap",
+   "aliases": [
+    "jockey cap",
+    "golf cap"
+   ],
+   "gloss": "a cap with a bill"
+  },
+  {
+   "answer": "Balmoral",
+   "aliases": [
+    "bluebonnet"
+   ],
+   "gloss": "a brimless dark blue Scottish cap with a flat top and a plume on one side"
+  },
+  {
+   "answer": "Balaclava",
+   "aliases": [
+    "balaclava helmet"
+   ],
+   "gloss": "a cap that is close-fitting and woolen and covers all of the head but the face"
+  }
+ ]
+}

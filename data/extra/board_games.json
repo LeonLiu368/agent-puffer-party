@@ -1,0 +1,127 @@
+{
+ "source": "WordNet 3.0 (Princeton)",
+ "roots": [
+  [
+   "board game",
+   ""
+  ]
+ ],
+ "items": [
+  {
+   "answer": "Ticktacktoe",
+   "aliases": [
+    "ticktacktoo",
+    "tick-tack-toe",
+    "tic-tac-toe",
+    "tit-tat-toe",
+    "noughts and crosses"
+   ],
+   "gloss": "a game in which two players alternately put crosses and circles in one of the compartments of a square grid of nine spac"
+  },
+  {
+   "answer": "Snakes and ladders",
+   "aliases": [],
+   "gloss": "a board game for children who use dice to move counters up ladders and down snakes"
+  },
+  {
+   "answer": "Shovel board",
+   "aliases": [
+    "shove-halfpenny",
+    "shove-ha'penny"
+   ],
+   "gloss": "a game in which coins or discs are slid by hand across a board toward a mark"
+  },
+  {
+   "answer": "Pachisi",
+   "aliases": [
+    "parchesi",
+    "parchisi"
+   ],
+   "gloss": "an ancient board game resembling backgammon; played on a cross-shaped board"
+  },
+  {
+   "answer": "Parcheesi",
+   "aliases": [],
+   "gloss": "a modern board game based on pachisi"
+  },
+  {
+   "answer": "Monopoly",
+   "aliases": [],
+   "gloss": "a board game in which players try to gain a monopoly on real estate as pieces advance around the board according to the "
+  },
+  {
+   "answer": "Mah-Jongg",
+   "aliases": [
+    "mahjong"
+   ],
+   "gloss": "Chinese game played by 4 people with 144 tiles"
+  },
+  {
+   "answer": "Ludo",
+   "aliases": [],
+   "gloss": "a simple board game in which players move counters according to the throw of dice"
+  },
+  {
+   "answer": "Lotto",
+   "aliases": [
+    "bingo",
+    "beano",
+    "keno"
+   ],
+   "gloss": "a game in which numbered balls are drawn at random and players cover the corresponding numbers on their cards"
+  },
+  {
+   "answer": "Halma",
+   "aliases": [],
+   "gloss": "a board game in which players try to move their pieces into their opponent's bases"
+  },
+  {
+   "answer": "Go",
+   "aliases": [
+    "go game"
+   ],
+   "gloss": "a board game for two players who place counters on a grid; the object is to surround and so capture the opponent's count"
+  },
+  {
+   "answer": "Darts",
+   "aliases": [],
+   "gloss": "a game in which small pointed missiles are thrown at a dartboard"
+  },
+  {
+   "answer": "Chinese checkers",
+   "aliases": [
+    "Chinese chequers"
+   ],
+   "gloss": "a board game in which each player tries to move a set of marbles through a set of holes from one point of a six-pointed "
+  },
+  {
+   "answer": "Chess",
+   "aliases": [
+    "chess game"
+   ],
+   "gloss": "a board game for two players who move their 16 pieces according to specific rules; the object is to checkmate the oppone"
+  },
+  {
+   "answer": "Shogi",
+   "aliases": [],
+   "gloss": "a form of chess played on a board of 81 squares; each player has 20 pieces"
+  },
+  {
+   "answer": "Checkers",
+   "aliases": [
+    "draughts"
+   ],
+   "gloss": "a checkerboard game for two players who each have 12 pieces; the object is to jump over and so capture the opponent's pi"
+  },
+  {
+   "answer": "Backgammon",
+   "aliases": [],
+   "gloss": "a board game for two players; pieces move according to throws of the dice"
+  },
+  {
+   "answer": "Scrabble",
+   "aliases": [],
+   "gloss": "a board game in which words are formed from letters in patterns similar to a crossword puzzle; each letter has a value a"
+  }
+ ]
+}

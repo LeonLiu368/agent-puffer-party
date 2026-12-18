@@ -17,7 +17,8 @@ TIER_POINTS: dict[str, int] = {
     "krillion": 100,   # the hand-picked gem
 }
 TIERS = tuple(TIER_POINTS)
-TIER_RANK = {t: i for i, t in enumerate(TIERS)}  # plankton 0 ... krillion 5
+# Same ranks as Krillion's client: "too clever" counts as common (plankton).
+TIER_RANK = {"plankton": 0, "tooclever": 0, "schooler": 1, "rare": 2, "deepcut": 3, "krillion": 4}
 
 # "Dive" modifier: each step raises the lowest tier still accepted.
 DIVE_LADDER: tuple[str | None, ...] = (None, "schooler", "rare", "deepcut")
