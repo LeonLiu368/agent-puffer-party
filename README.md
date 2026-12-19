@@ -48,6 +48,7 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
+| `puffer_bench/resume.py` | finishes an aborted game: replays the log, then goes on live |
 | `puffer_bench/runner.py` | runs matches (`--workers N` in parallel), writes `events.jsonl` + `summary.json`, prints metrics |
 | `puffer_bench/cua/` | local computer-use track: game page, browser seats, vision + bot policies |
 | `puffer_bench/speedfit.py` | measure each model's real speed from logged games, for `--speeds` |
@@ -266,6 +267,22 @@ python tools/audit_rejects.py runs/t1/events.jsonl
 - The runner will not overwrite an existing `events.jsonl` without `--resume`.
 - API errors are retried 6 times (1 to 32 s apart). A game that still fails is "aborted"
   and left out of the results.
+- To finish an aborted game from where it stopped (not from turn 1), use `puffer_bench.resume`:
+
+  | Step | What happens |
+  | --- | --- |
+  | replay | same seed; each player gives back its logged answers, time and usage |
+  | check | the replay must rebuild the logged events exactly, or it stops (free) |
+  | live | from the abort point on, the real models answer |
+  | save | `game_end` gets `resumed: {from, turn, t_ms, first_error}` |
+
+  ```bash
+  python -m puffer_bench.resume runs/rep/s2-r3 --verify          # free check only
+  python -m puffer_bench.resume runs/rep/s2-r3 --out runs/rep/s2-r3-resumed
+  ```
+
+  This is fair because players see only the current game state (no chat history):
+  a fresh call at the abort point gets the same message the first run would have sent.
 - `audit_rejects.py` lists answers the bank did not know. Some are real (open lists are
   partial): check them and report a false-reject rate per model.
 
