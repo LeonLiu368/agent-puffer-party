@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v6"   # v6: own earlier rejects in this category; v5: clock in seconds; v4: rejects this turn
+PROMPT_VERSION = "v7"   # v7: own valid answers + points; v6: own earlier rejects; v5: clock in seconds
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -193,6 +193,10 @@ FLOOR_HINT = {
 }
 
 
+TIER_LABEL = {"plankton": "plankton", "tooclever": "too clever", "schooler": "schooler", "rare": "rare",
+              "deepcut": "deep cut", "krillion": "krillion"}
+VALID_SHOWN = 10                                     # newest valid answers listed
+
 REJECT_WHY = {"invalid": "not accepted", "repeat": "already used", "shallow": "too common"}
 
 
@@ -224,6 +228,12 @@ def build_user_message(obs: Observation) -> str:
             earlier.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
     if earlier:
         lines.append(f"Your answers rejected earlier in this category (not accepted, don't repeat): {', '.join(earlier)}.")
+    if obs.my_valid_answers:
+        shown = obs.my_valid_answers[-VALID_SHOWN:]
+        more = len(obs.my_valid_answers) - len(shown)
+        items = ", ".join(f"{a} ({TIER_LABEL.get(t, t)}, {pts})" for a, t, pts in shown)
+        lines.append(f"Your valid answers in this category, with points: {items}"
+                     + (f" (+{more} earlier)" if more else "") + ".")
     if obs.min_tier:
         lines.append(f"Rarity floor: common answers are rejected. {FLOOR_HINT.get(obs.min_tier, '')}".rstrip())
     if obs.strikes_left is not None:

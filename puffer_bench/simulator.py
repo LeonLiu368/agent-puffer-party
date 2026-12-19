@@ -104,7 +104,8 @@ class Game:
               reject: tuple[str, str] | None, attempts: int,
               floor: str | None = None, strikes_left: int | None = None,
               rejected: list[tuple[str, str]] | None = None,
-              earlier: list[tuple[str, str]] | None = None) -> Observation:
+              earlier: list[tuple[str, str]] | None = None,
+              mine: list[tuple[str, str, int]] | None = None) -> Observation:
         return Observation(
             category=cat.prompt, category_id=cat.id, used_answers=list(used),
             my_seat=p.seat, my_hearts=p.hearts, my_meter=p.meter,
@@ -115,6 +116,7 @@ class Game:
             players=[PlayerView(q.seat, q.agent.name, q.hearts, q.alive) for q in self.players],
             min_tier=floor, strikes_left=strikes_left, rejected_this_turn=list(rejected or []),
             my_earlier_rejects=list(earlier or []),
+            my_valid_answers=list(mine or []),
         )
 
     def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float, float]:
@@ -137,6 +139,7 @@ class Game:
         pops_on_cat = 0
         # each player's rejected answers in this category (not repeats: those are in `used`)
         cat_rejects: dict[int, list[tuple[str, str]]] = {q.seat: [] for q in self.players}
+        cat_valid: dict[int, list[tuple[str, str, int]]] = {q.seat: [] for q in self.players}   # (answer, tier, points)
         fuse = self._new_fuse()
         holder = self.rng.choice(self.players).seat
         self._log("game_start", seed=self.seed, players=names, category=cat.id,
@@ -166,7 +169,7 @@ class Game:
             while attempts < self.s.max_attempts_per_turn:
                 strikes_left = (self.s.strikes_per_turn - rejects) if self.s.strikes_per_turn else None
                 obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left, rejected,
-                                 cat_rejects[p.seat])
+                                 cat_rejects[p.seat], cat_valid[p.seat])
                 try:
                     act, spent, wall = self._timed_act(p.agent, obs)
                 except AdapterError as e:
@@ -207,6 +210,7 @@ class Game:
                 tier = cat.tier(m.canonical)
                 pts = TIER_POINTS[tier]
                 used.append(m.canonical)
+                cat_valid[p.seat].append((m.canonical, tier, pts))
                 p.meter += pts
                 gained = False
                 if p.meter >= self.s.meter_target:
@@ -245,6 +249,7 @@ class Game:
                 cat = self._next_category(cat)
                 used, pops_on_cat = [], 0
                 cat_rejects = {q.seat: [] for q in self.players}
+                cat_valid = {q.seat: [] for q in self.players}
                 self._log("category", category=cat.id)
             fuse = self._new_fuse()
             holder = p.seat if (self.s.start_after_pop == "same" and p.alive) else self._next_alive(p.seat)

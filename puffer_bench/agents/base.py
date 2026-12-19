@@ -32,6 +32,7 @@ class Observation:
     strikes_left: int | None = None # "strikes" modifier: rejects left before the puffer pops
     rejected_this_turn: list[tuple[str, str]] = field(default_factory=list)  # (text, reason), oldest first
     my_earlier_rejects: list[tuple[str, str]] = field(default_factory=list)  # own rejects in earlier turns, this category
+    my_valid_answers: list[tuple[str, str, int]] = field(default_factory=list)  # own (answer, tier, points), this category
 
     def to_dict(self) -> dict:
         return asdict(self)

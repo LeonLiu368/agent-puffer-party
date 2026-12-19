@@ -149,7 +149,7 @@ def test_prompt_rules_and_version():
     for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "per token you write"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v6"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v7"
 
 
 def test_user_message_lists_every_rejected_answer_once():
@@ -232,3 +232,36 @@ def test_wordnet_synonyms_map_to_official_answers_only():
     assert c["insects"].validator.check("Ladybird").canonical == "Ladybug"
     assert c["prog_langs"].validator.check("Mercury").canonical is None
     assert c["stick_sports"].validator.check("Ball").canonical is None
+
+
+def test_user_message_shows_own_valid_answers_with_points():
+    from puffer_bench.agents.base import Observation
+    from puffer_bench.agents.openrouter import build_user_message
+    mine = [(f"G{i}", "rare", 60) for i in range(11)] + [("Kunzite", "deepcut", 85)]
+    obs = Observation("Name a gemstone", "gemstones", [], 0, 1, 0, 5000, 0, None, None, 0, my_valid_answers=mine)
+    msg = build_user_message(obs)
+    assert "Your valid answers in this category, with points:" in msg
+    assert "Kunzite (deep cut, 85) (+2 earlier)." in msg and "G0 " not in msg
+
+
+def test_simulator_tracks_own_valid_answers_per_category():
+    from puffer_bench.agents.base import Action, Agent
+    from puffer_bench.categories import Category
+    from puffer_bench.rules import Settings
+    from puffer_bench.simulator import Game
+    from puffer_bench.swap import make_policy
+
+    class Seq(Agent):
+        simulated_time = True
+        def __init__(self, name, moves):
+            self.name, self.moves, self.seen = name, moves, []
+        def act(self, obs):
+            self.seen.append(obs)
+            return Action(self.moves.pop(0) if self.moves else "", 500)
+
+    cat = Category("c", "Name a thing", "closed", {"A": [], "B": [], "C": [], "D": []},
+                   {"A": "plankton", "B": "rare", "C": "plankton", "D": "plankton"})
+    a, b = Seq("a", ["A", "B"]), Seq("b", ["C", "D"])
+    Game([a, b], [cat], 5, make_policy("never"), Settings(max_turns=3)).play()
+    first = a if a.seen[0].my_valid_answers == [] and len(a.seen) > 1 else b
+    assert len(first.seen[1].my_valid_answers) == 1 and first.seen[1].my_valid_answers[0][2] in (10, 60)
