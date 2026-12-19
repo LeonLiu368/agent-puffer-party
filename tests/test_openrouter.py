@@ -149,7 +149,7 @@ def test_prompt_rules_and_version():
     for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "per token you write"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v5"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v6"
 
 
 def test_user_message_lists_every_rejected_answer_once():
@@ -193,3 +193,42 @@ def test_prompt_states_the_clock_in_seconds():
     assert "3 + 5 = 8 seconds" in p and "Line 2 (the reason) is free." in p
     fast = system_prompt(5000, base_ms=3000, ms_per_token=10)
     assert "3 + 2.5 = 5.5 seconds" in fast and "free" not in fast
+
+
+def test_earlier_rejects_carry_across_turns_in_a_category():
+    from puffer_bench.agents.base import Action, Agent, Observation
+    from puffer_bench.agents.openrouter import build_user_message
+    from puffer_bench.categories import Category
+    from puffer_bench.rules import Settings
+    from puffer_bench.simulator import Game
+    from puffer_bench.swap import make_policy
+
+    class Seq(Agent):
+        simulated_time = True
+        def __init__(self, name, moves):
+            self.name, self.moves, self.seen = name, moves, []
+        def act(self, obs):
+            self.seen.append(obs)
+            return Action(self.moves.pop(0) if self.moves else "", 500)
+
+    ans = {f"A{i}": [] for i in range(20)}
+    cat = Category("c", "Name a thing", "closed", ans, {a: "plankton" for a in ans})
+    a = Seq("a", ["Mercury", "A1", "A3", "A5"])
+    b = Seq("b", ["A2", "A4", "A6"])
+    Game([a, b], [cat], 3, make_policy("never"), Settings(max_turns=4)).play()
+    later = [o for o in a.seen if o.attempts_this_turn == 0][1:]
+    assert later and later[0].my_earlier_rejects == [("Mercury", "invalid")]
+    msg = build_user_message(later[0])
+    assert "rejected earlier in this category (not accepted, don't repeat): Mercury." in msg
+    obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0)
+    assert "earlier" not in build_user_message(obs)
+
+
+def test_wordnet_synonyms_map_to_official_answers_only():
+    from puffer_bench.categories import DEFAULT_BANK, load_bank
+    c = {x.id: x for x in load_bank(DEFAULT_BANK)}
+    assert c["fruits"].validator.check("Carambola").canonical == "Star fruit"
+    assert c["fruits"].validator.check("Pitanga").canonical == "Surinam cherry"
+    assert c["insects"].validator.check("Ladybird").canonical == "Ladybug"
+    assert c["prog_langs"].validator.check("Mercury").canonical is None
+    assert c["stick_sports"].validator.check("Ball").canonical is None

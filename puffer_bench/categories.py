@@ -39,7 +39,8 @@ class Category:
 
     @classmethod
     def from_json(cls, d: dict) -> "Category":
-        answers = {x["answer"]: list(x.get("aliases", [])) for x in d["answers"]}
+        # aliases: Krillion's name variants; synonyms: WordNet names of the same thing (tools/synonyms.py)
+        answers = {x["answer"]: [*x.get("aliases", []), *x.get("synonyms", [])] for x in d["answers"]}
         tiers = {x["answer"]: x["tier"] for x in d["answers"] if x.get("tier")}
         for t in tiers.values():
             if t not in TIERS:

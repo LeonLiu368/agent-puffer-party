@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v5"   # v5: thinking cost in seconds; v4: all rejects this turn; v3: official bank
+PROMPT_VERSION = "v6"   # v6: own earlier rejects in this category; v5: clock in seconds; v4: rejects this turn
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -215,6 +215,15 @@ def build_user_message(obs: Observation) -> str:
             seen.add(key)
             parts.append(f"{text.strip() or '(empty answer)'} ({REJECT_WHY.get(reason, 'not accepted')})")
         lines.append(f"Rejected this turn: {', '.join(parts)}. Try a different one.")
+    now = {(t or "").strip().lower() for t, _ in rejected}
+    earlier, seen = [], set(now)
+    for text, reason in obs.my_earlier_rejects:      # own misses on earlier turns, this category
+        key = (text or "").strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            earlier.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
+    if earlier:
+        lines.append(f"Your answers rejected earlier in this category (not accepted, don't repeat): {', '.join(earlier)}.")
     if obs.min_tier:
         lines.append(f"Rarity floor: common answers are rejected. {FLOOR_HINT.get(obs.min_tier, '')}".rstrip())
     if obs.strikes_left is not None:

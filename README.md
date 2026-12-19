@@ -42,6 +42,7 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | --- | --- |
 | `tools/krillion_import.py` | builds the bank from 30 official Krillion daily-dive answer sheets → `data/categories.json` |
 | `data/krillion/DATA-NOTICE.md` | the source dataset's notice (kept with the data) |
+| `tools/synonyms.py`, `tools/wordnet.py` | adds WordNet synonyms of official answers (never new answers) |
 | `tools/audit_rejects.py` | lists answers a run rejected, to check for missing spellings |
 | `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (same first letter) |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
@@ -173,14 +174,24 @@ is not public, so an answer matches:
 | official name (case, accents, "the/a" ignored) | "the tempest" = The Tempest |
 | name without a "(...)" note, if no other answer has it | "Bulldog" = Bulldog (fish) |
 | with or without the category's own noun (hat, dance, cheese, tree, fish, bird, insect, dog) | "Bowler" = Bowler hat |
+| WordNet synonym of an official answer, in the category's own branch of WordNet | "Carambola" = Star fruit, "Ladybird" = Ladybug |
 | small typos, same first letter: 1 edit up to 8 letters, 2 above | "Salmonn" = Salmon |
+
+WordNet synonyms (2,220) sit in each answer's `synonyms` field. They never add an answer:
+a synonym that could mean two answers is dropped, and "Mercury" the planet never counts as
+a programming language.
 
 Rebuild:
 
 ```bash
 git clone --depth 1 https://github.com/Microhx/krillion-answers
 python tools/krillion_import.py krillion-answers
+npm pack wordnet-db && tar xzf wordnet-db-*.tgz      # WordNet 3.0 files
+python tools/synonyms.py package/dict
 ```
+
+WordNet 3.0 © 2006 Princeton University, used under the
+[WordNet license](https://wordnet.princeton.edu/license-and-commercial-use).
 
 ## Known limits
 
