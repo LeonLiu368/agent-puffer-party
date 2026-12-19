@@ -314,16 +314,11 @@ function pufferRows() {
   }
   // spots on the back
   [[13, 11], [16, 9], [11, 15], [19, 12]].forEach(([x, y]) => put(x, y, "p"));
-  // big eye, toward the front, drawn by hand: outline, white, pupil looking forward, one shine dot
-  ["..ooooo..",
-   ".oWWWWWo.",
-   "oWWWWWWWo",
-   "oWWWKKKWo",
-   "oWWKWKKKo",
-   "oWWKKKKKo",
-   "oWWWKKKWo",
-   ".oWWWWWo.",
-   "..ooooo.."].forEach((row, j) => [...row].forEach((c, i) => { if (c !== ".") put(17 + i, 10 + j, c); }));
+  // eye: a plain black dot, toward the front
+  [".KK.",
+   "KKKK",
+   "KKKK",
+   ".KK."].forEach((row, j) => [...row].forEach((c, i) => { if (c !== ".") put(21 + i, 12 + j, c); }));
   // cheek, mouth, side fin
   put(25, 19, "c"); put(26, 19, "c"); put(25, 20, "c");
   put(27, 18, "m"); put(28, 18, "m"); put(28, 17, "m");
