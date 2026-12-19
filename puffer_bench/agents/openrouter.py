@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v4"   # v4: all answers rejected this turn; v3: official bank, plain floor hints
+PROMPT_VERSION = "v5"   # v5: thinking cost in seconds; v4: all rejects this turn; v3: official bank
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -37,7 +37,7 @@ Rules:
 - A hidden timer (10-30 seconds) runs while players hold the puffer. If it runs out while you hold it, you lose a heart. At 0 hearts you are out.
 - Each new holder always gets at least 8 seconds.
 - Answers already used are not allowed. A wrong answer is rejected and you can try again, but time keeps running.
-- Time is counted from your output: every token you write, including any thinking, costs time.
+{time_rule}
 - Rarer valid answers earn more points (the most common answers 10, the rarest 100)."""
 METER_HEART = "\n- A full meter gives you an extra heart."
 REPLY_ONE = "\nReply with only your answer: a word or short name. No explanation, no punctuation."
@@ -50,8 +50,24 @@ EXPLAIN_REPLY = ("\nReply in exactly two lines. Line 1: only your answer, a word
 METER_HEART_MAX_TARGET = 1_000
 
 
-def system_prompt(meter_target: int, explain: bool = False) -> str:
-    return (SYSTEM_RULES + (METER_HEART if meter_target <= METER_HEART_MAX_TARGET else "")
+def _sec(ms: float) -> str:
+    return f"{ms / 1000:g}"
+
+
+def time_rule(base_ms: float, ms_per_token: float, explain: bool = False) -> str:
+    """The game clock in numbers, so a model can budget its thinking (virtual timing)."""
+    ex = 250
+    rule = (f"- The clock counts your output, not real time: each answer costs {_sec(base_ms)} seconds, "
+            f"plus {_sec(ms_per_token)} seconds per token you write, including any thinking. "
+            f"Example: thinking {ex} tokens makes one answer take {_sec(base_ms)} + {_sec(ex * ms_per_token)} "
+            f"= {_sec(base_ms + ex * ms_per_token)} seconds.")
+    return rule + (" Line 2 (the reason) is free." if explain else "")
+
+
+def system_prompt(meter_target: int, explain: bool = False, base_ms: float = 3000.0,
+                  ms_per_token: float = 20.0) -> str:
+    rules = SYSTEM_RULES.format(time_rule=time_rule(base_ms, ms_per_token, explain))
+    return (rules + (METER_HEART if meter_target <= METER_HEART_MAX_TARGET else "")
             + (EXPLAIN_REPLY if explain else REPLY_ONE))
 
 
@@ -246,7 +262,8 @@ class OpenRouterAgent(Agent):
         body: dict = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": system_prompt(obs.meter_target, self.explain)},
+                {"role": "system", "content": system_prompt(obs.meter_target, self.explain,
+                                                             self.base_ms, self.ms_per_token)},
                 {"role": "user", "content": build_user_message(obs)},
             ],
             "temperature": self.temperature,

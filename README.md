@@ -71,7 +71,10 @@ miss pops it. The game rules stay official.
 | **3 s + 20 ms/token** | **1** | **~190 turns, 0% capped** |
 | 4 s + 20 ms/token | 0 (every miss pops) | ~60 turns |
 
-Thinking still costs time on top: 250 thinking tokens = 5 s. Under `official` (2 hearts,
+Thinking still costs time on top: 250 thinking tokens = 5 s. Models are told the clock in
+numbers (prompt v5): "each answer costs 3 seconds, plus 0.02 seconds per token you write,
+including any thinking. Example: thinking 250 tokens makes one answer take 3 + 5 = 8 seconds."
+The numbers follow each player's own `base_ms` and `ms_per_token`. Under `official` (2 hearts,
 the meter refills them) games never end at any clock, so runs use `bench`.
 
 The 20 ms/token default is a rough guess, the same for every model. To charge each model

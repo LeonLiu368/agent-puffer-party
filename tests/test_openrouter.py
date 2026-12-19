@@ -146,10 +146,10 @@ def test_prompt_rules_and_version():
     sys600 = t.calls[0][2]["messages"][0]["content"]
     agent(t).act(obs(meter_target=5000))
     sys5000 = t.calls[1][2]["messages"][0]["content"]
-    for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "every token"):
+    for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "per token you write"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v4"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v5"
 
 
 def test_user_message_lists_every_rejected_answer_once():
@@ -184,3 +184,12 @@ def test_simulator_passes_the_turns_rejects():
     first = a if a.seen and a.seen[0] == [] and len(a.seen) >= 3 else b
     assert first.seen[1] == [("Zzz", "invalid")]
     assert first.seen[2][-1][1] in ("invalid", "repeat") and len(first.seen[2]) == 2
+
+
+def test_prompt_states_the_clock_in_seconds():
+    from puffer_bench.agents.openrouter import system_prompt
+    p = system_prompt(5000, explain=True)
+    assert "each answer costs 3 seconds, plus 0.02 seconds per token" in p
+    assert "3 + 5 = 8 seconds" in p and "Line 2 (the reason) is free." in p
+    fast = system_prompt(5000, base_ms=3000, ms_per_token=10)
+    assert "3 + 2.5 = 5.5 seconds" in fast and "free" not in fast
