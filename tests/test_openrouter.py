@@ -149,16 +149,20 @@ def test_prompt_rules_and_version():
     for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "per token you write"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v8"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v9"
 
 
-def test_user_message_lists_every_rejected_answer_once():
+def test_user_message_lists_own_answers_once_with_labels():
     from puffer_bench.agents.base import Observation
     from puffer_bench.agents.openrouter import build_user_message
-    obs = Observation("Name an insect", "insects", ["Ant"], 0, 1, 0, 5000, 3000, "Thrips", "invalid", 4,
-                      rejected_this_turn=[("Thrips", "invalid"), ("Ant", "repeat"), ("Thrips", "invalid"), ("", "invalid")])
+    mine = [("Thrips", "invalid", None, None, True), ("Ant", "repeat", None, None, True),
+            ("Thrips", "invalid", None, None, True), ("", "invalid", None, None, True)]
+    obs = Observation("Name an insect", "insects", ["Ant"], 0, 1, 0, 5000, 3000, "", "invalid", 4, my_answers=mine)
     msg = build_user_message(obs)
-    assert "Rejected this turn: Thrips (not accepted), Ant (already used), (empty answer) (not accepted)." in msg
+    assert ("Your answers in this category: Ant (rejected, already used, this turn), "
+            "Thrips (rejected, not accepted, this turn), (empty answer) (rejected, not accepted, this turn).") in msg
+    old = Observation("x", "c", [], 0, 1, 0, 5000, 0, "Zzz", "invalid", 1)          # no log: last reject still shown
+    assert "Zzz (rejected, not accepted, this turn)" in build_user_message(old)
 
 
 def test_simulator_passes_the_turns_rejects():
@@ -217,16 +221,15 @@ def test_earlier_rejects_carry_across_turns_in_a_category():
     b = Seq("b", ["A2", "A4", "A6"])
     Game([a, b], [cat], 3, make_policy("never"), Settings(max_turns=4)).play()
     later = [o for o in a.seen if o.attempts_this_turn == 0][1:]
-    assert later and later[0].my_earlier_rejects == [("Mercury", "invalid")]
+    assert later and later[0].my_answers[:2] == [("Mercury", "invalid", None, None, False), ("A1", "valid", "plankton", 10, False)]
     msg = build_user_message(later[0])
-    assert "rejected earlier in this category (not accepted, don't repeat): Mercury." in msg
-    b_later = [o for o in b.seen if o.attempts_this_turn == 0]
-    seen_m = [o for o in b_later if o.others_rejects]       # b may move first; later turns see a's miss
-    assert seen_m and seen_m[0].others_rejects == [("Mercury", "invalid")]
-    assert "Other players' answers rejected in this category: Mercury." in build_user_message(seen_m[0])
-    assert all(not o.others_rejects for o in a.seen)        # own rejects are not listed as others'
+    assert "Your answers in this category: Mercury (rejected, not accepted), A1 (accepted, plankton, 10 pts)" in msg
+    seen_m = [o for o in b.seen if any(t == "Mercury" for t, *_ in o.others_answers)]   # b sees a's miss
+    assert seen_m and ("Mercury", "invalid", None, None) in seen_m[0].others_answers
+    assert "Other players' answers in this category: Mercury (rejected, not accepted)" in build_user_message(seen_m[0])
+    assert all(t != "Mercury" for o in a.seen for t, *_ in o.others_answers)    # own answers are not listed as others'
     obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0)
-    assert "earlier" not in build_user_message(obs) and "Other players" not in build_user_message(obs)
+    assert "Your answers" not in build_user_message(obs) and "Other players" not in build_user_message(obs)
 
 
 def test_wordnet_synonyms_map_to_official_answers_only():
@@ -239,14 +242,15 @@ def test_wordnet_synonyms_map_to_official_answers_only():
     assert c["stick_sports"].validator.check("Ball").canonical is None
 
 
-def test_user_message_shows_own_valid_answers_with_points():
+def test_user_message_caps_own_answers_and_keeps_accepted():
     from puffer_bench.agents.base import Observation
     from puffer_bench.agents.openrouter import build_user_message
-    mine = [(f"G{i}", "rare", 60) for i in range(11)] + [("Kunzite", "deepcut", 85)]
-    obs = Observation("Name a gemstone", "gemstones", [], 0, 1, 0, 5000, 0, None, None, 0, my_valid_answers=mine)
+    mine = [(f"G{i}", "valid", "rare", 60, False) for i in range(21)] + [("Kunzite", "valid", "deepcut", 85, False)]
+    obs = Observation("Name a gemstone", "gemstones", [], 0, 1, 0, 5000, 0, None, None, 0, my_answers=mine,
+                      others_answers=[("Ruby", "valid", "plankton", 10), ("Ruby", "repeat", None, None)])
     msg = build_user_message(obs)
-    assert "Your valid answers in this category, with points:" in msg
-    assert "Kunzite (deep cut, 85) (+2 earlier)." in msg and "G0 " not in msg
+    assert "Kunzite (accepted, deep cut, 85 pts) (+2 earlier)." in msg and "G0 " not in msg
+    assert "Ruby (accepted, plankton, 10 pts)." in msg and "already used" not in msg
 
 
 def test_simulator_tracks_own_valid_answers_per_category():
@@ -268,16 +272,15 @@ def test_simulator_tracks_own_valid_answers_per_category():
                    {"A": "plankton", "B": "rare", "C": "plankton", "D": "plankton"})
     a, b = Seq("a", ["A", "B"]), Seq("b", ["C", "D"])
     Game([a, b], [cat], 5, make_policy("never"), Settings(max_turns=3)).play()
-    first = a if a.seen[0].my_valid_answers == [] and len(a.seen) > 1 else b
-    assert len(first.seen[1].my_valid_answers) == 1 and first.seen[1].my_valid_answers[0][2] in (10, 60)
+    first = a if a.seen[0].my_answers == [] and len(a.seen) > 1 else b
+    assert len(first.seen[1].my_answers) == 1 and first.seen[1].my_answers[0][3] in (10, 60)
 
 
-def test_others_rejects_cap_and_dedupe():
+def test_others_answers_cap_and_dedupe():
     from puffer_bench.agents.openrouter import build_user_message
-    rej = [(f"X{i}", "invalid") for i in range(50)] + [("x3", "invalid"), ("Mine", "invalid"), ("Lowly", "shallow")]
-    obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0, others_rejects=rej,
-                      my_earlier_rejects=[("Mine", "invalid")])
+    rej = [(f"X{i}", "invalid", None, None) for i in range(50)] + [("x3", "invalid", None, None), ("Lowly", "shallow", None, None)]
+    obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0, others_answers=rej)
     line = [l for l in build_user_message(obs).splitlines() if l.startswith("Other players")][0]
-    assert "Mine" not in line and "Lowly (too common)" in line and "earlier)" in line
+    assert "Lowly (rejected, too common)" in line and "(+11 earlier)" in line
     import re
     assert len(re.findall(r"\b[Xx]3\b", line)) == 1

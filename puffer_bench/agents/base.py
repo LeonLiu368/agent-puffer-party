@@ -31,9 +31,10 @@ class Observation:
     min_tier: str | None = None     # rarity floor (min_tier / dive modifiers): answers below this tier are rejected
     strikes_left: int | None = None # "strikes" modifier: rejects left before the puffer pops
     rejected_this_turn: list[tuple[str, str]] = field(default_factory=list)  # (text, reason), oldest first
-    my_earlier_rejects: list[tuple[str, str]] = field(default_factory=list)  # own rejects in earlier turns, this category
-    my_valid_answers: list[tuple[str, str, int]] = field(default_factory=list)  # own (answer, tier, points), this category
-    others_rejects: list[tuple[str, str]] = field(default_factory=list)  # other players' rejects, this category, oldest first
+    # this category's answers, oldest first. result: valid / invalid / repeat / shallow;
+    # tier and points only for valid ones
+    my_answers: list[tuple[str, str, str | None, int | None, bool]] = field(default_factory=list)  # + this_turn
+    others_answers: list[tuple[str, str, str | None, int | None]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)

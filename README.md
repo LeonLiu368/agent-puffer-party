@@ -78,16 +78,15 @@ including any thinking. Example: thinking 250 tokens makes one answer take 3 + 5
 The numbers follow each player's own `base_ms` and `ms_per_token`. Under `official` (2 hearts,
 the meter refills them) games never end at any clock, so runs use `bench`.
 
-### What each turn's message lists (prompt v8)
+### What each turn's message lists (prompt v9)
 
 | Line | Since |
 | --- | --- |
 | Category, used answers (all players), hearts, meter, time held | v1 |
-| Rejected this turn, with the reason | v4 |
 | Clock cost in seconds | v5 |
-| Your own answers rejected earlier in this category | v6 |
-| Your own valid answers in this category, with tier and points | v7 |
-| Other players' answers rejected in this category (newest 40) | v8 |
+| **Your answers in this category**: one line, each labelled `accepted, <tier>, <pts> pts` or `rejected, <reason>`, plus `this turn` (newest 20) | v9 (was 3 lines, v4–v7) |
+| **Other players' answers in this category**: one line, same labels (newest 40) | v9 (v8 listed rejects only) |
+| Reason line up to 40 words (was 12); still free on the clock | v9 |
 
 Calls stay stateless: each turn is one fresh request, and the message carries the game state.
 
@@ -330,7 +329,7 @@ Add options after `?`, for `openrouter:` and `cua:` players:
 | `reasoning` | `off`, `on`, `minimal`, `low`, `medium`, `high` |
 | `max_tokens` | output cap (defaults: text 256, cua 800) |
 | `temperature`, `label` | sampling temperature; name in the table |
-| `explain` | `on`: the model adds a reason (≤ 12 words) on a second line, after the answer. Logged as `usage.explain`, shown in the viewer. Its tokens are not charged on the game clock. Text players only |
+| `explain` | `on`: the model adds a reason (≤ 40 words) on a second line, after the answer. Logged as `usage.explain`, shown in the viewer. Its tokens are not charged on the game clock. Text players only |
 | `base_ms`, `ms_per_token` | this player's virtual time cost (text players; overrides `--speeds`) |
 
 Set `reasoning` on purpose. Some models think only sometimes; with a small

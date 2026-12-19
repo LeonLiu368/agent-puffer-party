@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v8"   # v8: other players' rejects; v7: own valid answers + points; v6: own earlier rejects; v5: clock in seconds
+PROMPT_VERSION = "v9"   # v9: one labelled line for own answers, one for others', 40-word reasons; v8: other players' rejects; v7: own valid answers + points; v6: own earlier rejects; v5: clock in seconds
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -45,7 +45,7 @@ REPLY_ONE = "\nReply with only your answer: a word or short name. No explanation
 # explain=on: the answer comes first, so the reason cannot change it. The reason's tokens
 # are not charged on the game clock (see OpenRouterAgent.act).
 EXPLAIN_REPLY = ("\nReply in exactly two lines. Line 1: only your answer, a word or short name, "
-                 "no punctuation. Line 2: why you picked it, in at most 12 words.")
+                 "no punctuation. Line 2: why you picked it, in at most 40 words.")
 # Above this target an extra heart is out of reach in a normal game, so don't promise one.
 METER_HEART_MAX_TARGET = 1_000
 
@@ -81,7 +81,7 @@ def split_reply(text: str) -> tuple[str, str]:
         return "", ""
     reason = " ".join(lines[1:])
     reason = re.sub(r"^(line 2|reason|why)\s*[:\-]\s*", "", reason, flags=re.I).strip()
-    return lines[0], reason[:300]
+    return lines[0], reason[:600]
 
 # transport(url, headers, body) -> (status_code, parsed_json_or_None)
 Transport = Callable[[str, dict, dict], "tuple[int, dict | None]"]
@@ -195,10 +195,34 @@ FLOOR_HINT = {
 
 TIER_LABEL = {"plankton": "plankton", "tooclever": "too clever", "schooler": "schooler", "rare": "rare",
               "deepcut": "deep cut", "krillion": "krillion"}
-VALID_SHOWN = 10                                     # newest valid answers listed
-OTHERS_SHOWN = 40                                    # newest rejects by other players listed
+MINE_SHOWN = 20                                      # newest own answers listed
+OTHERS_SHOWN = 40                                    # newest answers by other players listed
 
 REJECT_WHY = {"invalid": "not accepted", "repeat": "already used", "shallow": "too common"}
+
+
+def label(result: str, tier: str | None, pts: int | None, this_turn: bool = False) -> str:
+    if result == "valid":
+        out = f"accepted, {TIER_LABEL.get(tier, tier)}, {pts} pts"
+    else:
+        out = f"rejected, {REJECT_WHY.get(result, 'not accepted')}"
+    return out + (", this turn" if this_turn else "")
+
+
+def answer_line(items, this_turn, cap: int) -> str:
+    """'A (accepted, rare, 60 pts), B (rejected, not accepted)'. Each answer once, oldest
+    first: where it was accepted, else at its latest try. Only the newest `cap` are shown."""
+    last: dict[str, int] = {}
+    for k, (text, result, *_ ) in enumerate(items):
+        key = (text or "").strip().lower()
+        if key not in last or items[last[key]][1] != "valid":
+            last[key] = k
+    keep = sorted(last.values())
+    shown = keep[-cap:]
+    parts = [f"{(items[k][0] or '').strip() or '(empty answer)'} ({label(*items[k][1:4], this_turn[k] if this_turn else False)})"
+             for k in shown]
+    more = len(keep) - len(shown)
+    return ", ".join(parts) + (f" (+{more} earlier)" if more else "")
 
 
 def build_user_message(obs: Observation) -> str:
@@ -209,43 +233,13 @@ def build_user_message(obs: Observation) -> str:
         f"Your hearts: {obs.my_hearts}. Your meter: {obs.my_meter}/{obs.meter_target}.",
         f"You have held the puffer for {obs.held_for_ms / 1000:.1f} s.",
     ]
-    rejected = obs.rejected_this_turn or ([(obs.last_reject, obs.last_reject_reason or "invalid")]
-                                          if obs.last_reject is not None else [])
-    if rejected:
-        seen, parts = set(), []
-        for text, reason in rejected:              # each answer once, oldest first
-            key = (text or "").strip().lower()
-            if key in seen:
-                continue
-            seen.add(key)
-            parts.append(f"{text.strip() or '(empty answer)'} ({REJECT_WHY.get(reason, 'not accepted')})")
-        lines.append(f"Rejected this turn: {', '.join(parts)}. Try a different one.")
-    now = {(t or "").strip().lower() for t, _ in rejected}
-    earlier, seen = [], set(now)
-    for text, reason in obs.my_earlier_rejects:      # own misses on earlier turns, this category
-        key = (text or "").strip().lower()
-        if key and key not in seen:
-            seen.add(key)
-            earlier.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
-    if earlier:
-        lines.append(f"Your answers rejected earlier in this category (not accepted, don't repeat): {', '.join(earlier)}.")
-    others = []
-    for text, reason in reversed(obs.others_rejects):  # newest first while picking, so the cap keeps the newest
-        key = (text or "").strip().lower()
-        if key and key not in seen:
-            seen.add(key)
-            others.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
-    if others:
-        shown = others[:OTHERS_SHOWN][::-1]
-        more = len(others) - len(shown)
-        lines.append(f"Other players' answers rejected in this category: {', '.join(shown)}"
-                     + (f" (+{more} earlier)" if more else "") + ".")
-    if obs.my_valid_answers:
-        shown = obs.my_valid_answers[-VALID_SHOWN:]
-        more = len(obs.my_valid_answers) - len(shown)
-        items = ", ".join(f"{a} ({TIER_LABEL.get(t, t)}, {pts})" for a, t, pts in shown)
-        lines.append(f"Your valid answers in this category, with points: {items}"
-                     + (f" (+{more} earlier)" if more else "") + ".")
+    mine = [(t, r, tier, pts, now) for t, r, tier, pts, now in obs.my_answers]
+    if not mine and obs.last_reject is not None:      # older callers: only the last reject is known
+        mine = [(obs.last_reject, obs.last_reject_reason or "invalid", None, None, True)]
+    if mine:
+        lines.append("Your answers in this category: " + answer_line([m[:4] for m in mine], [m[4] for m in mine], MINE_SHOWN) + ".")
+    if obs.others_answers:
+        lines.append("Other players' answers in this category: " + answer_line(obs.others_answers, None, OTHERS_SHOWN) + ".")
     if obs.min_tier:
         lines.append(f"Rarity floor: common answers are rejected. {FLOOR_HINT.get(obs.min_tier, '')}".rstrip())
     if obs.strikes_left is not None:

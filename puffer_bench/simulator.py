@@ -104,9 +104,9 @@ class Game:
               reject: tuple[str, str] | None, attempts: int,
               floor: str | None = None, strikes_left: int | None = None,
               rejected: list[tuple[str, str]] | None = None,
-              earlier: list[tuple[str, str]] | None = None,
-              mine: list[tuple[str, str, int]] | None = None,
-              others: list[tuple[str, str]] | None = None) -> Observation:
+              log: list[tuple] | None = None, turn: int | None = None) -> Observation:
+        # log: this category's landed attempts by everyone, in order: (seat, text, result, tier, points, turn)
+        log = log or []
         return Observation(
             category=cat.prompt, category_id=cat.id, used_answers=list(used),
             my_seat=p.seat, my_hearts=p.hearts, my_meter=p.meter,
@@ -116,9 +116,8 @@ class Game:
             attempts_this_turn=attempts,
             players=[PlayerView(q.seat, q.agent.name, q.hearts, q.alive) for q in self.players],
             min_tier=floor, strikes_left=strikes_left, rejected_this_turn=list(rejected or []),
-            my_earlier_rejects=list(earlier or []),
-            my_valid_answers=list(mine or []),
-            others_rejects=list(others or []),
+            my_answers=[(t, r, tier, pts, n == turn) for q, t, r, tier, pts, n in log if q == p.seat],
+            others_answers=[(t, r, tier, pts) for q, t, r, tier, pts, _ in log if q != p.seat],
         )
 
     def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float, float]:
@@ -139,10 +138,8 @@ class Game:
         cat = self._next_category()
         used: list[str] = []
         pops_on_cat = 0
-        # each player's rejected answers in this category (not repeats: those are in `used`)
-        cat_rejects: dict[int, list[tuple[str, str]]] = {q.seat: [] for q in self.players}
-        cat_valid: dict[int, list[tuple[str, str, int]]] = {q.seat: [] for q in self.players}   # (answer, tier, points)
-        cat_log: list[tuple[int, str, str]] = []    # every player's rejects in this category, in order: (seat, text, reason)
+        # every landed attempt in this category, in order: (seat, text, result, tier, points, turn)
+        cat_log: list[tuple] = []
         fuse = self._new_fuse()
         holder = self.rng.choice(self.players).seat
         self._log("game_start", seed=self.seed, players=names, category=cat.id,
@@ -172,8 +169,7 @@ class Game:
             while attempts < self.s.max_attempts_per_turn:
                 strikes_left = (self.s.strikes_per_turn - rejects) if self.s.strikes_per_turn else None
                 obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left, rejected,
-                                 cat_rejects[p.seat], cat_valid[p.seat],
-                                 [(t, r) for q, t, r in cat_log if q != p.seat])
+                                 cat_log, turns)
                 try:
                     act, spent, wall = self._timed_act(p.agent, obs)
                 except AdapterError as e:
@@ -201,6 +197,7 @@ class Game:
                 if why:
                     reject = (act.answer, why)
                     rejected.append(reject)
+                    cat_log.append((p.seat, act.answer, why, None, None, turns))
                     rejects += 1
                     self._log("attempt", seat=p.seat, text=act.answer, result=why,
                               canonical=m.canonical if m else None,
@@ -214,7 +211,7 @@ class Game:
                 tier = cat.tier(m.canonical)
                 pts = TIER_POINTS[tier]
                 used.append(m.canonical)
-                cat_valid[p.seat].append((m.canonical, tier, pts))
+                cat_log.append((p.seat, m.canonical, "valid", tier, pts, turns))
                 p.meter += pts
                 gained = False
                 if p.meter >= self.s.meter_target:
@@ -230,8 +227,6 @@ class Game:
                 break
             if status == "aborted":
                 break
-            cat_rejects[p.seat].extend(r for r in rejected if r[1] != "repeat")
-            cat_log.extend((p.seat, t, r) for t, r in rejected if r != "repeat")
             self._log("turn_end", seat=p.seat, outcome="pass" if passed else "pop",
                       held_ms=round(held, 1), attempts=attempts)
             if passed:
@@ -253,8 +248,6 @@ class Game:
             if self.swap.decide(swap_state, self.rng):
                 cat = self._next_category(cat)
                 used, pops_on_cat = [], 0
-                cat_rejects = {q.seat: [] for q in self.players}
-                cat_valid = {q.seat: [] for q in self.players}
                 cat_log = []
                 self._log("category", category=cat.id)
             fuse = self._new_fuse()
