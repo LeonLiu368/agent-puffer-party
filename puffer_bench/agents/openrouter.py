@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"   # v3: official Krillion bank, plain rarity-floor hints
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -169,9 +169,10 @@ def parse_answer(text: str) -> str:
 # What a rarity floor means, in words a player can act on (tiers come from how many of
 # 100 people would name the answer; see README "Answer bank").
 FLOOR_HINT = {
-    "schooler": "Only answers that fewer than about 80 in 100 people would name count.",
-    "rare": "Only uncommon answers count: ones fewer than about 20 in 100 people would name.",
-    "deepcut": "Only very obscure answers count: ones fewer than about 3 in 100 people would name.",
+    # Krillion's tiers come from how many players gave an answer; exact cut points are not public
+    "schooler": "Only answers that are not among the most common ones count.",
+    "rare": "Only uncommon answers count: ones few players would think of.",
+    "deepcut": "Only very obscure answers count: ones almost no player would think of.",
     "krillion": "Only the single most obscure answer counts.",
 }
 

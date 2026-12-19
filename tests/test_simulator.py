@@ -1,7 +1,7 @@
 import random
 
 from puffer_bench.agents.base import Action, Agent
-from puffer_bench.categories import Category, load_bank, parse_txt, DEFAULT_BANK
+from puffer_bench.categories import Category, load_bank, DEFAULT_BANK
 from puffer_bench.rules import Settings
 from puffer_bench.runner import run_games, strip_wall, summarize
 from puffer_bench.simulator import Game
@@ -9,12 +9,10 @@ from puffer_bench.swap import Always, Never, PoolThreshold, SwapState, make_poli
 
 
 def small_cats(n=3):
-    text = ""
+    cats = []
     for i in range(n):
-        text += f"@c{i} | Name a thing {i} | open\n" + ", ".join(f"Thing{i}x{j:03d}" for j in range(60)) + "\n"
-    cats = parse_txt(text)
-    for c in cats:
-        c.tiers = {a: "plankton" for a in c.answers}
+        answers = {f"Thing{i}x{j:03d}": [] for j in range(60)}
+        cats.append(Category(f"c{i}", f"Name a thing {i}", "open", answers, {a: "plankton" for a in answers}))
     return cats
 
 
@@ -185,3 +183,36 @@ def test_only_the_rare_preset_has_a_fixed_floor():
     from puffer_bench.rules import PRESETS
     assert Settings().min_tier is None
     assert {k for k, v in PRESETS.items() if Settings(**v).min_tier} == {"rare"}
+
+
+def test_bank_is_official_only():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    from krillion_import import PROMPTS
+    raw = __import__("json").loads(DEFAULT_BANK.read_text())
+    assert [c["id"] for c in raw] == list(PROMPTS)
+    for c in raw:
+        assert c["prompt"] == PROMPTS[c["id"]] and c["source_date"] <= "2026-11-30"
+
+
+def test_import_strips_notes_unless_names_clash():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    from krillion_import import build_category
+    sheet = {"prompt": "p", "date": "2026-01-01", "answers": {
+        "Bulldog (fish)": "deepcut", "Hybrid catfish (A)": "rare", "Hybrid catfish (B)": "rare",
+        "Salmon": "plankton", "Salmon (Atlantic)": "schooler"}}
+    names = {a["answer"]: a["aliases"] for a in build_category("x", sheet)["answers"]}
+    assert names["Bulldog"] == ["Bulldog (fish)"]
+    assert "Hybrid catfish (A)" in names and "Hybrid catfish (B)" in names
+    assert "Salmon" in names and "Salmon (Atlantic)" in names
+
+
+def test_category_noun_is_optional():
+    c = {x.id: x for x in load_bank(DEFAULT_BANK)}
+    hats = c["headwear"].validator
+    assert hats.check("Bowler").canonical == "Bowler hat"
+    assert hats.check("Fedora hat").canonical == "Fedora"
+    assert c["fruits"].validator.check("Passion").canonical is None   # "fruit" is never dropped

@@ -40,11 +40,9 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 
 | Path | What it does |
 | --- | --- |
-| `data/categories.txt` | 30 categories, hand-written seed answers: `Answer\|alias\|alias`, plus hand-set tiers |
-| `tools/wordnet_answers.py` | grows open categories from WordNet → `data/extra/<category>.json` |
-| `tools/krillion_import.py` | Krillion's official daily-dive answers + tiers for 22 matching prompts → `data/krillion/<category>.json` |
-| `tools/rate_familiarity.py` | an LLM rates how many of 100 adults would name each answer → `data/ratings.json` |
-| `tools/build_tiers.py` | merges seed + Krillion + WordNet answers, sets the 6 tiers → `data/categories.json` |
+| `tools/krillion_import.py` | builds the bank from 30 official Krillion daily-dive answer sheets → `data/categories.json` |
+| `data/krillion/DATA-NOTICE.md` | the source dataset's notice (kept with the data) |
+| `tools/audit_rejects.py` | lists answers a run rejected, to check for missing spellings |
 | `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (same first letter) |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
@@ -87,99 +85,89 @@ turns output tokens into time, and reports results at several time pressures.
 
 ## Answer bank
 
+**Every prompt, answer and tier is Krillion's own** (official daily-dive answer sheets).
+Nothing is written or rated by us.
+
 | | Count |
 | --- | --- |
-| Categories | 30 (5 closed lists, 25 open) |
-| Answers | 19,333 (2,110 hand-written, rest from Krillion's sheets and WordNet) |
-| Answers with Krillion's own tier | 14,395, in 22 categories |
+| Categories | 30, each one official daily-dive prompt, shown to models word for word |
+| Answers | 53,433 (the publisher's full accepted list for each prompt) |
+| Tiers | 100% official |
 
-How it is built:
+Source: [Microhx/krillion-answers](https://github.com/Microhx/krillion-answers), rows with
+`source = official` (publisher reveal data, up to 2026-11-30). Not official, not affiliated;
+rights stay with Krillion's publisher. Its `DATA-NOTICE.md` is kept in `data/krillion/`.
 
-1. **Seed**: `data/categories.txt`, written by hand. Seed answers are always kept.
-2. **Krillion**: `tools/krillion_import.py` takes Krillion's official answer sheet for the 22
-   prompts that match ours (newest sheet per prompt, up to 2026-11-30). Its answers are
-   added, even to closed lists (Edward III as a Shakespeare play), and **its tier wins**.
-3. **Grow**: `tools/wordnet_answers.py` takes every noun under a category's WordNet sense
-   (e.g. everything under *mammal*), minus noisy branches (teeth under *bone*). Closed
-   categories (countries, US states, elements, Shakespeare, European capitals) are not grown.
-4. **Rate**: `tools/rate_familiarity.py` asks a rater model, *not one of the benchmarked
-   players* (default `anthropic/claude-haiku-5.5`): "of 100 adults with one minute, how many
-   would name this?" It also flags grown answers a fair judge would reject (generic words like
-   "contact sport"); those are dropped unless Krillion accepts them. Full bank: ~$0.15.
-5. **Tier** (`build_tiers.py`). Order: hand-set tiers → Krillion's tier → rating. Ratings
-   use fixed cut points, so list length does not matter. The cut points were fitted to Krillion's own tiers (see "Compared with Krillion"):
-
-| Tier | Rated n of 100 | Example (mammals) |
+| Category | Official prompt | Answers |
 | --- | --- | --- |
-| plankton | 80+ | Dog 95, Lion 80 |
-| schooler | 20–79 | Giraffe 65, Gibbon 30, Otter 20 |
-| rare | 3–19 | Sloth 15, Pika 5 |
-| deep cut | 0–2 | Kinkajou 2, Okapi 1 |
-| too clever / krillion | set by hand, or Krillion's | Platypus / Solenodon |
+| us_states | Name a US state | 50 |
+| shakespeare | Name a Shakespeare play | 44 |
+| greek_gods | Name a Greek god or goddess | 80 |
+| fruits | Name a fruit | 828 |
+| dog_breeds | Name a dog breed | 113 |
+| birds | Name a type of living bird (general types; species names are grouped) | 856 |
+| instruments | Name a musical instrument | 3,118 |
+| colors | Name a one-word color | 538 |
+| headwear | Name a style of hat | 65 |
+| board_games | Name a board game | 90 |
+| cheeses | Name a type of cheese | 61 |
+| euro_capitals | Name the capital city of a European country | 51 |
+| prog_langs | Name a programming language | 78 |
+| pasta | Name a pasta shape | 57 |
+| car_brands | Name a car brand | 7,938 |
+| herbs_spices | Name an herb or spice | 71 |
+| dances | Name a style of dance | 92 |
+| kitchen_utensils | Name a kitchen utensil | 57 |
+| gemstones | Name a gemstone | 64 |
+| insects | Name an insect | 52 |
+| currencies | Name a current national or shared currency | 79 |
+| bones | Name a bone in the human body | 58 |
+| living_fish | Name a living fish | 37,016 |
+| carnivorous_mammals | Name a carnivorous mammal | 1,439 |
+| tree_species | Name a species of tree | 75 |
+| euro_countries | Name a European country | 55 |
+| big_languages | Name a language with more than 10 million total speakers | 123 |
+| root_vegetables | Name a root vegetable | 40 |
+| stick_sports | Name a sport played with a stick, bat, or club | 166 |
+| ium_elements | Name a chemical element whose name ends in "-ium" | 79 |
 
-Without `data/ratings.json`, tiers fall back to `wordfreq`, which is weak on names made of
-common words ("Hand cheese" scores above "Cheddar"). Rebuild:
+Tiers (set by Krillion from its players' answers):
+
+| Tier | Points | Answers |
+| --- | --- | --- |
+| plankton | 10 | most common |
+| too clever | 15 | Krillion's own label, set per prompt (scores low) |
+| schooler | 30 | common |
+| rare | 60 | uncommon |
+| deep cut | 85 | very rare |
+| krillion | 100 | the single rarest, 1–2 per prompt |
+
+### Matching
+
+An answer not on the official list is rejected, as in Krillion. Krillion's own alias list
+is not public, so an answer matches:
+
+| Rule | Example |
+| --- | --- |
+| official name (case, accents, "the/a" ignored) | "the tempest" = The Tempest |
+| name without a "(...)" note, if no other answer has it | "Bulldog" = Bulldog (fish) |
+| with or without the category's own noun (hat, dance, cheese, tree, fish, bird, insect, dog) | "Bowler" = Bowler hat |
+| small typos, same first letter: 1 edit up to 8 letters, 2 above | "Salmonn" = Salmon |
+
+Rebuild:
 
 ```bash
-git clone https://github.com/Microhx/krillion-answers
+git clone --depth 1 https://github.com/Microhx/krillion-answers
 python tools/krillion_import.py krillion-answers
-npm pack wordnet-db && tar xzf wordnet-db-*.tgz     # WordNet 3.0 files
-python tools/wordnet_answers.py package/dict
-python tools/build_tiers.py
-OPENROUTER_API_KEY=... python tools/rate_familiarity.py   # only rates new answers
-python tools/build_tiers.py
 ```
 
-WordNet 3.0 © 2006 Princeton University, used under the
-[WordNet license](https://wordnet.princeton.edu/license-and-commercial-use).
+## Known limits
 
-### How accurate is it? (checked 2026-12-18)
-
-| Check | Result |
-| --- | --- |
-| Model answers from 1,229 test-game turns that count | 83% (old bank) → 92% (WordNet) → **95%** (+ Krillion) |
-| Answers rejected by the old bank that now count | 110 of 214 |
-| Trap answers wrongly accepted (Dolphin as a fish, Tulip as a tree) | **1 of 108** (Coal → Coral, a typo match). With Krillion's lists: 0 of 96 (Salt as a spice now counts, as in Krillion) |
-| Hand check of 89 random grown answers | ~83 fine, 6 borderline (Couscous as pasta), 0 absurd |
-| Tier order, same rater run twice | rank correlation 0.89–0.92 |
-| Same tier on a re-run | ~65% (all but 1% within one tier) |
-| Second rater (Mistral Large 4) | same order (0.87), but rates ~2× higher, so cut points are rater-specific |
-
-### Compared with Krillion (checked 2026-12-18, locally)
-
-A third-party dataset ([Microhx/krillion-answers](https://github.com/Microhx/krillion-answers))
-has Krillion's official daily-dive answer sheets with tiers up to 2026-11-30. 22 of its prompts
-match our categories ("Name a dog breed", "Name a type of cheese", ...). Those sheets are now
-in `data/krillion/`, with the dataset's `DATA-NOTICE.md` (not official; rights stay with
-Krillion's publisher; for reference and research). The table below is the check *before*
-they were merged: how well our own rating matched Krillion's tiers.
-
-| | Result |
-| --- | --- |
-| Answers in both lists | 1,693 |
-| Same tier as Krillion | 55% (old cut points 40/15/3) → **63%** (80/20/3) |
-| Within one tier | 94% → **96%** |
-| Lean | old: we rated 546 answers more common than Krillion, 213 rarer. Now 331 vs 303 |
-| Held-out check (fit on 11 categories, test on the other 11, 5 splits) | ~55% → ~60% same tier |
-| Coverage of Krillion's list | before merge: US states 100%, bones 98%, fruits 13%, car brands 1% of 7,938. Now 100% (Astana and Luxembourg City added to European capitals) |
-
-Krillion's tiers per prompt (median): 4 plankton, 14 schooler, 38 rare, 139 deep cut.
-
-So: accept/reject is good; the order of rarity is stable; the exact tier near a cut point is
-noisy. The bank is fixed, so every model is scored by the same tiers.
-
-Matching rules that keep false accepts low (`validator.py`, `build_tiers.py`): a typo match
-must keep the first letter, allows 1 edit up to 8 letters (2 above, counted on the shorter
-word); grown one-word aliases that are much more common than the answer ("dolphin" for
-dolphinfish) are dropped.
-
-## Known limits (phase 1)
-
-- 22 categories use Krillion's daily-dive lists; 8 (countries, elements, mammals, fish,
-  trees, ...) do not. Daily-dive prompts are sometimes narrower than ours. The other open
-  categories are still partial (very niche terms can be missing), so an agent can give a fair
-  answer that is rejected. Every rejected answer is logged.
-- Outside Krillion's sheets, rarity is one LLM's estimate (see "Answer bank").
+- Krillion's hidden aliases and grouping are not public. A fair answer can be rejected when
+  the list only has a longer or grouped name: "Dulcimer" (list: Hammered dulcimer, ...),
+  "Weta" (the insect list has 52 general types). Run `tools/audit_rejects.py` after a run and
+  report the false-reject rate per model.
+- Each prompt's tiers come from one daily game. Small sheets (40–90 answers) have coarse tiers.
 - Under the official rules, a player who always answers in under 8 s only pops when out of
   answers, and the meter refills hearts. Games between fast players may never end.
 
@@ -187,16 +175,16 @@ dolphinfish) are dropped.
 
 | Preset | Settings | Median game, fast bots* |
 | --- | --- | --- |
-| `official` | real defaults | never ends (cap hit in 100% of games) |
-| `bench` | meter target 5000 (no heart refill), 1 life | 180 turns |
+| `official` | real defaults | rarely ends (cap hit in 43 of 50 games) |
+| `bench` | meter target 5000 (no heart refill), 1 life | 71 turns |
 | `rare` | `bench` + only rare answers or rarer count, from the first turn (our own modifier) | see below |
 
 `bench` changes only limits that appear in the game's own code (`MAX_METER_TARGET` 5000,
 lives). `rare` adds one benchmark-only modifier, see `Settings` in `puffer_bench/rules.py`.
-*2 strong + 2 weak bots that answer in about 1 s, 200 games each.
+*2 `plankton-bot` + 2 `deep-bot`, 100 games (official: 50), 2026-12-19.
 
 Only the `rare` preset turns this on; every other preset has no fixed floor. Models are told
-what it means in plain words ("only answers fewer than about 20 in 100 people would name").
+what it means in plain words ("only uncommon answers count: ones few players would think of").
 A common answer is rejected as "too common" and costs the attempt.
 
 ### Rare mode: what to measure
@@ -204,13 +192,13 @@ A common answer is rejected as "too common" and costs the attempt.
 The interesting number is the **"too common" rejection rate**: does a model know which
 answers are rare? Bots read the bank, so they never give a too-common answer; their games
 only check that the mode works. Bot check (2 `plankton-bot` + 2 `deep-bot`, default speed,
-100 games each, 2026-12-18):
+100 games each, official bank, 2026-12-19):
 
 | | `bench` | `rare` |
 | --- | --- | --- |
-| Median game | 93 turns | 51 turns |
-| plankton-bot win rate | 40.5% | 33.5% |
-| deep-bot win rate | 9.5% | 16.5% |
+| Median game | 71 turns | 40 turns |
+| plankton-bot win rate | 34% | 20% |
+| deep-bot win rate | 16% | 30% |
 
 ## Running a trial (T1, T2)
 
