@@ -555,7 +555,7 @@ function build(game) {
   for (const f of frames) { if (f.kind === "pop" || f.kind === "start") r0 = 0; if (f.fuseStart) r0 = Math.max(r0, f.fuseStart); f.r0 = r0 || null; }
   const color = Object.fromEntries(seats.map((s, k) => [s, COLORS[k % COLORS.length]]));
   const maxHearts = Object.fromEntries(seats.map(s => [s, Math.max(...frames.map(f => f.hearts[s]))]));
-  return {seed: game.seed, seats, names, target, frames, promptOf, rules, color, maxHearts,
+  return {seed: game.seed, rep: game.rep, game, seats, names, target, frames, promptOf, rules, color, maxHearts,
           status: (ev.find(e => e.event === "game_end") || {}).status};
 }
 
@@ -656,9 +656,9 @@ function mountGame(game) {
   $("marks").innerHTML = fr.map((f, k) => f.kind === "pop" ? mark(k, "var(--coral)") : f.kind === "category" ? mark(k, "var(--ok)") : "").join("");
   $("log").innerHTML = fr.map((f, k) => logRow(f, k)).join("");
   const won = G.seats.find(s => fr[fr.length - 1].place[s] === 1);
-  $("meta").textContent = `Seed ${G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
-    (won !== undefined ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`);
-  try { history.replaceState(null, "", "#game-" + G.seed); } catch (e) {}
+  $("meta").textContent = `Seed ${G.seed}${G.rep ? " (rep " + G.rep + ")" : ""} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
+    (won !== undefined && G.status !== "aborted" ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`);
+  try { if (typeof DB !== "undefined" && DB) history.replaceState(null, "", "#game-" + (DB.games.indexOf(G.game) + 1)); } catch (e) {}
   go(0);
 }
 const mark = (k, c) => `<b style="left:${(100 * k / Math.max(1, G.frames.length - 1)).toFixed(2)}%;background:${c}"></b>`;
@@ -968,21 +968,27 @@ new ResizeObserver(refit).observe($("stage")); addEventListener("resize", refit)
 
 // ---------- loading ----------
 function parseJsonl(text) {
-  const games = new Map();
+  const games = [], cur = new Map();       // a second game_start for a seed starts a repeat game
   for (const line of text.split("\n")) {
     if (!line.trim()) continue;
     let e; try { e = JSON.parse(line); } catch (err) { continue; }
-    const key = e.game_seed ?? e.seed ?? 0;
-    if (!games.has(key)) games.set(key, []);
-    games.get(key).push(e);
+    const seed = e.game_seed ?? e.seed ?? 0;
+    if (!cur.has(seed) || e.event === "game_start") {
+      const rep = games.filter(g => g.seed === seed).length + 1;
+      cur.set(seed, {seed, ...(rep > 1 ? {rep} : {}), events: []});
+      games.push(cur.get(seed));
+    }
+    cur.get(seed).events.push(e);
   }
-  return [...games].map(([seed, events]) => ({seed, events}));
+  return games;
 }
-function winnerOf(g) {
+function winnerOf(g) {      // only a finished game has a winner (an aborted one stops with several still in)
   const s = g.events.find(e => e.event === "game_start"), end = g.events.find(e => e.event === "game_end");
+  if (end && end.status === "aborted") return null;
   const w = end && s ? Object.entries(end.places || {}).find(([, p]) => p === 1) : null;
   return w ? s.players[w[0]] : null;
 }
+const abortedOf = g => (g.events.find(e => e.event === "game_end") || {}).status === "aborted";
 function runResults(run) {
   const games = DB.games.filter(g => (g.run || "") === run), acc = {};
   for (const g of games) {
@@ -1011,13 +1017,13 @@ function load(db) {
   if (!ok) return;
   const runs = [...new Set(DB.games.map(g => g.run || ""))];
   const opt = k => { const g = DB.games[k], w = winnerOf(g);
-    return `<option value="${k}">Game ${k + 1} · seed ${esc(g.seed)}${w ? " · " + esc(w) + " won" : ""}</option>`; };
+    return `<option value="${k}">Game ${k + 1} · seed ${esc(g.seed)}${g.rep ? " rep " + g.rep : ""}${w ? " · " + esc(w) + " won" : abortedOf(g) ? " · aborted" : ""}</option>`; };
   const idx = DB.games.map((g, k) => k);
   $("game").innerHTML = runs.length > 1 || runs[0]
     ? runs.map(r => `<optgroup label="${esc(r || "run")}">${idx.filter(k => (DB.games[k].run || "") === r).map(opt).join("")}</optgroup>`).join("")
     : idx.map(opt).join("");
-  const want = (location.hash.match(/^#game-(\d+)$/) || [])[1];
-  const k = Math.max(0, DB.games.findIndex(g => String(g.seed) === want));
+  const want = Number((location.hash.match(/^#game-(\d+)$/) || [])[1]);   // #game-<n>, n from 1
+  const k = want >= 1 && want <= DB.games.length ? want - 1 : 0;
   $("game").value = k;
   mountGame(DB.games[k]);
 }

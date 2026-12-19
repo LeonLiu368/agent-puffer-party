@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python -m puffer_bench.viewer \
-  "Pilot 2: 8 frontier models, 1 game (prompt v9, Qwen4 Max in for Grok 4.7)=site/data/pilot2-8-models.jsonl" \
+  "8 frontier models, 9 games: seeds 1-3, 3 games each (prompt v9)=site/data/v9-9-games.jsonl" \
   "Pilot 1: 8 frontier models, 1 game (prompt v5)=site/data/pilot-8-models.jsonl" \
   "Claude Haiku 5.5 vs bots=site/data/haiku-vs-bots.jsonl" \
   "Bots: text vs browser=site/data/bots-text-vs-browser.jsonl" \

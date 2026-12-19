@@ -54,3 +54,12 @@ def test_page_steps_through_a_game(tmp_path):
     finally:
         pg.close()
     assert errors == []
+
+
+def test_repeat_games_on_one_seed_stay_apart():
+    from puffer_bench.viewer import group_events
+    ev = lambda seed, name: {"game_seed": seed, "event": name}
+    lines = [ev(7, "game_start"), ev(7, "game_end"), ev(7, "game_start"), ev(7, "game_end"),
+             ev(9, "game_start"), ev(9, "game_end")]
+    g = group_events(lines)
+    assert [(x["seed"], x.get("rep"), len(x["events"])) for x in g] == [(7, None, 2), (7, 2, 2), (9, None, 2)]

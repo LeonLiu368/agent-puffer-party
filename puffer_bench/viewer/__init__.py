@@ -16,15 +16,21 @@ PLACEHOLDER = "/*__REPLAY_DATA__*/"
 
 
 def group_events(lines) -> list[dict]:
-    """events.jsonl lines (or dicts) -> [{"seed": ..., "events": [...]}], in file order."""
+    """events.jsonl lines (or dicts) -> [{"seed": ..., "events": [...]}], in file order.
+    The same seed can be played more than once (repeat games): a second game_start for a
+    seed starts a new game, marked rep 2, 3, ..."""
     games: dict = {}
+    cur: dict = {}                                  # seed -> key of its latest game
     for line in lines:
         e = json.loads(line) if isinstance(line, str) else line
         if not e:
             continue
-        key = e.get("game_seed", e.get("seed", 0))
-        games.setdefault(key, []).append(e)
-    return [{"seed": k, "events": v} for k, v in games.items()]
+        seed = e.get("game_seed", e.get("seed", 0))
+        if seed not in cur or (e.get("event") == "game_start" and cur[seed] in games):
+            n = sum(1 for k in games if k[0] == seed) + 1
+            cur[seed] = (seed, n)
+        games.setdefault(cur[seed], []).append(e)
+    return [{"seed": k[0], **({"rep": k[1]} if k[1] > 1 else {}), "events": v} for k, v in games.items()]
 
 
 def render(games: list[dict], bank_path: str | Path = DEFAULT_BANK, *, title: str | None = None,
