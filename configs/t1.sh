@@ -11,7 +11,7 @@ PLAYERS=(
   "openrouter:google/gemini-4-carbon@google-ai-studio?$OPTS&label=gemini-4-carbon"
   "openrouter:anthropic/claude-opus-5.5@anthropic?$OPTS&label=claude-opus-5.5"
   "openrouter:openai/gpt-6.2-sol@openai?$OPTS&label=gpt-6.2-sol"
-  "openrouter:x-ai/grok-4.7@xai?$OPTS&label=grok-4.7"
+  "openrouter:qwen/qwen4-max@alibaba?$OPTS&label=qwen4-max"
   "openrouter:moonshotai/kimi-k3.1-pro@moonshotai?$OPTS&label=kimi-k3.1-pro"
   "openrouter:deepseek/deepseek-v4.1-flash@deepinfra?$OPTS&label=deepseek-v4.1-flash"
 )

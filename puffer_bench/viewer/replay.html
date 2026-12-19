@@ -61,7 +61,9 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 #pshadow{position:absolute;width:calc(var(--Q) * .8);height:calc(var(--Q) * .16);border-radius:50%;background:rgba(2,14,26,.45);transition:scale .3s}
 .critter{width:calc(var(--P) * 1.15);line-height:0;animation:bob 1.6s ease-in-out infinite}
 .critter svg{width:100%;height:auto;display:block}
-.critter.icon{width:calc(var(--P) * .95)}
+.critter.icon{width:calc(var(--P) * .95);padding:calc(var(--P) * .16);border-radius:50%;box-sizing:content-box;
+  background:radial-gradient(circle at 34% 28%,#4a7d9c 0,#21445e 55%,#132c40 100%);
+  box-shadow:0 0 0 2px #081a28,0 0 0 4px var(--ring,#5ec8e5),inset 0 -4px 0 rgba(0,0,0,.28)}
 .seat:nth-child(odd) .critter{animation-delay:-.8s}
 .seat.hold .critter{animation-duration:.5s}
 .seat.out .critter{animation:none;filter:grayscale(1)}
@@ -280,25 +282,57 @@ function sprite(rows, pal, cls = "") {
   });
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${out}</svg>`;
 }
-const PUFF = sprite([
-  "......s....s......",
-  "..s....ssss....s..",
-  ".....oooooooo.....",
-  "..s.oyyHHyyyyo.s..",
-  "...oyHHHyyyyWWo...",
-  "..oyyHHyyyyyWKKo..",
-  "ffoyyyyyyyyyWKKos.",
-  "fFoyyyyyyyyyyyyyo.",
-  "fFoyyyyyyyyyyymyo.",
-  "ffoyyyyyyyyyyyyos.",
-  "..oyddbbbbbbddyo..",
-  "..oddbbbbbbbbddo..",
-  ".s.oddbbbbbbddo.s.",
-  "....ooddddddoo....",
-  "..s...oooooo...s..",
-  "......s....s......"],
-  {o: "#5a3200", y: "#ffc93c", H: "#fff0a0", d: "#e8962a", b: "#fff3cf", W: "#ffffff", K: "#1a1a2e",
-   s: "#b86a00", f: "#f29e1f", F: "#ffd35a", m: "#7a3d00"});
+// the puffer: drawn from shapes on a 34x34 grid (round body, spikes, shading, belly, eye, fins)
+function pufferRows() {
+  const N = 34, cx = 17.5, cy = 17, R = 10.6, g = [...Array(N)].map(() => Array(N).fill("."));
+  const put = (x, y, c) => { if (x >= 0 && y >= 0 && x < N && y < N) g[y][x] = c; };
+  // spikes: short cones around the body, pointing out
+  for (let k = 0; k < 14; k++) {
+    const a = k / 14 * 2 * Math.PI + .22;
+    if (Math.cos(a) < -.8) continue;                    // leave room for the tail
+    for (let t = -.5; t < 4; t += .25) {
+      const r = R + t, w = Math.max(0, (4 - t) / 4 * 1.1);
+      for (let o = -w; o <= w; o += .25) {
+        const x = Math.round(cx + r * Math.cos(a) - o * Math.sin(a)), y = Math.round(cy + r * Math.sin(a) + o * Math.cos(a));
+        put(x, y, t > 2.6 ? "S" : "s");
+      }
+    }
+  }
+  // tail fin on the left
+  for (let y = 0; y < N; y++) for (let x = 0; x < 9; x++) {
+    const dy = Math.abs(y - cy), reach = 1.5 + (8 - x) * .55;
+    if (x >= 1 && dy < reach && dy > (8 - x) * .15 - 1) put(x, y, (y + x) % 3 ? "f" : "F");
+  }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = x + .5 - cx, dy = y + .5 - cy, d = Math.hypot(dx, dy) / R;
+    if (d > 1) continue;
+    if (d > .9) { put(x, y, "o"); continue; }
+    const lit = -(dx * .6 + dy * .8) / R;                  // light from the top left
+    let c = lit > .45 ? "H" : lit > -.25 ? "y" : "d";
+    if (dy > R * .3 && d < .86) c = d > .74 && dx > -R * .2 ? "B" : "b";   // cream belly, shaded at the rim
+    if (c === "y" && lit > .3 && (x + y) % 2) c = "H";          // dither the light edge
+    if (c === "y" && lit < -.15 && (x + y) % 2) c = "d";        // dither the dark edge
+    put(x, y, c);
+  }
+  // spots on the back
+  [[13, 11], [16, 9], [11, 15], [19, 12]].forEach(([x, y]) => put(x, y, "p"));
+  // big eye, toward the front
+  const ex = 22.5, ey = 14.5;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const d = Math.hypot(x + .5 - ex, y + .5 - ey);
+    if (d < 4.1) put(x, y, d > 3.3 ? "o" : "W");
+    if (Math.hypot(x + .5 - ex - .8, y + .5 - ey - .3) < 2.1) put(x, y, "K");
+  }
+  put(22, 13, "W"); put(23, 13, "W"); put(22, 12, "W");      // eye shine
+  // cheek, mouth, side fin
+  put(25, 19, "c"); put(26, 19, "c"); put(25, 20, "c");
+  put(27, 18, "m"); put(28, 18, "m"); put(28, 17, "m");
+  [[15, 18], [14, 19], [15, 19], [13, 20], [14, 20], [15, 20], [14, 21]].forEach(([x, y]) => put(x, y, "f"));
+  return g.map(r => r.join(""));
+}
+const PUFF = sprite(pufferRows(),
+  {o: "#4a2600", y: "#ffc93c", H: "#fff09a", d: "#e08a1e", b: "#fff3cf", B: "#f4dcae", W: "#ffffff", K: "#16182b",
+   s: "#c47a12", S: "#7a4300", f: "#f29e1f", F: "#ffd35a", m: "#6b3200", c: "#ff8f8f", p: "#d7841a"});
 const HEART_ROWS = [".hh.hh.", "hHhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."];
 const HEART = sprite(HEART_ROWS, {h: "#ff6f91", H: "#ffc6d3"});
 const HEART_OFF = sprite(HEART_ROWS, {h: "#1c3346", H: "#1c3346"});
@@ -318,10 +352,63 @@ function burstRows() {
 const BURST = sprite(burstRows(), {w: "#fffbe0", y: "#ffcf3f", c: "#ff6b4a"});
 function rng(seed) { let t = (seed + 1) * 2654435761 >>> 0; return () => ((t = (t ^ (t << 13)) >>> 0, t = (t ^ (t >>> 17)) >>> 0, t = (t ^ (t << 5)) >>> 0) % 1000) / 1000; }
 // every seat gets its own boulder, with a little moss on top
-const CRITTERS = {"fish": ["......ooooo.....", "....oobbbbboo...", "o..obbbbbbbbbbo.", "oo.obdbbbbbwkbbo", "obooobdbbbbwkbbo", "obbbbbdbbbbbbbmo", "obooobdbbbbbbbbo", "oo.obbdlllllbbo.", "o..obblllllbbo..", "....oobbbbboo...", "......ooooo....."],
-  "krill": ["..........o...o.", "...........o.o..", "......oooooooo..", "....oobdbdbdbbo.", "..oobdbdbdbdbwko", ".obbdbdbdbdbbbbo", "obbooooooooooo..", "oo..d.d.d.d.d...", "o..d.d.d.d.d....", "................"],
-  "crab": [".oo..........oo.", "obbo........obbo", "ob.o..k..k..o.bo", ".oo...o..o...oo.", "..oooooooooooo..", ".obbbbbbbbbbbbo.", "obbbdbbbbbbdbbbo", ".obbblllllbbbbo.", "..oooooooooooo..", ".o.o.o....o.o.o.", "o.o.o......o.o.o"],
-  "jelly": [".....oooooo.....", "...oobbbbbboo...", "..obblbbbbbbbo..", ".obllbbbbbbbbbo.", ".obbbbwkbbwkbbo.", ".obbbbbbbbbbbbo.", "obbbbbbmmbbbbbbo", "oddddddddddddddo", ".o.d..d..d..d.o.", "...d..d..d..d...", "..d..d..d..d....", "..d...d..d...d.."]};
+// critters, drawn from shapes: o outline, b body, d shade, l light, w eye white, k pupil, m mouth, p cheek
+function grid(W, H) {
+  const g = [...Array(H)].map(() => Array(W).fill("."));
+  const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) g[y][x] = c; };
+  // filled, shaded ellipse with an outline; light from the top left
+  const blob = (cx, cy, rx, ry, top = -1e9, bot = 1e9) => {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const dx = (x + .5 - cx) / rx, dy = (y + .5 - cy) / ry, d = dx * dx + dy * dy;
+      if (d > 1 || y < top || y > bot) continue;
+      const edge = d > .68 || y === top || y === bot, lit = -(dx * .6 + dy * .8);
+      put(x, y, edge ? "o" : lit > .5 ? "l" : lit < -.35 || (lit < -.1 && (x + y) % 2) ? "d" : "b");
+    }
+  };
+  const eye = (x, y) => { put(x, y, "w"); put(x + 1, y, "k"); put(x, y + 1, "k"); put(x + 1, y + 1, "k"); put(x - 1, y, "o"); put(x - 1, y + 1, "o"); put(x, y - 1, "o"); put(x + 1, y - 1, "o"); };
+  return {g, put, blob, eye, rows: () => g.map(r => r.join(""))};
+}
+function fishRows() {
+  const c = grid(22, 14);
+  for (let x = 0; x < 6; x++) for (let y = 0; y < 14; y++) { const dy = Math.abs(y - 6.5); if (dy < 1 + (5 - x) * .9 && dy > (5 - x) * .3 - .5) c.put(x, y, dy > (5 - x) * .9 - .4 ? "o" : "d"); }
+  c.blob(12.5, 7, 8.6, 5.6);
+  for (let x = 10; x < 14; x++) c.put(x, 1 + Math.abs(x - 12) * .5, x === 10 || x === 13 ? "o" : "d");   // back fin
+  c.eye(16, 5); c.put(19, 8, "m"); c.put(20, 8, "m"); c.put(16, 9, "p");
+  [[10, 9], [11, 9], [11, 10]].forEach(([x, y]) => c.put(x, y, "d"));
+  return c.rows();
+}
+function crabRows() {
+  const c = grid(24, 15);
+  for (const s of [-1, 1]) {
+    const cx = 12 + s * 9.5;
+    c.blob(cx, 3.5, 3.2, 3);  c.put(cx + s * -.5, 1.5, "."); c.put(cx - s * .5, 2.5, ".");   // claws, open
+    for (let t = 0; t <= 1; t += .25) c.put(cx - s * (1 + 2.5 * t), 6 + 2.5 * t, "o");             // arms
+    for (let k = 0; k < 3; k++) { const x = 12 + s * (4 + k * 2.2); c.put(x, 12, "o"); c.put(x + s, 13, "o"); c.put(x + s * 1.6, 14, "o"); }
+    c.put(12 + s * 2.5, 5, "o"); c.put(12 + s * 2.5, 4, "o");                                // eye stalks
+  }
+  c.blob(12, 9.5, 8.4, 4.6);
+  c.put(9, 3, "w"); c.put(10, 3, "k"); c.put(14, 3, "w"); c.put(15, 3, "k");
+  c.put(11, 9, "m"); c.put(12, 9, "m"); c.put(8, 9, "p"); c.put(15, 9, "p");
+  return c.rows();
+}
+function jellyRows() {
+  const c = grid(20, 18);
+  c.blob(10, 7.5, 8.6, 7, 0, 9);
+  for (let k = 0; k < 5; k++) { const x0 = 3 + k * 3.4; for (let j = 0; j < 7; j++) c.put(x0 + Math.round(Math.sin(j * .9 + k) * .9), 10 + j, j % 2 ? "d" : "b"); }
+  c.eye(6, 5); c.eye(13, 5); c.put(9, 7, "m"); c.put(10, 7, "m"); c.put(4, 7, "p"); c.put(15, 7, "p");
+  return c.rows();
+}
+function krillRows() {
+  const c = grid(24, 13);
+  for (let y = 3; y < 10; y++) for (let x = 0; x < 4; x++) if (Math.abs(y - 6.5) < 1 + x * .7) c.put(x, y, Math.abs(y - 6.5) > x * .7 ? "o" : "d");   // tail fan
+  c.blob(12.5, 6.5, 9.2, 3.8);
+  for (const x of [7, 10, 13]) for (let y = 4; y < 9; y++) if (c.g[y][x] !== "o") c.put(x, y, "d");          // shell segments
+  for (let k = 0; k < 5; k++) { const x = 7 + k * 2.4; c.put(x, 10.4, "o"); c.put(x - 1, 11.4, "o"); }        // legs
+  for (let k = 0; k < 5; k++) { c.put(20 + k, 4 - k * .6, "o"); c.put(20 + k, 5 - k * .2, "o"); }            // feelers
+  c.eye(17, 5); c.put(20, 8, "m"); c.put(15, 8, "p");
+  return c.rows();
+}
+const CRITTERS = {fish: fishRows(), krill: krillRows(), crab: crabRows(), jelly: jellyRows()};
 // a player's critter, drawn in their colour (body b, shade d, light l)
 function mix(hex, to, f) {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * f));
@@ -334,15 +421,17 @@ const ICONS = {"claude": ["......oooo......", "......obbo......", "...oooobbo...
   "gemini": ["................", "......oooo......", ".....oobboo.....", ".....obbbbo.....", "....oobbbboo....", "..ooobbbbbbooo..", ".oolllllllllloo.", ".ollllllllllllo.", ".ollllllllllllo.", ".oolllllllllloo.", "..oooddddddooo..", "....ooddddoo....", ".....oddddo.....", ".....ooddoo.....", "......oooo......", "................"],
   "grok": [".....ooooo...ooo", "...ooobbbo..oobo", "..oobbbbbo.ooboo", ".oobbbooooooboo.", ".obbooo..ooboo..", "oobbo...ooboo...", "obboo..ooboooooo", "obbo..ooboo.obbo", "obbo.ooboo..obbo", "ooooooboo..oobbo", "...ooboo...obboo", "..ooboo..ooobbo.", ".ooboooooobbboo.", "ooboo.obbbbboo..", "oboo..obbbooo...", "ooo...ooooo....."],
   "kimi": [".oooooooooooooo.", "ookkkkkkkkkkkkoo", "okkkkkkkkkkkkkko", "okkkkkkkkkwmmkko", "okkkwwkkkwwmmkko", "okkkwwkkwwkkkkko", "okkkwwkwwkkkkkko", "okkkwwwwkkkkkkko", "okkkwwwwkkkkkkko", "okkkwwkwwkkkkkko", "okkkwwkkwwkkkkko", "okkkwwkkkwwkkkko", "okkkkkkkkkwkkkko", "okkkkkkkkkkkkkko", "ookkkkkkkkkkkkoo", ".oooooooooooooo."],
+  "qwen": ["......oooo......", ".....obbbbo.....", "....obbbbbbo....", "...obbooooobo...", "..obbo....obbo..", ".obbo......obbo.", "obbo........obbo", "obbo........obbo", "obbo........obbo", "obbo........obbo", ".obbo......obbo.", "..obbo....obbbo.", "...obbooooobbbbo", "....obbbbbbo.obo", ".....obbbbo...o.", "......oooo......"],
   "deepseek": ["................", "............oo..", "...........obbo.", "..ooooo...obbo..", ".obbbbbo.obbbo..", "obbbbbbboobbo...", "obbwkbbbbbbo....", "obbbbbbbbbbo....", "olllllbbbbbo....", ".ollllllbbo.....", "..oollllbo......", "....oooooo......", "................"]};
 const ICON_PAL = {"claude": {"o": "#3a1a10", "b": "#d97757"},
   "openai": {"o": "#0b0f14", "b": "#f2f4f5", "d": "#0b0f14"},
   "gemini": {"o": "#14183a", "b": "#4f8df5", "l": "#7b7cf0", "d": "#a46ede"},
   "grok": {"o": "#0b0b0d", "b": "#f2f2f2"},
   "kimi": {"o": "#05070a", "k": "#16181d", "w": "#f5f5f5", "m": "#2f8cff"},
+  "qwen": {"o": "#1d1a4a", "b": "#7c74ff"},
   "deepseek": {"o": "#121c4a", "b": "#4d6bfe", "l": "#9fb0ff", "w": "#ffffff", "k": "#121c4a"}};
 const PROVIDERS = [["claude", /claude|anthropic|haiku|sonnet|opus|fable/], ["openai", /gpt|openai|(^|[\/:-])o\d/],
-  ["gemini", /gemini|gemma|google/], ["grok", /grok|x-ai|xai/], ["kimi", /kimi|moonshot/], ["deepseek", /deepseek/]];
+  ["gemini", /gemini|gemma|google/], ["grok", /grok|x-ai|xai/], ["kimi", /kimi|moonshot/], ["qwen", /qwen|alibaba/], ["deepseek", /deepseek/]];
 function providerOf(name) {
   const n = String(name).toLowerCase();
   if (/(^|-)bot$|-bot-/.test(n)) return null;          // bots keep their critters
@@ -353,7 +442,7 @@ function critterOf(name, k) {
   return kinds.find(c => n.includes(c)) || kinds[k % kinds.length];
 }
 function critter(kind, color) {
-  return sprite(CRITTERS[kind], {o: "#081a28", b: color, d: mix(color, 0, .35), l: mix(color, 255, .45), w: "#ffffff", k: "#10131c", m: "#5a1f2e"});
+  return sprite(CRITTERS[kind], {o: "#081a28", b: color, d: mix(color, 0, .3), l: mix(color, 255, .4), w: "#ffffff", k: "#10131c", m: "#5a1f2e", p: "#ff8fa3"});
 }
 function rock(seed) {
   const R = rng(seed + 7), W = 28, H = 12, cx = 13.5 + R() - .5, cy = 7.2, rows = [];
@@ -562,7 +651,7 @@ function mountGame(game) {
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
     const pv = providerOf(G.names[s]);
-    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
+    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}" style="--ring:${G.color[s]}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
