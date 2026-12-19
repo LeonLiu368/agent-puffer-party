@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python -m puffer_bench.viewer \
+  "Pilot: 8 frontier models, 1 game (prompt v5)=site/data/pilot-8-models.jsonl" \
   "Claude Haiku 5.5 vs bots=site/data/haiku-vs-bots.jsonl" \
   "Bots: text vs browser=site/data/bots-text-vs-browser.jsonl" \
   --games 0 \
