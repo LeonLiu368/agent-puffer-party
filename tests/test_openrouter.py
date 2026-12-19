@@ -149,7 +149,7 @@ def test_prompt_rules_and_version():
     for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "per token you write"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v7"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v8"
 
 
 def test_user_message_lists_every_rejected_answer_once():
@@ -220,8 +220,13 @@ def test_earlier_rejects_carry_across_turns_in_a_category():
     assert later and later[0].my_earlier_rejects == [("Mercury", "invalid")]
     msg = build_user_message(later[0])
     assert "rejected earlier in this category (not accepted, don't repeat): Mercury." in msg
+    b_later = [o for o in b.seen if o.attempts_this_turn == 0]
+    seen_m = [o for o in b_later if o.others_rejects]       # b may move first; later turns see a's miss
+    assert seen_m and seen_m[0].others_rejects == [("Mercury", "invalid")]
+    assert "Other players' answers rejected in this category: Mercury." in build_user_message(seen_m[0])
+    assert all(not o.others_rejects for o in a.seen)        # own rejects are not listed as others'
     obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0)
-    assert "earlier" not in build_user_message(obs)
+    assert "earlier" not in build_user_message(obs) and "Other players" not in build_user_message(obs)
 
 
 def test_wordnet_synonyms_map_to_official_answers_only():
@@ -265,3 +270,14 @@ def test_simulator_tracks_own_valid_answers_per_category():
     Game([a, b], [cat], 5, make_policy("never"), Settings(max_turns=3)).play()
     first = a if a.seen[0].my_valid_answers == [] and len(a.seen) > 1 else b
     assert len(first.seen[1].my_valid_answers) == 1 and first.seen[1].my_valid_answers[0][2] in (10, 60)
+
+
+def test_others_rejects_cap_and_dedupe():
+    from puffer_bench.agents.openrouter import build_user_message
+    rej = [(f"X{i}", "invalid") for i in range(50)] + [("x3", "invalid"), ("Mine", "invalid"), ("Lowly", "shallow")]
+    obs = Observation("x", "c", [], 0, 1, 0, 5000, 0, None, None, 0, others_rejects=rej,
+                      my_earlier_rejects=[("Mine", "invalid")])
+    line = [l for l in build_user_message(obs).splitlines() if l.startswith("Other players")][0]
+    assert "Mine" not in line and "Lowly (too common)" in line and "earlier)" in line
+    import re
+    assert len(re.findall(r"\b[Xx]3\b", line)) == 1

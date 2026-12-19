@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v7"   # v7: own valid answers + points; v6: own earlier rejects; v5: clock in seconds
+PROMPT_VERSION = "v8"   # v8: other players' rejects; v7: own valid answers + points; v6: own earlier rejects; v5: clock in seconds
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -196,6 +196,7 @@ FLOOR_HINT = {
 TIER_LABEL = {"plankton": "plankton", "tooclever": "too clever", "schooler": "schooler", "rare": "rare",
               "deepcut": "deep cut", "krillion": "krillion"}
 VALID_SHOWN = 10                                     # newest valid answers listed
+OTHERS_SHOWN = 40                                    # newest rejects by other players listed
 
 REJECT_WHY = {"invalid": "not accepted", "repeat": "already used", "shallow": "too common"}
 
@@ -228,6 +229,17 @@ def build_user_message(obs: Observation) -> str:
             earlier.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
     if earlier:
         lines.append(f"Your answers rejected earlier in this category (not accepted, don't repeat): {', '.join(earlier)}.")
+    others = []
+    for text, reason in reversed(obs.others_rejects):  # newest first while picking, so the cap keeps the newest
+        key = (text or "").strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            others.append(text.strip() if reason != "shallow" else f"{text.strip()} (too common)")
+    if others:
+        shown = others[:OTHERS_SHOWN][::-1]
+        more = len(others) - len(shown)
+        lines.append(f"Other players' answers rejected in this category: {', '.join(shown)}"
+                     + (f" (+{more} earlier)" if more else "") + ".")
     if obs.my_valid_answers:
         shown = obs.my_valid_answers[-VALID_SHOWN:]
         more = len(obs.my_valid_answers) - len(shown)

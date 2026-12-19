@@ -78,6 +78,19 @@ including any thinking. Example: thinking 250 tokens makes one answer take 3 + 5
 The numbers follow each player's own `base_ms` and `ms_per_token`. Under `official` (2 hearts,
 the meter refills them) games never end at any clock, so runs use `bench`.
 
+### What each turn's message lists (prompt v8)
+
+| Line | Since |
+| --- | --- |
+| Category, used answers (all players), hearts, meter, time held | v1 |
+| Rejected this turn, with the reason | v4 |
+| Clock cost in seconds | v5 |
+| Your own answers rejected earlier in this category | v6 |
+| Your own valid answers in this category, with tier and points | v7 |
+| Other players' answers rejected in this category (newest 40) | v8 |
+
+Calls stay stateless: each turn is one fresh request, and the message carries the game state.
+
 The 20 ms/token default is a rough guess, the same for every model. To charge each model
 its own measured speed instead:
 
