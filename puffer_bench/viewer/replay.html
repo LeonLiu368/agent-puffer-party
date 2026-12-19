@@ -61,7 +61,7 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 #pshadow{position:absolute;width:calc(var(--Q) * .8);height:calc(var(--Q) * .16);border-radius:50%;background:rgba(2,14,26,.45);transition:scale .3s}
 .critter{width:calc(var(--P) * 1.15);line-height:0;animation:bob 1.6s ease-in-out infinite}
 .critter svg{width:100%;height:auto;display:block}
-.critter.icon{width:calc(var(--P) * 1.25);filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.critter.icon{width:calc(var(--P) * .95);filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
 .seat:nth-child(odd) .critter{animation-delay:-.8s}
 .seat.hold .critter{animation-duration:.5s}
 .seat.out .critter{animation:none;filter:grayscale(1)}
@@ -414,37 +414,22 @@ function mix(hex, to, f) {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * f));
   return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
 }
-// LLM players get their provider's mark instead of a critter, drawn here as simple vectors
-// (24x24), only to show whose model sits in each seat.
-const svg24 = (body, defs = "") => `<svg viewBox="0 0 24 24" aria-hidden="true">${defs ? `<defs>${defs}</defs>` : ""}${body}</svg>`;
-const LOGOS = {
-  claude: (() => {      // a hand-drawn spark: uneven rounded rays
-    const L = [10.2, 8.4, 10.6, 9.1, 10.3, 7.9, 10.5, 9.4, 8.8, 10.4, 8.6];
-    return svg24(L.map((r, k) => { const a = k / L.length * 2 * Math.PI - 1.2, x = 12 + r * Math.cos(a), y = 12 + r * Math.sin(a);
-      return `<line x1="12" y1="12" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#d97757" stroke-width="2.3" stroke-linecap="round"/>`; }).join("")); })(),
-  openai: (() => {      // six white links, each along one edge of a small centre hexagon. Woven:
-    // every link's back half is drawn first and its front half last, so each passes over one
-    // neighbour and under the other. A water-coloured edge separates the crossings.
-    const a = 1.6, w = 5.4, L = 12, f = .3, sw = 1.8, gap = 1.1, cut = 1.2;
-    const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
-    const d = rr(12 - L * f, 12 - a - w, L, w, w / 2);
-    const body = `<path d="${d}" fill="none" stroke="#2c5a77" stroke-width="${sw + gap}"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${sw}"/>`;
-    const half = (k, side) => `<g transform="rotate(${k * 60} 12 12)"><g clip-path="url(#oa${side})">${body}</g></g>`;
-    const ks = [0, 1, 2, 3, 4, 5];
-    return svg24(ks.map(k => half(k, "R")).join("") + ks.map(k => half(k, "L")).join(""),
-      `<clipPath id="oaL"><rect x="-20" y="-20" width="${32 + cut}" height="40"/></clipPath><clipPath id="oaR"><rect x="${12 + cut}" y="-20" width="40" height="40"/></clipPath>`); })(),
-  gemini: svg24(`<path d="M12 1.5C12 7.3 16.7 12 22.5 12C16.7 12 12 16.7 12 22.5C12 16.7 7.3 12 1.5 12C7.3 12 12 7.3 12 1.5Z" fill="url(#gm)"/>`,
-      `<linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1c7dff"/><stop offset=".55" stop-color="#7d6bf0"/><stop offset="1" stop-color="#d07bd8"/></linearGradient>`),
-  grok: svg24(`<path d="M16.2 4.6A8.2 8.2 0 0 0 5 15.5M7.8 19.4A8.2 8.2 0 0 0 19 8.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 20.5L20.5 3.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>`),
-  kimi: svg24(`<rect x="2" y="2" width="20" height="20" rx="5" fill="#111" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M7.4 6.5V17.5M7.4 12.6L13.6 6.5M9.4 10.8L14.2 17.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="17" cy="7.2" r="1.7" fill="#1783ff"/>`),
-  qwen: (() => {        // a six-sided pinwheel
-    const V = [...Array(6)].map((_, k) => [12 + 9.6 * Math.cos(k * Math.PI / 3 - Math.PI / 2), 12 + 9.6 * Math.sin(k * Math.PI / 3 - Math.PI / 2)]);
-    const P = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t].map(v => v.toFixed(2)).join(" ");
-    return svg24(V.map((v, k) => { const n = V[(k + 1) % 6];
-      return `<path d="M${P(v, n, .08)} L${P(v, n, .78)} L${P([12, 12], n, .58)}" fill="none" stroke="url(#qw)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`; }).join(""),
-      `<linearGradient id="qw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e5cff"/><stop offset="1" stop-color="#9a4dff"/></linearGradient>`); })(),
-  deepseek: svg24(`<path d="M2.6 10.6C2.4 15.6 6.6 19.4 11.8 19.3C16.4 19.2 19.6 16.2 20.5 12.4C20.9 10.6 21.9 9.3 23 8.2C21.6 8.3 20.6 9.1 20 10.1C19.7 8.2 18.6 6.6 17.1 5.6C17.4 7.1 17.5 8.4 17.2 9.6C15 8.3 12.2 7.9 9.4 8.3C6.4 8.7 2.8 8.3 2.6 10.6Z" fill="#4d6bfe"/><circle cx="7.6" cy="11.3" r="1" fill="#fff"/><path d="M5.2 14.4C7.4 16.6 11 17.2 14.2 16.1" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".7"/>`),
-};
+// LLM players get a small pixel icon for their provider instead of a critter.
+// Drawn here, simplified, only to show whose model sits in each seat.
+const ICONS = {"claude": ["......oooo......", "......obbo......", "...oooobbo......", "...oboobbooooo..", "...obbobboobbo..", "...oobbbbbbboo..", "ooooobbbbbbooooo", "obbbbbbbbbbbbbbo", "obbbbbbbbbbbbbbo", "ooooobbbbbbooooo", "..oobbbbbbboo...", "..obboobbobbo...", "..ooooobboobo...", "......obboooo...", "......obbo......", "......oooo......"],
+  "openai": ["...oooooooooo...", "..oobbbdbbbboo..", ".oobbbbbdbbbboo.", "oobbbbbbbdbbbdoo", "obddddbbbdbbbdbo", "odbbbbdoodbbbdbo", "obbbbboooobbdbbo", "obbbboo..oodbbbo", "obbbdoo..oobbbbo", "obbdbboooobbbbbo", "obdbbbdoodbbbbdo", "obdbbbdbbbddddbo", "oodbbbdbbbbbbboo", ".oobbbbdbbbbboo.", "..oobbbbdbbboo..", "...oooooooooo..."],
+  "gemini": ["................", "......oooo......", ".....oobboo.....", ".....obbbbo.....", "....oobbbboo....", "..ooobbbbbbooo..", ".oolllllllllloo.", ".ollllllllllllo.", ".ollllllllllllo.", ".oolllllllllloo.", "..oooddddddooo..", "....ooddddoo....", ".....oddddo.....", ".....ooddoo.....", "......oooo......", "................"],
+  "grok": [".....ooooo...ooo", "...ooobbbo..oobo", "..oobbbbbo.ooboo", ".oobbbooooooboo.", ".obbooo..ooboo..", "oobbo...ooboo...", "obboo..ooboooooo", "obbo..ooboo.obbo", "obbo.ooboo..obbo", "ooooooboo..oobbo", "...ooboo...obboo", "..ooboo..ooobbo.", ".ooboooooobbboo.", "ooboo.obbbbboo..", "oboo..obbbooo...", "ooo...ooooo....."],
+  "kimi": [".oooooooooooooo.", "ookkkkkkkkkkkkoo", "okkkkkkkkkkkkkko", "okkkkkkkkkwmmkko", "okkkwwkkkwwmmkko", "okkkwwkkwwkkkkko", "okkkwwkwwkkkkkko", "okkkwwwwkkkkkkko", "okkkwwwwkkkkkkko", "okkkwwkwwkkkkkko", "okkkwwkkwwkkkkko", "okkkwwkkkwwkkkko", "okkkkkkkkkwkkkko", "okkkkkkkkkkkkkko", "ookkkkkkkkkkkkoo", ".oooooooooooooo."],
+  "qwen": ["......oooo......", ".....obbbbo.....", "....obbbbbbo....", "...obbooooobo...", "..obbo....obbo..", ".obbo......obbo.", "obbo........obbo", "obbo........obbo", "obbo........obbo", "obbo........obbo", ".obbo......obbo.", "..obbo....obbbo.", "...obbooooobbbbo", "....obbbbbbo.obo", ".....obbbbo...o.", "......oooo......"],
+  "deepseek": ["................", "............oo..", "...........obbo.", "..ooooo...obbo..", ".obbbbbo.obbbo..", "obbbbbbboobbo...", "obbwkbbbbbbo....", "obbbbbbbbbbo....", "olllllbbbbbo....", ".ollllllbbo.....", "..oollllbo......", "....oooooo......", "................"]};
+const ICON_PAL = {"claude": {"o": "#3a1a10", "b": "#d97757"},
+  "openai": {"o": "#0b0f14", "b": "#f2f4f5", "d": "#0b0f14"},
+  "gemini": {"o": "#14183a", "b": "#4f8df5", "l": "#7b7cf0", "d": "#a46ede"},
+  "grok": {"o": "#0b0b0d", "b": "#f2f2f2"},
+  "kimi": {"o": "#05070a", "k": "#16181d", "w": "#f5f5f5", "m": "#2f8cff"},
+  "qwen": {"o": "#1d1a4a", "b": "#7c74ff"},
+  "deepseek": {"o": "#121c4a", "b": "#4d6bfe", "l": "#9fb0ff", "w": "#ffffff", "k": "#121c4a"}};
 const PROVIDERS = [["claude", /claude|anthropic|haiku|sonnet|opus|fable/], ["openai", /gpt|openai|(^|[\/:-])o\d/],
   ["gemini", /gemini|gemma|google/], ["grok", /grok|x-ai|xai/], ["kimi", /kimi|moonshot/], ["qwen", /qwen|alibaba/], ["deepseek", /deepseek/]];
 function providerOf(name) {
@@ -666,7 +651,7 @@ function mountGame(game) {
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
     const pv = providerOf(G.names[s]);
-    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? LOGOS[pv] : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
+    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? sprite(ICONS[pv], ICON_PAL[pv]) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
     d.querySelector(".nm").textContent = G.names[s];
     st.appendChild(d);
   });
