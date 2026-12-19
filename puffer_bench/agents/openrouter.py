@@ -218,7 +218,7 @@ class OpenRouterAgent(Agent):
     max_tokens: int = 256                       # room for short adaptive thinking
     reasoning: dict | None = None               # passed through, e.g. {"effort": "low"}
     explain: bool = False                       # ask for a one-line reason after the answer
-    base_ms: float = 400.0                      # fixed cost per call
+    base_ms: float = 3000.0                     # human pace: a quick player types an easy answer in ~3 s
     ms_per_token: float = 20.0                  # 50 output tokens per second
     max_retries: int = 6                        # 1+2+4+8+16+32 s: rides out short rate limits
     backoff_s: float = 1.0

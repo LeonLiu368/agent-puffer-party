@@ -68,7 +68,7 @@ def test_retries_then_success_not_charged():
     t = FakeTransport([(429, {"error": {"message": "rate"}}), (503, None), ok_response()])
     act = agent(t).act(obs())
     assert act.usage["retries"] == 2
-    assert act.elapsed_ms == 400 + 20 * 12
+    assert act.elapsed_ms == 3000 + 20 * 12
 
 
 def test_gives_up_after_retries():

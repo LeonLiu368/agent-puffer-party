@@ -54,10 +54,27 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 
 ## Virtual time
 
-Each LLM call costs `base_ms + ms_per_token × completion tokens` (defaults 400 ms + 20 ms/token).
-Reasoning tokens count. Retries after API errors are not charged. `--timing wall` uses real time.
+Each LLM call costs `base_ms + ms_per_token × completion tokens` (defaults **3 s + 20 ms/token**).
+Reasoning tokens count; the reason line (`explain=on`) does not. Retries after API errors are
+not charged. `--timing wall` uses real time.
 
-The defaults are a rough guess, the same for every model. To charge each model
+**Why 3 s (human pace).** The official 8 s minimum turn only bites if one turn takes 8 s.
+At API speed (0.4 s per answer) a model could miss 13 times in a row and still pass, so
+games never end. A human needs roughly 2–6 s to think of an answer and ~2 s to type it, and
+the bots already play at that pace. With a 3 s base a model can miss once per turn; a second
+miss pops it. The game rules stay official.
+
+| Clock | Misses allowed per turn (no thinking) | Median game, 8 simulated models (`bench`) |
+| --- | --- | --- |
+| 0.4 s + 20 ms/token (old) | ~12 | hits the cap (68% of games) |
+| 2–2.6 s + 20 ms/token | 2 | ~1,250 turns, 45–50% capped |
+| **3 s + 20 ms/token** | **1** | **~190 turns, 0% capped** |
+| 4 s + 20 ms/token | 0 (every miss pops) | ~60 turns |
+
+Thinking still costs time on top: 250 thinking tokens = 5 s. Under `official` (2 hearts,
+the meter refills them) games never end at any clock, so runs use `bench`.
+
+The 20 ms/token default is a rough guess, the same for every model. To charge each model
 its own measured speed instead:
 
 ```bash
@@ -74,7 +91,8 @@ The fit is robust to a few slow calls (Theil-Sen line) and skips retried
 calls. It warns when there are under 30 calls, or when output lengths are too
 alike to tell the fixed cost from the per-token cost (common with reasoning off,
 where answers are ~5–10 tokens; add some reasoning-on games to the data).
-Pin the provider (`@provider`), since speed depends on it. Options in the spec
+Pin the provider (`@provider`), since speed depends on it. Note: a `--speeds` table replaces
+the 3 s human-pace base with the API's own latency (~0.3 s). Options in the spec
 (`?base_ms=…&ms_per_token=…`) override the table.
 
 First measurement (Dec 2026, 68 calls): Claude Haiku 5.5 ≈ 341 ms + 7.8 ms/token

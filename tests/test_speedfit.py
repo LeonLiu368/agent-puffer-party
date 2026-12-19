@@ -51,7 +51,7 @@ def test_cli_writes_speeds_runner_can_use(tmp_path, capsys):
     assert (a.base_ms, a.ms_per_token) == (250.0, 8.0)
     # options written in the spec win over the table
     b = make_agent("openrouter:m/x?ms_per_token=30", {}, {"speeds": speeds})
-    assert (b.base_ms, b.ms_per_token) == (400.0, 30.0)
+    assert (b.base_ms, b.ms_per_token) == (3000.0, 30.0)
     assert speed_for(parse_spec("openrouter:other/y"), speeds) is None
 
 
