@@ -30,6 +30,7 @@ class Observation:
     players: list[PlayerView] = field(default_factory=list)
     min_tier: str | None = None     # rarity floor (min_tier / dive modifiers): answers below this tier are rejected
     strikes_left: int | None = None # "strikes" modifier: rejects left before the puffer pops
+    rejected_this_turn: list[tuple[str, str]] = field(default_factory=list)  # (text, reason), oldest first
 
     def to_dict(self) -> dict:
         return asdict(self)

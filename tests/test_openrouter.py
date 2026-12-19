@@ -149,4 +149,38 @@ def test_prompt_rules_and_version():
     for rule in ("last player with hearts", "passes the puffer", "at least 8 seconds", "every token"):
         assert rule in sys600 and rule in sys5000
     assert "extra heart" in sys600 and "extra heart" not in sys5000   # unreachable at 5000
-    assert act.usage["prompt_version"] == PROMPT_VERSION == "v3"
+    assert act.usage["prompt_version"] == PROMPT_VERSION == "v4"
+
+
+def test_user_message_lists_every_rejected_answer_once():
+    from puffer_bench.agents.base import Observation
+    from puffer_bench.agents.openrouter import build_user_message
+    obs = Observation("Name an insect", "insects", ["Ant"], 0, 1, 0, 5000, 3000, "Thrips", "invalid", 4,
+                      rejected_this_turn=[("Thrips", "invalid"), ("Ant", "repeat"), ("Thrips", "invalid"), ("", "invalid")])
+    msg = build_user_message(obs)
+    assert "Rejected this turn: Thrips (not accepted), Ant (already used), (empty answer) (not accepted)." in msg
+
+
+def test_simulator_passes_the_turns_rejects():
+    import random
+    from puffer_bench.agents.base import Action, Agent
+    from puffer_bench.categories import Category
+    from puffer_bench.rules import Settings
+    from puffer_bench.simulator import Game
+    from puffer_bench.swap import make_policy
+
+    class Seq(Agent):
+        simulated_time = True
+        def __init__(self, name, moves):
+            self.name, self.moves, self.seen = name, moves, []
+        def act(self, obs):
+            self.seen.append(list(obs.rejected_this_turn))
+            return Action(self.moves.pop(0) if self.moves else "Apple", 500)
+
+    cat = Category("c", "Name a fruit", "closed", {"Apple": [], "Pear": [], "Plum": []},
+                   {"Apple": "plankton", "Pear": "plankton", "Plum": "plankton"})
+    a, b = Seq("a", ["Zzz", "Yyy", "Pear"]), Seq("b", ["Zzz", "Pear", "Plum"])
+    Game([a, b], [cat], 1, make_policy("never"), Settings(max_turns=2)).play()
+    first = a if a.seen and a.seen[0] == [] and len(a.seen) >= 3 else b
+    assert first.seen[1] == [("Zzz", "invalid")]
+    assert first.seen[2][-1][1] in ("invalid", "repeat") and len(first.seen[2]) == 2

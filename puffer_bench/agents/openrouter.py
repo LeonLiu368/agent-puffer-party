@@ -27,7 +27,7 @@ RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 
 # Bump PROMPT_VERSION whenever the wording changes: every answer logs it, so results from
 # different prompts are never mixed by accident.
-PROMPT_VERSION = "v3"   # v3: official Krillion bank, plain rarity-floor hints
+PROMPT_VERSION = "v4"   # v4: all answers rejected this turn; v3: official bank, plain floor hints
 
 SYSTEM_RULES = """You are playing Puffer Party, a fast party word game.
 Goal: be the last player with hearts left.
@@ -177,6 +177,9 @@ FLOOR_HINT = {
 }
 
 
+REJECT_WHY = {"invalid": "not accepted", "repeat": "already used", "shallow": "too common"}
+
+
 def build_user_message(obs: Observation) -> str:
     used = ", ".join(obs.used_answers) if obs.used_answers else "(none yet)"
     lines = [
@@ -185,10 +188,17 @@ def build_user_message(obs: Observation) -> str:
         f"Your hearts: {obs.my_hearts}. Your meter: {obs.my_meter}/{obs.meter_target}.",
         f"You have held the puffer for {obs.held_for_ms / 1000:.1f} s.",
     ]
-    if obs.last_reject:
-        why = {"repeat": "already used", "shallow": "too common (below the rarity floor)"}.get(
-            obs.last_reject_reason or "", "not accepted")
-        lines.append(f"Your last answer \"{obs.last_reject}\" was {why}. Try a different one.")
+    rejected = obs.rejected_this_turn or ([(obs.last_reject, obs.last_reject_reason or "invalid")]
+                                          if obs.last_reject is not None else [])
+    if rejected:
+        seen, parts = set(), []
+        for text, reason in rejected:              # each answer once, oldest first
+            key = (text or "").strip().lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            parts.append(f"{text.strip() or '(empty answer)'} ({REJECT_WHY.get(reason, 'not accepted')})")
+        lines.append(f"Rejected this turn: {', '.join(parts)}. Try a different one.")
     if obs.min_tier:
         lines.append(f"Rarity floor: common answers are rejected. {FLOOR_HINT.get(obs.min_tier, '')}".rstrip())
     if obs.strikes_left is not None:

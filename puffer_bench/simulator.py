@@ -102,7 +102,8 @@ class Game:
 
     def _view(self, p: Player, cat: Category, used: list[str], held: float,
               reject: tuple[str, str] | None, attempts: int,
-              floor: str | None = None, strikes_left: int | None = None) -> Observation:
+              floor: str | None = None, strikes_left: int | None = None,
+              rejected: list[tuple[str, str]] | None = None) -> Observation:
         return Observation(
             category=cat.prompt, category_id=cat.id, used_answers=list(used),
             my_seat=p.seat, my_hearts=p.hearts, my_meter=p.meter,
@@ -111,7 +112,7 @@ class Game:
             last_reject_reason=reject[1] if reject else None,
             attempts_this_turn=attempts,
             players=[PlayerView(q.seat, q.agent.name, q.hearts, q.alive) for q in self.players],
-            min_tier=floor, strikes_left=strikes_left,
+            min_tier=floor, strikes_left=strikes_left, rejected_this_turn=list(rejected or []),
         )
 
     def _timed_act(self, agent: Agent, obs: Observation) -> tuple[Action, float, float]:
@@ -156,10 +157,11 @@ class Game:
             # spectator-only: agents never see events, so logging the hidden fuse is safe
             self._log("turn_start", seat=p.seat, turn=turns, fuse_ms=round(fuse, 1))
             held, attempts, reject, rejects = 0.0, 0, None, 0
+            rejected: list[tuple[str, str]] = []
             passed = struck = False
             while attempts < self.s.max_attempts_per_turn:
                 strikes_left = (self.s.strikes_per_turn - rejects) if self.s.strikes_per_turn else None
-                obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left)
+                obs = self._view(p, cat, used, held, reject, attempts, floor, strikes_left, rejected)
                 try:
                     act, spent, wall = self._timed_act(p.agent, obs)
                 except AdapterError as e:
@@ -186,6 +188,7 @@ class Game:
                     why = "shallow"
                 if why:
                     reject = (act.answer, why)
+                    rejected.append(reject)
                     rejects += 1
                     self._log("attempt", seat=p.seat, text=act.answer, result=why,
                               canonical=m.canonical if m else None,
