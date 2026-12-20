@@ -6,8 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MAIN=site/data/v9-9-games.jsonl          # the leaderboard run (its games are #game-1 ... in the replays)
-LIGHT=site/data/pressure-5ms-3-games.jsonl    # time-pressure games (same seeds, other clock speeds)
-HEAVY=site/data/pressure-50ms-3-games.jsonl
+LIGHT=site/data/pressure-5ms-9-games.jsonl    # time-pressure games (same seeds, other clock speeds)
+HEAVY=site/data/pressure-50ms-9-games.jsonl
 python site/home.py "$MAIN" -o _site/index.html --replays replays.html --pressure "5=$LIGHT" "50=$HEAVY"
 python -m puffer_bench.viewer \
   "Main run · 8 models, 9 games=$MAIN" \

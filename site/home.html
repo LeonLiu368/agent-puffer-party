@@ -246,10 +246,11 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="card" style="padding:6px 14px;margin-top:12px;overflow-x:auto">{{pressure_table}}</div>
   <ul class="find">
     <li><b>The Claude and GPT models barely think</b> (1–21 tokens per answer), so the clock speed hardly touches them.</li>
-    <li><b>The models that think more cut back as thinking gets costlier:</b> Qwen 140 → 62 → 40 tokens, Kimi 138 → 97 → 67, DeepSeek 327 → 307 → 168, Gemini 69 → 31 → 32. For Kimi it was not enough: 38% of its answers came too late at 50 ms.</li>
-    <li><b>The top spot moved.</b> Astra won 6 of 9 at 20 ms but 1 of 3 at both new speeds. Fable had the best average place at 5 ms (2.00) and 50 ms (1.33).</li>
+    <li><b>The models that think more cut back as thinking gets costlier:</b> Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: 29% and 53% of their answers came too late at 50 ms.</li>
+    <li><b>Cheap thinking helps Gemini.</b> It won 3 of 9 at 5 ms, 1 of 9 at 20 ms and 0 of 9 at 50 ms.</li>
+    <li><b>Astra and Fable share the top.</b> Astra won 6 of 9 at 20 ms, 1 at 5 ms and 4 at 50 ms; Fable won 1, 4 and 5. Together they won 21 of 27 games. The win-rate ranges overlap at every speed, so the order between them is not settled.</li>
   </ul>
-  <p class="note"><b>Small sample.</b> 3 games per new speed (9 at 20 ms), so the shifts are hints, not results. Lines show average place; hover a line for wins at each speed.
+  <p class="note"><b>Small sample.</b> {{n_per_speed}} games per speed, so the shifts are hints, not results. Lines show average place; hover a line for wins at each speed.
   Tokens charged = output tokens the clock counted, minus the free reason line. These games cost ${{press_cost}} and are in the replays.</p>
 </div></section>
 
@@ -259,7 +260,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="games">
 {{cards}}
   </div>
-  <p class="note">{{n_resumed}} games stopped on an API error and were resumed from the exact point they stopped (the logged answers replay first, checked event by event). {{n_capped}} game hit the 600-turn cap and was ranked by hearts, then meter.</p>
+  <p class="note">{{n_resumed}} games stopped on an API error and were resumed from the exact point they stopped (the logged answers replay first, checked event by event). {{n_capped}} game hit the 600-turn cap and was ranked by hearts, then meter.
+  {{n_forced}} games (all on seed 2) have a <b>forced pop</b>: every answer in the category was used, and the old rule changed the category only after a pop, so the next holder had to lose a heart. Game 1 on seed 2 at 5 and at 50 ms has one too. The rule now changes the category as soon as its last answer is used: games 2 and 3 at 5 and 50 ms use it, and it fired in all 4 of their seed-2 games with no pop.</p>
 </div></section>
 
 <section id="method"><div class="w">

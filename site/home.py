@@ -45,6 +45,7 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
                                               "model": None, "provider": None, "rej": Counter()})
     rows, total = [], Counter()
     cats_all = {c.id: c.prompt for c in load_bank(DEFAULT_BANK)}
+    cat_size = {c.id: len(c.answers) for c in load_bank(DEFAULT_BANK)}
     for gi, g in enumerate(games, start=1):
         ev = g["events"]
         start = next(x for x in ev if x["event"] == "game_start")
@@ -61,9 +62,14 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
         cur = start["category"]
         turns = max((x["turn"] for x in ev if x["event"] == "turn_start"), default=0)
         cost = 0.0
+        used_n, forced = 0, 0   # forced: pops with no answer left (old swap rule, before 2026-12-20)
         for x in ev:
             if x["event"] == "category":
-                cur = x["category"]
+                cur, used_n = x["category"], 0
+            if x["event"] == "pop" and used_n >= cat_size.get(cur, 10**9):
+                forced += 1
+            if x["event"] == "attempt" and x["result"] == "valid":
+                used_n += 1
             if x["event"] != "attempt":
                 continue
             s, u = m[names[x["seat"]]], x.get("usage") or {}
@@ -87,7 +93,7 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
         total["ms"] += end["t_ms"]
         win = next((names[k] for k, p in places.items() if p == 1), None)
         rows.append({"n": gi, "seed": g["seed"], "rep": g.get("rep", 1), "winner": win, "turns": turns,
-                     "min": end["t_ms"] / 60000, "status": end["status"], "resumed": end.get("resumed"),
+                     "min": end["t_ms"] / 60000, "status": end["status"], "resumed": end.get("resumed"), "forced": forced,
                      "cats": [cats_all.get(c, c) for c in cats], "cost": cost,
                      "order": [names[k] for k, _ in sorted(places.items(), key=lambda kv: kv[1])]})
         total["cost"] += cost
@@ -345,7 +351,9 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         board_all, _, _ = stats((games_raw or []) + [g for gl in pressure.values() for g in gl])
     cards, per_seed = [], Counter(g["seed"] for g in games)
     for g in games:
-        tag = "turn cap" if g["status"] == "max_turns" else ""
+        tags = (["turn cap"] if g["status"] == "max_turns" else []) + \
+            ([f"{g['forced']} forced pop{'s' if g['forced'] > 1 else ''} (old swap rule)"] if g["forced"] else [])
+        tag = " · ".join(tags)
         cards.append(f"""<a class="game" style="--i:{len(cards)}" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
   <span class="gw">{logo(g["winner"] or "")}{e(g["winner"] or "no winner")} won</span>
@@ -377,7 +385,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         n_turns=f'{total["turns"]:,}', cost=f'{total["cost"]:.0f}', hours=f'{total["ms"] / 3.6e6:.1f}',
         lead=e(lead["name"]), lead_rate=f'{100 * lead["rate"]:.0f}', lead_lo=f'{100 * lead["lo"]:.0f}',
         lead_hi=f'{100 * lead["hi"]:.0f}', rows="\n".join(rows), cards="\n".join(cards), models=models,
-        tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped,
+        tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped, n_forced=sum(1 for g in games if g["forced"]),
         bank_cats=len(load_bank(DEFAULT_BANK)),
         bank_answers=f'{sum(len(c.answers) for c in load_bank(DEFAULT_BANK)):,}')
     if pressure:
@@ -393,6 +401,8 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
                     lead_all_rate=f'{100 * la["rate"]:.0f}', lead_all_lo=f'{100 * la["lo"]:.0f}', lead_all_hi=f'{100 * la["hi"]:.0f}')
         vals.update(slope=slope(by_speed), pressure_table=pressure_table(by_speed, think),
                     n_press=sum(len(gl) for gl in pressure.values()),
+                    n_per_speed=" / ".join(str(len(gl)) for _, gl in sorted(pressure.items())) + " (5 / 50 ms), 9 at 20 ms"
+                    if len({len(gl) for gl in pressure.values()}) > 1 else f"{len(next(iter(pressure.values())))}",
                     press_cost=f'{sum(sum(g["cost"] for g in stats(gl)[1]) for gl in pressure.values()):.0f}')
     vals = {k: str(v) for k, v in vals.items()}
     return re.sub(r"\{\{(\w+)\}\}", lambda mt: vals[mt.group(1)], TEMPLATE)   # {{name}} slots
