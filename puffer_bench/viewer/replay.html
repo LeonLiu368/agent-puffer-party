@@ -31,7 +31,7 @@ header .meta{color:var(--mut);font-size:13px;margin-top:2px}
 select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;padding:4px 10px;min-height:40px;font-size:15px}
 .file{display:inline-flex;align-items:center;cursor:pointer;font-family:var(--pix)}
 .file input{display:none}
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;padding:6px max(16px,3vw) 20px;max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,30vw,460px);gap:18px;align-items:start;padding:6px max(16px,3vw) 20px;max-width:1640px;margin:0 auto}
 @media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* info tiles */
@@ -146,23 +146,26 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 
 /* side panel */
 aside{display:flex;flex-direction:column;gap:12px}
-@media(min-width:921px){aside{position:sticky;top:8px;max-height:calc(100vh - 16px)}aside>.card:has(#log){flex:1 1 auto;min-height:160px;display:flex;flex-direction:column}aside>.card #log{flex:1;max-height:none}}
+@media(min-width:921px){aside{position:sticky;top:8px;max-height:calc(100vh - 16px)}aside>.card:has(#log){flex:1 1 auto;min-height:300px;display:flex;flex-direction:column}aside>.card #log{flex:1;max-height:none}}
 .card{background:rgba(4,24,42,.7);clip-path:var(--cut);padding:10px 14px}
 .card h2{margin-top:0}
-#log{max-height:min(56vh,620px);overflow-y:auto;margin:0;padding:0;list-style:none}
-#log li{display:flex;gap:8px;padding:6px 8px;cursor:pointer;font-size:14px;line-height:1.3}
+#log{max-height:min(70vh,760px);overflow-y:auto;margin:0;padding:0;list-style:none}
+#log li{display:grid;grid-template-columns:42px 10px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:8px 10px;cursor:pointer;font-size:15px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.05)}
+#log li.sep,#log li.popr{grid-template-columns:42px minmax(0,1fr)}
+#log li .body{min-width:0}
+#log li .line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
 #log li:hover{background:#0a2c42}
 #log li.on{background:var(--sea2);box-shadow:inset 3px 0 0 var(--gold)}
-#log li .t{color:var(--mut);flex:none;width:40px;font-variant-numeric:tabular-nums}
+#log li .t{color:var(--mut);font-variant-numeric:tabular-nums}
 #log li.sep{color:var(--gold);font-weight:800}
 #log li.popr{color:var(--coral);font-weight:800}
-#log li .r{margin-left:auto;flex:none;font:600 14px/1.3 var(--pix)}
+#log li .r{font:600 15px/1.35 var(--pix);text-align:right;min-width:34px}
 #log li .who{font-weight:800}
-#log li .why{display:block;margin-top:2px;color:var(--mut);font-size:12.5px;line-height:1.35;font-style:italic}
-#log li .trace{display:block;margin-top:3px;padding:3px 6px;max-height:6.2em;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;
-  background:rgba(4,24,42,.55);border-left:2px solid var(--mut);color:var(--mut);font:11.5px/1.35 ui-monospace,monospace}
-#log li .trace b{color:var(--gold);font-weight:600;margin-right:4px}
-#log li .dot{flex:none;width:8px;height:8px;margin-top:6px}
+#log li .why{display:block;margin-top:4px;color:#a9bccb;font-size:13.5px;line-height:1.4;font-style:italic}
+#log li .trace{display:block;margin-top:6px;padding:5px 8px;max-height:9.5em;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:rgba(4,24,42,.6);border-left:2px solid var(--gold);color:#9fb3c4;font:12.5px/1.45 ui-monospace,monospace}
+#log li .trace b{display:block;color:var(--gold);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+#log li .dot{width:9px;height:9px;margin-top:6px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14px}
 dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .think{grid-column:1/-1;margin-top:4px}
@@ -172,6 +175,9 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .rr .bar{grid-column:1/-1;height:6px;background:#062033}
 .rr .bar div{height:100%;background:var(--gold)}
 .rr small{color:var(--mut)}
+.results{margin-top:-2px}
+@media(min-width:921px){aside{grid-column:2;grid-row:1/span 2}.results{grid-column:1;grid-row:2}}
+.results #runRes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
 .empty{max-width:560px;margin:12vh auto;text-align:center;padding:0 16px}
 .empty p{color:var(--mut)}
 footer{max-width:1400px;margin:0 auto;padding:8px max(16px,3vw) 28px;color:var(--mut);font-size:14px}
@@ -240,8 +246,8 @@ footer a{color:var(--gold)}
   <aside>
     <div class="card"><h2 style="margin-top:0">This step</h2><dl id="detail"></dl></div>
     <div class="card"><h2 style="margin-top:0">Play by play</h2><ol id="log"></ol></div>
-    <div class="card"><h2 style="margin-top:0" id="runH">Results in this run</h2><div id="runRes"></div></div>
   </aside>
+  <div class="card results"><h2 style="margin-top:0" id="runH">Results in this run</h2><div id="runRes"></div></div>
 </div>
 <footer id="foot" hidden></footer>
 
@@ -725,9 +731,9 @@ function logRow(f, k) {
   const r = ok ? `<span class="r" style="color:var(--t-${esc(e.tier)})">+${e.points}</span>` : `<span class="r" style="color:var(--bad)">✗</span>`;
   const why = (e.usage || {}).explain;      // explain=on: the model's one-line reason
   const th = openTrace(e);                    // open-weight models: their raw thinking
-  return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><span><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span> ${ansHtml(e)}` +
+  return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><div class="body"><div class="line"><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span><span>${ansHtml(e)}</span></div>` +
     (why ? `<small class="why">“${esc(why)}”</small>` : "") +
-    (th ? `<small class="trace"><b>thinking</b> ${esc(th.trim())}</small>` : "") + `</span>${r}</li>`;
+    (th ? `<small class="trace"><b>thinking</b>${esc(th.trim())}</small>` : "") + `</div>${r}</li>`;
 }
 
 // ---------- render one frame ----------
