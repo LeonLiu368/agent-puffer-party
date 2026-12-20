@@ -149,7 +149,7 @@ def scatter(board: list[dict]) -> str:
         boxes.append(bx)
         icon = logo(name).replace('class="logo"', f'class="logo" x="{x - 13:.1f}" y="{y - 13:.1f}" width="26" height="26"', 1)
         tip = f'{name}: {100 * r["valid_rate"]:.0f}% valid, {100 * rare_share(r):.0f}% rare or rarer, {r["wins"]}/{r["games"]} wins'
-        pts.append(f'<g class="pt" tabindex="0"><title>{e(tip)}</title><circle cx="{x:.1f}" cy="{y:.1f}" r="20" class="hit"/>{icon}'
+        pts.append(f'<g class="pt" tabindex="0" style="--i:{len(pts)}"><title>{e(tip)}</title><circle cx="{x:.1f}" cy="{y:.1f}" r="20" class="hit"/>{icon}'
                    f'<text x="{tx:.1f}" y="{ty:.1f}" class="lbl" text-anchor="{anchor}">{e(name)} <tspan class="sub">{sub}</tspan></text></g>')
     return (f'<svg class="scatter" viewBox="0 0 {W} {H}" role="img" aria-label="Scatter of risk against accuracy for each model">'
             + "".join(g) + "".join(pts) + "</svg>")
@@ -244,10 +244,12 @@ def page(board, games, total, replays: str) -> str:
     lead = board[0]
     rows = []
     for i, r in enumerate(board, start=1):
-        rows.append(f"""<tr>
+        bar = (f'<span class="wbar" style="--v:{100 * r["rate"]:.1f}%;--lo:{100 * r["lo"]:.1f}%;--hi:{100 * r["hi"]:.1f}%" '
+               f'aria-hidden="true"><i class="ci"></i><i class="fill"></i></span>')
+        rows.append(f"""<tr style="--i:{i - 1}">
   <td class="rk">{i}</td>
   <td class="mdl"><div class="mw">{logo(r["name"])}<span><b>{e(r["name"])}</b><small>{e(provider_of(r["model"]))}</small></span></div></td>
-  <td class="num"><b>{100 * r["rate"]:.0f}%</b><small>{r["wins"]}/{r["games"]} · CI {100 * r["lo"]:.0f}–{100 * r["hi"]:.0f}%</small></td>
+  <td class="num wr"><b data-v="{100 * r["rate"]:.0f}">{100 * r["rate"]:.0f}%</b>{bar}<small>{r["wins"]}/{r["games"]} · CI {100 * r["lo"]:.0f}–{100 * r["hi"]:.0f}%</small></td>
   <td class="num" data-l="Avg place">{r["place"]:.2f}</td>
   <td class="num" data-l="Valid">{100 * r["valid_rate"]:.0f}%</td>
   <td class="num" data-l="Pts / answer">{r["ppa"]:.0f}</td>
@@ -257,7 +259,7 @@ def page(board, games, total, replays: str) -> str:
     cards, per_seed = [], Counter(g["seed"] for g in games)
     for g in games:
         tag = ("turn cap · " if g["status"] == "max_turns" else "") + ("resumed" if g["resumed"] else "")
-        cards.append(f"""<a class="game" href="{e(replays)}#game-{g["n"]}">
+        cards.append(f"""<a class="game" style="--i:{len(cards)}" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
   <span class="gw">{logo(g["winner"] or "")}{e(g["winner"] or "no winner")} won</span>
   <span class="gm">seed {run_seed(g["seed"])}, game {g["rep"]} of {per_seed[g["seed"]]} · {g["turns"]} turns · {g["min"]:.0f} min</span>
