@@ -421,10 +421,21 @@ fit on one screen on a laptop.
 https://leonliu368.github.io/agent-puffer-party/
 
 A GitHub Action (`.github/workflows/pages.yml`) builds it on every push to
-`main` that touches `site/` or the code. To show a new run:
+`main` that touches `site/` or the code.
+
+| Page | Built by | Shows |
+| --- | --- | --- |
+| `index.html` | `site/home.py` + `site/home.html` | leaderboard (win rate with 95% CI, avg place, valid %, tier mix), game cards, method |
+| `replays.html` | `python -m puffer_bench.viewer` | every run's games, step by step |
+
+All home-page numbers come from the leaderboard run (`MAIN` in `site/build.sh`). Old
+links `index.html#game-N` forward to `replays.html#game-N`.
+
+To show a new run:
 
 1. copy its `events.jsonl` to `site/data/<name>.jsonl`
 2. add a `"Run title=site/data/<name>.jsonl"` line to `site/build.sh`
+   (set `MAIN` to it to put it on the leaderboard)
 3. push
 
 Build it locally with `./site/build.sh` and open `_site/index.html`.

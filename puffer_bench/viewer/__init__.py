@@ -34,13 +34,15 @@ def group_events(lines) -> list[dict]:
 
 
 def render(games: list[dict], bank_path: str | Path = DEFAULT_BANK, *, title: str | None = None,
-           about: str | None = None, link: str | None = None, link_text: str | None = None) -> str:
+           about: str | None = None, link: str | None = None, link_text: str | None = None,
+           home: str | None = None, home_text: str | None = None) -> str:
     """games: [{"seed", "events", optional "run"}]. Title/about/link show in the header and footer."""
     try:
         prompts = {c.id: c.prompt for c in load_bank(bank_path)}
     except Exception:
         prompts = {}
-    meta = {k: v for k, v in {"title": title, "about": about, "link": link, "link_text": link_text}.items() if v}
+    meta = {k: v for k, v in {"title": title, "about": about, "link": link, "link_text": link_text,
+                              "home": home, "home_text": home_text}.items() if v}
     data = json.dumps({"prompts": prompts, "games": games, **meta}, separators=(",", ":"))
     data = data.replace("</", "<\\/")          # keep "</script>" inside strings harmless
     return TEMPLATE.read_text().replace(PLACEHOLDER, data)

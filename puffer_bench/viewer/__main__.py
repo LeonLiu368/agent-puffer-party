@@ -16,6 +16,7 @@ ap.add_argument("--bank", default=str(DEFAULT_BANK), help="category bank, for pr
 ap.add_argument("--title", default=None, help="page title")
 ap.add_argument("--about", default=None, help="footer text")
 ap.add_argument("--link", default=None, help="footer link, e.g. the repository URL")
+ap.add_argument("--home", default=None, help="link back to a home page, shown above the title")
 a = ap.parse_args()
 
 games, many = [], len(a.events) > 1
@@ -32,5 +33,5 @@ for spec in a.events:
     games += run
     print(f"{name or src}: {len(run)} games")
 out = write_replay(games, a.out or Path(a.events[0].rpartition("=")[2]).with_name("replay.html"),
-                   a.bank, None, title=a.title, about=a.about, link=a.link)
+                   a.bank, None, title=a.title, about=a.about, link=a.link, home=a.home)
 print(f"wrote {out} ({len(games)} games)")
