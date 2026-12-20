@@ -42,7 +42,7 @@ Players still in: 8."""
 def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
     m: dict[str, dict] = defaultdict(lambda: {"games": 0, "wins": 0, "places": [], "tries": 0, "valid": 0,
                                               "tiers": Counter(), "spent": [], "cost": 0.0, "points": 0,
-                                              "model": None, "provider": None})
+                                              "model": None, "provider": None, "rej": Counter()})
     rows, total = [], Counter()
     cats_all = {c.id: c.prompt for c in load_bank(DEFAULT_BANK)}
     for gi, g in enumerate(games, start=1):
@@ -58,9 +58,12 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
             if places[seat] == 1 and end["status"] != "aborted":
                 s["wins"] += 1
         cats = [start["category"]] + [x["category"] for x in ev if x["event"] == "category"]
+        cur = start["category"]
         turns = max((x["turn"] for x in ev if x["event"] == "turn_start"), default=0)
         cost = 0.0
         for x in ev:
+            if x["event"] == "category":
+                cur = x["category"]
             if x["event"] != "attempt":
                 continue
             s, u = m[names[x["seat"]]], x.get("usage") or {}
@@ -70,6 +73,11 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
             cost += u.get("cost_usd") or 0
             s["model"] = s["model"] or u.get("spec_model")
             s["provider"] = s["provider"] or u.get("provider")
+            if x["result"] == "invalid":     # judged in data/audits: real / variant / wrong / format / unclear
+                v = AUDIT.get(cur, {}).get((x.get("text") or "").strip(), {}).get("verdict", "unjudged")
+                s["rej"][v] += 1
+            elif x["result"] != "valid":
+                s["rej"][x["result"]] += 1
             if x["result"] == "valid":
                 s["valid"] += 1
                 s["tiers"][x["tier"]] += 1
@@ -94,6 +102,72 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
     board.sort(key=lambda r: (-r["rate"], r["place"]))
     total["games"], total["models"] = len(games), len(board)
     return board, rows, total
+
+
+AUDIT = json.loads((ROOT / "data" / "audits" / "v9-rejects.json").read_text())["verdicts"]
+REJ_COLS = [("too_late", "Too late"), ("repeat", "Repeat"), ("wrong", "Wrong"), ("format", "Not an answer"),
+            ("unclear", "Unclear"), ("variant", "Other name of a listed answer"), ("real", "Real, missing from sheet")]
+
+
+def rare_share(r: dict) -> float:
+    n = sum(r["tiers"].values()) or 1
+    return sum(r["tiers"][t] for t in ("rare", "deepcut", "krillion")) / n
+
+
+def scatter(board: list[dict]) -> str:
+    """Risk (share of rare-or-rarer answers) vs accuracy (valid %), one logo per model."""
+    W, H, L, Rm, T, B = 720, 430, 64, 24, 20, 56
+    x0, x1, y0, y1 = 60, 100, 40, 100
+    X = lambda v: L + (v - x0) / (x1 - x0) * (W - L - Rm)
+    Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
+    g = []
+    for v in range(x0, x1 + 1, 10):
+        g.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H - B}" class="grid"/>'
+                 f'<text x="{X(v):.1f}" y="{H - B + 20}" class="tick" text-anchor="middle">{v}%</text>')
+    for v in range(y0, y1 + 1, 10):
+        g.append(f'<line x1="{L}" x2="{W - Rm}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>'
+                 f'<text x="{L - 10}" y="{Y(v) + 4:.1f}" class="tick" text-anchor="end">{v}%</text>')
+    g.append(f'<text x="{(L + W - Rm) / 2}" y="{H - 10}" class="axt" text-anchor="middle">Risk: share of valid answers that are rare or rarer →</text>'
+             f'<text transform="translate(16 {(T + H - B) / 2}) rotate(-90)" class="axt" text-anchor="middle">Accuracy: valid answers ÷ all tries →</text>')
+    pts, boxes = [], []
+    def hits(bx):
+        return sum(max(0, min(bx[2], o[2]) - max(bx[0], o[0])) * max(0, min(bx[3], o[3]) - max(bx[1], o[1])) for o in boxes)
+    for r in board:                       # icons first, so labels avoid them
+        x, y = X(100 * rare_share(r)), Y(100 * r["valid_rate"])
+        boxes.append((x - 14, y - 14, x + 14, y + 14))
+    for r in board:
+        x, y = X(100 * rare_share(r)), Y(100 * r["valid_rate"])
+        name, sub = r["name"], f'{100 * r["valid_rate"]:.0f}% · {100 * rare_share(r):.0f}%'
+        w = 7.4 * len(name) + 6.4 * len(sub) + 6
+        # try right, left, above, below; keep the spot that overlaps least and stays inside the plot
+        spots = [(x + 19, y + 4, "start", (x + 17, y - 9, x + 19 + w, y + 8)),
+                 (x - 19, y + 4, "end", (x - 19 - w, y - 9, x - 17, y + 8)),
+                 (x, y - 20, "middle", (x - w / 2, y - 33, x + w / 2, y - 16)),
+                 (x, y + 30, "middle", (x - w / 2, y + 17, x + w / 2, y + 34))]
+        ok = [sp for sp in spots if sp[3][0] >= L and sp[3][2] <= W - 4 and sp[3][1] >= 0 and sp[3][3] <= H - B]
+        tx, ty, anchor, bx = min(ok or spots, key=lambda sp: hits(sp[3]))
+        boxes.append(bx)
+        icon = logo(name).replace('class="logo"', f'class="logo" x="{x - 13:.1f}" y="{y - 13:.1f}" width="26" height="26"', 1)
+        tip = f'{name}: {100 * r["valid_rate"]:.0f}% valid, {100 * rare_share(r):.0f}% rare or rarer, {r["wins"]}/{r["games"]} wins'
+        pts.append(f'<g class="pt" tabindex="0"><title>{e(tip)}</title><circle cx="{x:.1f}" cy="{y:.1f}" r="20" class="hit"/>{icon}'
+                   f'<text x="{tx:.1f}" y="{ty:.1f}" class="lbl" text-anchor="{anchor}">{e(name)} <tspan class="sub">{sub}</tspan></text></g>')
+    return (f'<svg class="scatter" viewBox="0 0 {W} {H}" role="img" aria-label="Scatter of risk against accuracy for each model">'
+            + "".join(g) + "".join(pts) + "</svg>")
+
+
+def reject_table(board: list[dict]) -> str:
+    head = "".join(f"<th class=\"num\">{e(n)}</th>" for _, n in REJ_COLS)
+    rows = []
+    for r in board:
+        rj = r["rej"]
+        gap = rj["real"] + rj["variant"]
+        fair = (r["valid"] + gap) / max(1, r["tries"])
+        cells = "".join(f'<td class="num{" z" if not rj[k] else ""}">{rj[k]}</td>' for k, _ in REJ_COLS)
+        rows.append(f'<tr><td class="nm">{logo(r["name"])}{e(r["name"])}</td><td class="num">{r["tries"]}</td>'
+                    f'<td class="num">{sum(rj.values())}</td>{cells}'
+                    f'<td class="num">{100 * r["valid_rate"]:.0f}%</td><td class="num"><b>{100 * fair:.0f}%</b></td></tr>')
+    return (f'<table class="t rej"><tr><th>Model</th><th class="num">Tries</th><th class="num">Rejected</th>{head}'
+            f'<th class="num">Valid</th><th class="num">Valid if sheets were complete</th></tr>{"".join(rows)}</table>')
 
 
 def mix(tiers: Counter, legend: bool = True) -> str:
@@ -200,7 +274,15 @@ def page(board, games, total, replays: str) -> str:
                         "genuinely uncommon", "true obscurity", "the hand-picked gem"]))
     n_resumed = sum(1 for g in games if g["resumed"])
     n_capped = sum(1 for g in games if g["status"] == "max_turns")
+    tot = Counter()
+    for r in board:
+        tot.update(r["rej"])
+    n_inv = sum(tot[k] for k in ("real", "variant", "wrong", "format", "unclear", "unjudged"))
     vals = dict(
+        scatter=scatter(board), reject_table=reject_table(board),
+        n_rej=sum(tot.values()), n_inv=n_inv, n_gap=tot["real"] + tot["variant"],
+        gap_pct=f'{100 * (tot["real"] + tot["variant"]) / max(1, n_inv):.0f}',
+        n_wrong=tot["wrong"], n_format=tot["format"], n_late=tot["too_late"], n_repeat=tot["repeat"],
         system_prompt=e(system_prompt(5000, explain=True)), example=e(EXAMPLE),
         n_models=total["models"], n_games=total["games"], n_answers=f'{total["attempts"]:,}',
         n_turns=f'{total["turns"]:,}', cost=f'{total["cost"]:.0f}', hours=f'{total["ms"] / 3.6e6:.1f}',

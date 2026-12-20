@@ -1,0 +1,576 @@
+{
+ "about": "Every answer rejected as 'not accepted' in the 9 prompt-v9 games, with a verdict. Verdicts were judged by an AI assistant (Claude), not checked by a person; speaker counts are rough public estimates. real = a real answer missing from the official sheets; variant = another name or form of a listed answer; wrong = not a valid answer; format = not an answer (reasoning text, cut off, empty, gave up); unclear = borderline.",
+ "verdicts": {
+  "big_languages": {
+   "Awadhi": {
+    "verdict": "real",
+    "note": "~38M speakers"
+   },
+   "Bavarian": {
+    "verdict": "real",
+    "note": "~14M"
+   },
+   "Bulgarian": {
+    "verdict": "wrong",
+    "note": "~8M speakers"
+   },
+   "Chichewa": {
+    "verdict": "real",
+    "note": "~12M+"
+   },
+   "Deccan": {
+    "verdict": "unclear",
+    "note": "the language is Deccani/Dakhini (~13M)"
+   },
+   "Egyptian Arabic": {
+    "verdict": "real",
+    "note": "~70M+"
+   },
+   "Gan Chinese": {
+    "verdict": "real",
+    "note": "~22M"
+   },
+   "Haryanvi": {
+    "verdict": "unclear",
+    "note": "estimates near 10M"
+   },
+   "Hmong": {
+    "verdict": "wrong",
+    "note": "~4-8M"
+   },
+   "Hokkien": {
+    "verdict": "variant",
+    "note": "listed as Min Nan"
+   },
+   "Jin Chinese": {
+    "verdict": "real",
+    "note": "~45M"
+   },
+   "Konkani": {
+    "verdict": "wrong",
+    "note": "~2-3M"
+   },
+   "Quechua": {
+    "verdict": "unclear",
+    "note": "estimates 7-10M"
+   },
+   "Rundi": {
+    "verdict": "real",
+    "note": "~11M+"
+   },
+   "Tigrinya": {
+    "verdict": "unclear",
+    "note": "estimates 7-10M"
+   },
+   "Tigrinya was rejected, so I need something safe. Unused: Tha": {
+    "verdict": "format",
+    "note": "reasoning written as the answer"
+   },
+   "Tswana": {
+    "verdict": "unclear",
+    "note": "~8M native, more with L2"
+   },
+   "Turkmen": {
+    "verdict": "wrong",
+    "note": "~7-8M"
+   }
+  },
+  "birds": {
+   "Akiapolaau": {
+    "verdict": "real"
+   },
+   "Cariamа": {
+    "verdict": "format",
+    "note": "last letter is Cyrillic; the bird (seriema) is listed"
+   },
+   "Kakapo": {
+    "verdict": "real"
+   },
+   "Magpie-goose": {
+    "verdict": "real"
+   },
+   "Meleagris": {
+    "verdict": "variant",
+    "note": "Latin genus of turkey"
+   },
+   "Sungrebe": {
+    "verdict": "real"
+   },
+   "Takahe": {
+    "verdict": "real"
+   }
+  },
+  "carnivorous_mammals": {
+   "Asiatic golden cat": {
+    "verdict": "real"
+   },
+   "Beluga": {
+    "verdict": "variant",
+    "note": "listed as Beluga whale"
+   },
+   "Binturong": {
+    "verdict": "real",
+    "note": "order Carnivora"
+   },
+   "Brocket cat": {
+    "verdict": "wrong",
+    "note": "no such animal (a brocket is a deer)"
+   },
+   "Cape Fur Seal": {
+    "verdict": "real"
+   },
+   "Civet": {
+    "verdict": "real"
+   },
+   "Ermine": {
+    "verdict": "real"
+   },
+   "European Pine Marten": {
+    "verdict": "real"
+   },
+   "Franciscana Dolphin": {
+    "verdict": "real"
+   },
+   "Gray wolf": {
+    "verdict": "real"
+   },
+   "Kaluta": {
+    "verdict": "real",
+    "note": "carnivorous marsupial"
+   },
+   "Kinkajou": {
+    "verdict": "real",
+    "note": "order Carnivora"
+   },
+   "Neotropical River Otter": {
+    "verdict": "real"
+   },
+   "Neotropical river otter": {
+    "verdict": "real"
+   },
+   "Portuguese": {
+    "verdict": "wrong",
+    "note": "a language, wrong category"
+   },
+   "Raccoon dog": {
+    "verdict": "real"
+   },
+   "Red fox": {
+    "verdict": "real"
+   },
+   "Saharan Striped Polecat": {
+    "verdict": "real"
+   },
+   "Slender Mongoose": {
+    "verdict": "real"
+   },
+   "Spade Toothed Whale": {
+    "verdict": "real"
+   },
+   "Spectacled Bear": {
+    "verdict": "real"
+   },
+   "Spotted Quoll": {
+    "verdict": "real"
+   },
+   "Strap Toothed Whale": {
+    "verdict": "real"
+   },
+   "Strap toothed whale": {
+    "verdict": "real"
+   },
+   "Sun Bear": {
+    "verdict": "real"
+   },
+   "Sun bear": {
+    "verdict": "real"
+   },
+   "Tibetan fox": {
+    "verdict": "real"
+   },
+   "Tiger Quoll": {
+    "verdict": "real"
+   },
+   "Zorilla": {
+    "verdict": "real"
+   }
+  },
+  "currencies": {
+   "Balandra": {
+    "verdict": "wrong",
+    "note": "not a currency"
+   },
+   "Biat": {
+    "verdict": "wrong",
+    "note": "not a currency"
+   },
+   "Burmese kyat": {
+    "verdict": "variant",
+    "note": "listed as Kyat"
+   },
+   "Comorian franc": {
+    "verdict": "variant",
+    "note": "listed as Franc"
+   },
+   "Cordoba": {
+    "verdict": "variant",
+    "note": "listed as Nicaraguan córdoba"
+   },
+   "Córdoba": {
+    "verdict": "variant",
+    "note": "listed as Nicaraguan córdoba"
+   },
+   "Dong": {
+    "verdict": "real",
+    "note": "Vietnamese đồng"
+   },
+   "Kina": {
+    "verdict": "variant",
+    "note": "listed as Papua New Guinean kina"
+   },
+   "Lev": {
+    "verdict": "real",
+    "note": "Bulgarian lev"
+   },
+   "Nafas": {
+    "verdict": "wrong",
+    "note": "not a currency (Eritrea's is the nakfa)"
+   },
+   "Sucre": {
+    "verdict": "wrong",
+    "note": "Ecuador's former currency, not current"
+   },
+   "Swiss franc": {
+    "verdict": "variant",
+    "note": "listed as Franc"
+   },
+   "Tongan paanga": {
+    "verdict": "variant",
+    "note": "listed as Paʻanga"
+   },
+   "Tögrög": {
+    "verdict": "real",
+    "note": "Mongolian tögrög"
+   },
+   "Vanuatu vatu": {
+    "verdict": "real"
+   }
+  },
+  "fruits": {
+   "Barbados cherry": {
+    "verdict": "real"
+   },
+   "Blackcurrant": {
+    "verdict": "real"
+   },
+   "Cape gooseberry": {
+    "verdict": "real"
+   },
+   "Clementine": {
+    "verdict": "real"
+   },
+   "Custard apple": {
+    "verdict": "real"
+   },
+   "Duku": {
+    "verdict": "real"
+   },
+   "Jambul": {
+    "verdict": "real"
+   },
+   "Kepel": {
+    "verdict": "real"
+   },
+   "Lingonberry is used. Cherry would be safe but common. Rarer": {
+    "verdict": "format",
+    "note": "reasoning written as the answer"
+   },
+   "Lingonberry used. Pick Dewberry": {
+    "verdict": "format",
+    "note": "reasoning written as the answer"
+   },
+   "Mabolo": {
+    "verdict": "real"
+   },
+   "Mamey": {
+    "verdict": "real"
+   },
+   "Mandarin": {
+    "verdict": "real"
+   },
+   "Melon": {
+    "verdict": "real"
+   },
+   "Monstera deliciosa": {
+    "verdict": "real"
+   },
+   "Pepino melon": {
+    "verdict": "real"
+   },
+   "Pitaya": {
+    "verdict": "real",
+    "note": "dragon fruit"
+   },
+   "Pitaya is risky as a dragon fruit synonym, so choose somethi": {
+    "verdict": "format",
+    "note": "reasoning written as the answer"
+   },
+   "Rambai": {
+    "verdict": "real"
+   },
+   "Rollinia": {
+    "verdict": "real"
+   },
+   "Saskatoon berry": {
+    "verdict": "real"
+   }
+  },
+  "gemstones": {
+   "Clinohumite": {
+    "verdict": "real"
+   },
+   "Demantoid": {
+    "verdict": "real"
+   },
+   "Hiddenite": {
+    "verdict": "real"
+   },
+   "Jeremejevite": {
+    "verdict": "real"
+   },
+   "Poudretteite": {
+    "verdict": "real"
+   },
+   "Red beryl": {
+    "verdict": "real"
+   },
+   "Serendibite": {
+    "verdict": "real"
+   },
+   "Sphene": {
+    "verdict": "real",
+    "note": "titanite"
+   },
+   "Sugilite": {
+    "verdict": "real"
+   },
+   "Zultanite": {
+    "verdict": "real"
+   }
+  },
+  "herbs_spices": {
+   "Ajwain": {
+    "verdict": "real"
+   },
+   "Ancho": {
+    "verdict": "real",
+    "note": "dried chili"
+   },
+   "Angelica": {
+    "verdict": "real"
+   },
+   "Black pepper": {
+    "verdict": "variant",
+    "note": "listed as Pepper"
+   },
+   "Cubeb": {
+    "verdict": "real"
+   },
+   "Grains of Selim": {
+    "verdict": "real"
+   },
+   "Hyssop": {
+    "verdict": "real"
+   },
+   "Juniper": {
+    "verdict": "variant",
+    "note": "listed as Juniper berries"
+   },
+   "Lavender": {
+    "verdict": "real"
+   },
+   "Lemon balm": {
+    "verdict": "real"
+   },
+   "Mustard": {
+    "verdict": "variant",
+    "note": "listed as Mustard seed"
+   }
+  },
+  "instruments": {
+   "Apfelregal": {
+    "verdict": "real"
+   },
+   "Bowed psaltery": {
+    "verdict": "real"
+   },
+   "Dulcimer": {
+    "verdict": "real"
+   },
+   "Hurdy": {
+    "verdict": "format",
+    "note": "cut off (hurdy-gurdy)"
+   },
+   "Krumhorn": {
+    "verdict": "variant",
+    "note": "listed as Crumhorn"
+   },
+   "Mbira": {
+    "verdict": "real"
+   },
+   "Nyastaranga": {
+    "verdict": "real"
+   },
+   "Octocontrabass clarinet": {
+    "verdict": "real"
+   },
+   "Ondes": {
+    "verdict": "format",
+    "note": "cut off (ondes Martenot)"
+   },
+   "Pianorad": {
+    "verdict": "real"
+   },
+   "Rudra veena": {
+    "verdict": "real"
+   },
+   "Saz": {
+    "verdict": "real"
+   },
+   "Subcontrabass saxophone": {
+    "verdict": "real"
+   },
+   "Tartold": {
+    "verdict": "real"
+   },
+   "Tritare": {
+    "verdict": "unclear"
+   },
+   "Tromba da tirarsi": {
+    "verdict": "real"
+   },
+   "Trompette marine": {
+    "verdict": "variant",
+    "note": "French name of the tromba marina"
+   },
+   "Zink": {
+    "verdict": "variant",
+    "note": "German name of the cornett"
+   }
+  },
+  "kitchen_utensils": {
+   "Basting brush": {
+    "verdict": "real"
+   },
+   "Chef's knife": {
+    "verdict": "variant",
+    "note": "listed as Knife"
+   },
+   "Citrus juicer": {
+    "verdict": "real"
+   },
+   "Citrus zester": {
+    "verdict": "real"
+   },
+   "Gnocchi board": {
+    "verdict": "real"
+   },
+   "Lemon squeezer": {
+    "verdict": "real"
+   },
+   "Meat thermometer": {
+    "verdict": "real"
+   },
+   "Mixing bowl": {
+    "verdict": "real"
+   },
+   "Oyster knife": {
+    "verdict": "real"
+   },
+   "Potato ricer": {
+    "verdict": "real"
+   },
+   "Sieve": {
+    "verdict": "real"
+   },
+   "Spider skimmer": {
+    "verdict": "real"
+   },
+   "Spurtle": {
+    "verdict": "real"
+   },
+   "Vegetable peeler": {
+    "verdict": "real"
+   }
+  },
+  "prog_langs": {
+   "": {
+    "verdict": "format",
+    "note": "empty reply"
+   },
+   "ABAP": {
+    "verdict": "real"
+   },
+   "COW": {
+    "verdict": "real",
+    "note": "esoteric"
+   },
+   "Common Lisp": {
+    "verdict": "variant",
+    "note": "listed as Lisp"
+   },
+   "Delphi": {
+    "verdict": "real"
+   },
+   "Dylan": {
+    "verdict": "real"
+   },
+   "Eiffel": {
+    "verdict": "real"
+   },
+   "Fennel": {
+    "verdict": "real"
+   },
+   "Haskell? No, it's used. C hasn't been used": {
+    "verdict": "format",
+    "note": "reasoning written as the answer"
+   },
+   "Haxe": {
+    "verdict": "real"
+   },
+   "Icon": {
+    "verdict": "real"
+   },
+   "Idris": {
+    "verdict": "real"
+   },
+   "Mercury": {
+    "verdict": "real"
+   },
+   "SNOBOL": {
+    "verdict": "real"
+   },
+   "Snobol": {
+    "verdict": "real"
+   },
+   "Thue": {
+    "verdict": "real",
+    "note": "esoteric"
+   },
+   "VHDL": {
+    "verdict": "unclear",
+    "note": "a hardware description language"
+   }
+  },
+  "us_states": {
+   "No valid answer": {
+    "verdict": "format",
+    "note": "gave up"
+   },
+   "Pass": {
+    "verdict": "format",
+    "note": "gave up"
+   }
+  }
+ }
+}

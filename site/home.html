@@ -103,13 +103,29 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#04182a;padding:12px 
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding-left:34px;margin:8px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;display:grid;place-items:center;background:var(--sea2);font:800 14px Nunito,sans-serif}
+.chart{padding:10px;overflow-x:auto}
+.scatter{display:block;width:100%;min-width:640px;max-width:760px;height:auto;margin:0 auto;font-family:Nunito,system-ui,sans-serif}
+.scatter .grid{stroke:rgba(255,255,255,.08);stroke-width:1}
+.scatter .tick{fill:var(--mut);font-size:12px}
+.scatter .axt{fill:var(--mut);font-size:13px}
+.scatter .lbl{fill:var(--ink);font-size:13px;font-weight:700}
+.scatter .lbl .sub{fill:var(--mut);font-weight:400;font-size:12px}
+.scatter .logo{width:26px;height:26px}
+.scatter .hit{fill:transparent}
+.scatter .pt:hover .hit,.scatter .pt:focus .hit{fill:rgba(255,207,63,.15)}
+.scatter .pt:focus{outline:none}
+table.rej{font-size:13.5px;min-width:900px}
+td.nm{white-space:nowrap}
+table.rej th{font-size:12px;line-height:1.25;vertical-align:bottom}
+table.rej td.z{color:rgba(156,195,216,.35)}
+table.t th.num,table.t td.num{text-align:right;padding-left:8px}
 footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
 <nav><div class="w">
   <a class="brand" href="#top">Agent Puffer Party</a>
-  <a href="#leaderboard">Leaderboard</a><a href="#games">Games</a><a href="#method">Method</a>
+  <a href="#leaderboard">Leaderboard</a><a href="#analysis">Analysis</a><a href="#games">Games</a><a href="#method">Method</a>
   <a class="src" href="{{repo}}">Source</a><a class="cta" href="{{replays}}">Watch replays</a>
 </div></nav>
 
@@ -139,6 +155,24 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   </table>
   </div>
   <p class="note"><b>Small sample.</b> {{n_games}} games only. CI is the 95% Wilson interval: {{lead}} wins {{lead_rate}}% of games, but the true rate could be anywhere from {{lead_lo}}% to {{lead_hi}}%. Avg place: 1 = winner, 8 = first out. Valid = accepted answers ÷ all answers tried. Time / answer = game-clock cost of one answer (see the clock below).</p>
+</div></section>
+
+<section id="analysis"><div class="w">
+  <h2>Risk vs. accuracy</h2>
+  <p>Going for rare answers scores more but misses more. Each logo is one model: further right = rarer answers, higher = fewer rejects.</p>
+  <div class="card chart">{{scatter}}</div>
+  <p class="note">Top right is best. Labels show valid % · rare-or-rarer %. Astra sits nearest the top right: 91% rare with 88% valid.
+  Gemini and Fable trade a little rarity for the fewest misses. Qwen, Sol and DeepSeek aim rarer and miss more; DeepSeek gives only deep cuts and misses half.
+  Hover a logo for its win count.</p>
+
+  <h2 style="margin-top:34px">Rejected answers</h2>
+  <p>{{n_rej}} answers were rejected: {{n_late}} came too late, {{n_repeat}} repeated a used answer, and {{n_inv}} were not on the official answer sheets.
+  Each of those {{n_inv}} was judged one by one: <b>{{gap_pct}}% ({{n_gap}}) are real answers</b> the sheets miss or list under another name
+  (e.g. <i>Red fox</i>, <i>Black pepper</i> for "Pepper", <i>Swiss franc</i> for "Franc"). Only {{n_wrong}} were wrong, and {{n_format}} were not answers at all
+  (reasoning typed as the answer, cut off, or "Pass").</p>
+  <div class="card" style="padding:6px 14px;overflow-x:auto">{{reject_table}}</div>
+  <p class="note">A rejected answer costs time, not a heart, and every model plays by the same sheets, so the game stays fair. But valid % understates models that know obscure answers.
+  The verdicts were judged by an AI assistant (Claude), not checked by a person: <a href="{{repo}}/blob/main/data/audits/v9-rejects.json">all 162 verdicts</a>.</p>
 </div></section>
 
 <section id="games"><div class="w">
