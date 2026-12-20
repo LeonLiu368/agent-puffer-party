@@ -17,6 +17,7 @@ from .agents.openrouter import AdapterError
 from .categories import Category
 from .rules import DIVE_LADDER, TIER_POINTS, TIER_RANK, Settings
 from .swap import SwapPolicy, SwapState
+from .validator import MATCHER_VERSION
 
 
 @dataclass
@@ -145,7 +146,8 @@ class Game:
         self._log("game_start", seed=self.seed, players=names, category=cat.id,
                   rules={"lives": self.s.lives, "max_lives": self.s.max_lives,
                          "meter_target": self.s.meter_target, "strikes_per_turn": self.s.strikes_per_turn,
-                         "dive_every_turns": self.s.dive_every_turns, "min_tier": self.s.min_tier})
+                         "dive_every_turns": self.s.dive_every_turns, "min_tier": self.s.min_tier,
+                         "matcher": MATCHER_VERSION})
         turns = 0
         status, error = "done", None
 

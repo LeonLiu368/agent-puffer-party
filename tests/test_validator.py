@@ -63,3 +63,26 @@ def test_typo_needs_same_first_letter():
 def test_typo_limit_uses_shorter_word():
     v = Validator({"Spearfish": []})
     assert v.check("starfish").canonical is None
+
+
+def test_v2_different_things_are_not_typos():
+    v = Validator({"Tangelo": ["ugli"], "Cilantro": ["coriander"], "Lingonberry": ["cowberry"],
+                   "Tuba": [], "Tambora": [], "Monochord": []})
+    for wrong in ("Ugni", "Culantro", "Crowberry", "Tubax", "Tubo", "Tambura", "Manichord"):
+        assert v.check(wrong).canonical is None, wrong
+
+
+def test_v2_spacing_plural_possessive_and_letters():
+    v = Validator({"Star fruit": [], "Cloves": [], "Pallas's cat": [], "Zloty": [], "Plains-wanderer": []})
+    assert v.check("Starfruit").kind == "exact"
+    assert v.check("Clove").canonical == "Cloves"
+    assert v.check("Pallas cat").canonical == "Pallas's cat"
+    assert v.check("Złoty").canonical == "Zloty"
+    assert v.check("Plainswanderer").canonical == "Plains-wanderer"
+
+
+def test_v2_real_typos_still_pass():
+    v = Validator({"Kusimanse": [], "Psalmodicon": [], "Glass harmonica": [], "Lupophon": []})
+    for typo, want in (("Kuzimanse", "Kusimanse"), ("Psalmodikon", "Psalmodicon"),
+                       ("Glass armonica", "Glass harmonica"), ("Lupophone", "Lupophon")):
+        assert v.check(typo).canonical == want, typo

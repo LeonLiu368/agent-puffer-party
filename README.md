@@ -44,7 +44,7 @@ who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 | `data/krillion/DATA-NOTICE.md` | the source dataset's notice (kept with the data) |
 | `tools/synonyms.py`, `tools/wordnet.py` | adds WordNet synonyms of official answers (never new answers) |
 | `tools/audit_rejects.py` | lists answers a run rejected, to check for missing spellings |
-| `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (same first letter) |
+| `puffer_bench/validator.py` | normalize, alias lookup, 1–2 letter typo match (matcher v2, see below) |
 | `puffer_bench/simulator.py` | the game loop; every game is replayable from its seed |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
 | `puffer_bench/agents/openrouter.py` | OpenRouter adapter: provider pinning, token-based virtual time, cost, retries |
@@ -188,7 +188,17 @@ is not public, so an answer matches:
 | name without a "(...)" note, if no other answer has it | "Bulldog" = Bulldog (fish) |
 | with or without the category's own noun (hat, dance, cheese, tree, fish, bird, insect, dog) | "Bowler" = Bowler hat |
 | WordNet synonym of an official answer, in the category's own branch of WordNet | "Carambola" = Star fruit, "Ladybird" = Ladybug |
-| small typos, same first letter: 1 edit up to 8 letters, 2 above | "Salmonn" = Salmon |
+| spaces, hyphens, a possessive 's and one plural s ignored | "Starfruit" = Star fruit, "Clove" = Cloves |
+| letters like ł, ø, ı, đ read as l, o, i, d | "Złoty" = Zloty, "Dong" = Đồng |
+| small typos, same first two letters: none under 6 letters, 1 edit for 6–9, 2 from 10 | "Salmonn" = Salmon |
+| one vowel swapped for another is not a typo (1-edit words) | "Tambura" ≠ Tambora |
+
+Matcher v2 (games logged with `"matcher": "v2"` in `game_start`). The v9 games used v1
+(same first letter, 1 edit from 4 letters), which matched different real things:
+Ugni → Ugli, Culantro → Cilantro, Crowberry → Cowberry, Tubax → Tuba. Re-checked on all
+15 games' 3,923 answers, v2 changes 12 distinct answers: those wrong matches are gone, and
+"Riyal", "Krone", "Mahlab" and "Sichuan pepper" (real variants that only v1's loose typo rule
+caught) are now rejected unless the sheets list them.
 
 WordNet synonyms (2,220) sit in each answer's `synonyms` field. They never add an answer:
 a synonym that could mean two answers is dropped, and "Mercury" the planet never counts as
