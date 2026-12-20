@@ -110,6 +110,25 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
     return board, rows, total
 
 
+WORD = {"gpt": "GPT", "deepseek": "DeepSeek", "qwen4": "Qwen4", "cua": "", "bot": "bot", "text": ""}
+
+
+def pretty(n: str) -> str:
+    """Display name from a log name, as the replay viewer's prettyName(): gpt-6.3-astra -> GPT-6.3 Astra."""
+    parts, out, i = str(n).split("-"), [], 0
+    while i < len(parts):
+        w = parts[i]
+        if w.lower() == "gpt" and i + 1 < len(parts):
+            out.append("GPT-" + parts[i + 1]); i += 2; continue
+        if w.lower() in WORD:
+            if WORD[w.lower()]:
+                out.append(WORD[w.lower()])
+        else:
+            out.append(w.upper() if re.match(r"^[a-z]\d", w) else w[:1].upper() + w[1:])
+        i += 1
+    return " ".join(out)
+
+
 AUDIT = json.loads((ROOT / "data" / "audits" / "v9-rejects.json").read_text())["verdicts"]
 REJ_COLS = [("too_late", "Too late"), ("repeat", "Repeat"), ("wrong", "Wrong"), ("format", "Not an answer"),
             ("unclear", "Unclear"), ("variant", "Other name of a listed answer"), ("real", "Real, missing from sheet")]
@@ -154,9 +173,9 @@ def scatter(board: list[dict]) -> str:
         tx, ty, anchor, bx = min(ok or spots, key=lambda sp: hits(sp[3]))
         boxes.append(bx)
         icon = logo(name).replace('class="logo"', f'class="logo" x="{x - 13:.1f}" y="{y - 13:.1f}" width="26" height="26"', 1)
-        tip = f'{name}: {100 * r["valid_rate"]:.0f}% valid, {100 * rare_share(r):.0f}% rare or rarer, {r["wins"]}/{r["games"]} wins'
+        tip = f'{pretty(name)}: {100 * r["valid_rate"]:.0f}% valid, {100 * rare_share(r):.0f}% rare or rarer, {r["wins"]}/{r["games"]} wins'
         pts.append(f'<g class="pt" tabindex="0" style="--i:{len(pts)}"><title>{e(tip)}</title><circle cx="{x:.1f}" cy="{y:.1f}" r="20" class="hit"/>{icon}'
-                   f'<text x="{tx:.1f}" y="{ty:.1f}" class="lbl" text-anchor="{anchor}">{e(name)} <tspan class="sub">{sub}</tspan></text></g>')
+                   f'<text x="{tx:.1f}" y="{ty:.1f}" class="lbl" text-anchor="{anchor}">{e(pretty(name))} <tspan class="sub">{sub}</tspan></text></g>')
     return (f'<svg class="scatter" viewBox="0 0 {W} {H}" role="img" aria-label="Scatter of risk against accuracy for each model">'
             + "".join(g) + "".join(pts) + "</svg>")
 
@@ -211,7 +230,7 @@ def slope(by_speed: dict[int, dict[str, dict]]) -> str:
         dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="dot"/>' for x, y in pts)
         ex = W - R + 14
         icon = logo(n).replace('class="logo"', f'class="logo" x="{ex:.1f}" y="{ly - 11:.1f}" width="22" height="22"', 1)
-        tip = n + ": " + ", ".join(f'{ms} ms place {by_speed[ms][n]["place"]:.2f} ({by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]} wins)'
+        tip = pretty(n) + ": " + ", ".join(f'{ms} ms place {by_speed[ms][n]["place"]:.2f} ({by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]} wins)'
                                    for ms in SPEEDS if n in by_speed[ms])
         sy = starts[n]
         small = logo(n).replace('class="logo"', f'class="logo" x="{L - 34:.1f}" y="{sy - 8:.1f}" width="16" height="16"', 1)
@@ -219,7 +238,7 @@ def slope(by_speed: dict[int, dict[str, dict]]) -> str:
                      f'<path d="M{L - 15:.1f},{sy:.1f} L{pts[0][0] - 3:.1f},{pts[0][1]:.1f}" class="lead"/>{small}'
                      f'<path d="{path}" class="ln" pathLength="1"/>{dots}'
                      f'<path d="M{pts[-1][0]:.1f},{pts[-1][1]:.1f} L{ex - 3:.1f},{ly:.1f}" class="lead"/>{icon}'
-                     f'<text x="{ex + 28:.1f}" y="{ly + 4.5:.1f}" class="lbl">{e(n)} <tspan class="sub">{by_speed[SPEEDS[-1]][n]["place"]:.2f}</tspan></text></g>')
+                     f'<text x="{ex + 28:.1f}" y="{ly + 4.5:.1f}" class="lbl">{e(pretty(n))} <tspan class="sub">{by_speed[SPEEDS[-1]][n]["place"]:.2f}</tspan></text></g>')
     return (f'<svg class="scatter slope" viewBox="0 0 {W} {H}" role="img" aria-label="Average finish place of each model at three clock speeds">'
             + "".join(g) + "".join(lines) + "</svg>")
 
@@ -232,7 +251,7 @@ def pressure_table(by_speed: dict[int, dict[str, dict]], think: dict[int, dict[s
                        f'<b>{think[ms][n]["tok"]:.0f}</b></span>' for ms in SPEEDS)
         late = "".join(f'<td class="num{" hi" if think[ms][n]["late"] >= .2 else ""}">{100 * think[ms][n]["late"]:.0f}%</td>' for ms in SPEEDS)
         wins = "".join(f'<td class="num">{by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]}</td>' for ms in SPEEDS)
-        rows.append(f'<tr><td class="nm">{logo(n)}{e(n)}</td><td class="tks">{bars}</td>{late}{wins}</tr>')
+        rows.append(f'<tr><td class="nm">{logo(n)}{e(pretty(n))}</td><td class="tks">{bars}</td>{late}{wins}</tr>')
     sp = "".join(f"<th class=\"num\">{ms} ms</th>" for ms in SPEEDS)
     return (f'<table class="t prs"><thead><tr><th rowspan="2">Model</th><th rowspan="2">Tokens charged per answer (median)<br>'
             f'<span class="key"><i class="s5"></i>5 ms <i class="s20"></i>20 ms <i class="s50"></i>50 ms</span></th>'
@@ -248,7 +267,7 @@ def reject_table(board: list[dict]) -> str:
         gap = rj["real"] + rj["variant"]
         fair = (r["valid"] + gap) / max(1, r["tries"])
         cells = "".join(f'<td class="num{" z" if not rj[k] else ""}">{rj[k]}</td>' for k, _ in REJ_COLS)
-        rows.append(f'<tr><td class="nm">{logo(r["name"])}{e(r["name"])}</td><td class="num">{r["tries"]}</td>'
+        rows.append(f'<tr><td class="nm">{logo(r["name"])}{e(pretty(r["name"]))}</td><td class="num">{r["tries"]}</td>'
                     f'<td class="num">{sum(rj.values())}</td>{cells}'
                     f'<td class="num">{100 * r["valid_rate"]:.0f}%</td><td class="num"><b>{100 * fair:.0f}%</b></td></tr>')
     return (f'<table class="t rej"><tr><th>Model</th><th class="num">Tries</th><th class="num">Rejected</th>{head}'
@@ -332,7 +351,7 @@ def board_rows(board: list[dict]) -> list[str]:
                f'aria-hidden="true"><i class="ci"></i><i class="fill"></i></span>')
         rows.append(f"""<tr style="--i:{i - 1}">
   <td class="rk">{i}</td>
-  <td class="mdl"><div class="mw">{logo(r["name"])}<span><b>{e(r["name"])}</b><small>{e(provider_of(r["model"]))}</small></span></div></td>
+  <td class="mdl"><div class="mw">{logo(r["name"])}<span><b>{e(pretty(r["name"]))}</b><small>{e(provider_of(r["model"]))}</small></span></div></td>
   <td class="num wr"><b data-v="{100 * r["rate"]:.0f}">{100 * r["rate"]:.0f}%</b>{bar}<small>{r["wins"]}/{r["games"]} · CI {100 * r["lo"]:.0f}–{100 * r["hi"]:.0f}%</small></td>
   <td class="num" data-l="Avg place">{r["place"]:.2f}</td>
   <td class="num" data-l="Valid">{100 * r["valid_rate"]:.0f}%</td>
@@ -356,14 +375,14 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         tag = " · ".join(tags)
         cards.append(f"""<a class="game" style="--i:{len(cards)}" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
-  <span class="gw">{logo(g["winner"] or "")}{e(g["winner"] or "no winner")} won</span>
+  <span class="gw">{logo(g["winner"] or "")}{e(pretty(g["winner"]) if g["winner"] else "no winner")} won</span>
   <span class="gm">seed {run_seed(g["seed"])}, game {g["rep"]} of {per_seed[g["seed"]]} · {g["turns"]} turns · {g["min"]:.0f} min</span>
   <span class="gc" title="{e(" → ".join(g["cats"]))}">{len(g["cats"])} categories: {e(" → ".join(c.removeprefix("Name ").removeprefix("a ").removeprefix("an ") for c in g["cats"]))}</span>
   {f'<span class="gt">{e(tag.strip(" ·"))}</span>' if tag else ""}
   <span class="go">Watch replay →</span>
 </a>""")
     models = "".join(
-        f'<tr><td class="nm">{logo(r["name"])}{e(r["name"])}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td>'
+        f'<tr><td class="nm">{logo(r["name"])}{e(pretty(r["name"]))}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td>'
         f'<td class="num">{money(r["cost"] / r["games"])}</td></tr>' for r in board)
     tiers = "".join(f'<tr><td><i class="sw t-{t}"></i>{TIER_NAME[t]}</td><td class="num">{TIER_POINTS[t]}</td>'
                     f'<td>{d}</td></tr>' for t, d in zip(TIERS, [
@@ -383,7 +402,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         system_prompt=e(system_prompt(5000, explain=True)), example=e(EXAMPLE),
         n_models=total["models"], n_games=total["games"], n_answers=f'{total["attempts"]:,}',
         n_turns=f'{total["turns"]:,}', cost=f'{total["cost"]:.0f}', hours=f'{total["ms"] / 3.6e6:.1f}',
-        lead=e(lead["name"]), lead_rate=f'{100 * lead["rate"]:.0f}', lead_lo=f'{100 * lead["lo"]:.0f}',
+        lead=e(pretty(lead["name"])), lead_rate=f'{100 * lead["rate"]:.0f}', lead_lo=f'{100 * lead["lo"]:.0f}',
         lead_hi=f'{100 * lead["hi"]:.0f}', rows="\n".join(rows), cards="\n".join(cards), models=models,
         tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped, n_forced=sum(1 for g in games if g["forced"]),
         bank_cats=len(load_bank(DEFAULT_BANK)),
@@ -397,7 +416,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
             think[ms] = thinking(gl, ms)
         la = board_all[0]
         vals.update(rows_all="\n".join(board_rows(board_all)), n_all=len(games_raw) + sum(len(gl) for gl in pressure.values()),
-                    lead_all=e(la["name"]), lead_all_w=la["wins"], lead_all_g=la["games"],
+                    lead_all=e(pretty(la["name"])), lead_all_w=la["wins"], lead_all_g=la["games"],
                     lead_all_rate=f'{100 * la["rate"]:.0f}', lead_all_lo=f'{100 * la["lo"]:.0f}', lead_all_hi=f'{100 * la["hi"]:.0f}')
         vals.update(slope=slope(by_speed), pressure_table=pressure_table(by_speed, think),
                     n_press=sum(len(gl) for gl in pressure.values()),

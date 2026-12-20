@@ -7,6 +7,7 @@ Open the HTML in any browser. It has no server and needs no install.
 from __future__ import annotations
 
 import json
+from html import escape
 from pathlib import Path
 
 from ..categories import DEFAULT_BANK, load_bank
@@ -45,7 +46,17 @@ def render(games: list[dict], bank_path: str | Path = DEFAULT_BANK, *, title: st
                               "home": home, "home_text": home_text}.items() if v}
     data = json.dumps({"prompts": prompts, "games": games, **meta}, separators=(",", ":"))
     data = data.replace("</", "<\\/")          # keep "</script>" inside strings harmless
-    return TEMPLATE.read_text().replace(PLACEHOLDER, data)
+    page = TEMPLATE.read_text().replace(PLACEHOLDER, data)
+    head = []                                  # static, so link previews see it (the page also sets it in JS)
+    if title:
+        page = page.replace("<title>Game replay</title>", f"<title>{escape(title)}</title>", 1)
+        head.append(f'<meta property="og:title" content="{escape(title)}">')
+    if about:
+        head += [f'<meta name="description" content="{escape(about)}">',
+                 f'<meta property="og:description" content="{escape(about)}">']
+    if head:
+        page = page.replace("</title>\n", "</title>\n" + "\n".join(head) + "\n", 1)
+    return page
 
 
 def write_replay(games: list[dict], out: str | Path, bank_path: str | Path = DEFAULT_BANK,

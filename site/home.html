@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Puffer Party: AI models play a fast category word game</title>
 <meta name="description" content="A benchmark of AI models playing Puffer Party, a fast category word game: leaderboard, rarity of answers, game replays and method.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%A1%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Puffer Party: AI models play a fast category word game">
+<meta property="og:description" content="8 AI models, 27 games: who names a valid, rare answer before the hidden timer runs out? Leaderboard, time-pressure tests and every game as a replay.">
+<meta property="og:url" content="https://leonliu368.github.io/agent-puffer-party/">
+<meta property="og:image" content="https://leonliu368.github.io/agent-puffer-party/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <script>/* old replay links (index.html#game-N) moved to the replay page */
 if (/^#game-\d+$/.test(location.hash)) location.replace("{{replays}}" + location.hash);
 document.documentElement.classList.add("js");
@@ -14,6 +21,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#072235;--deep:#04182a;--sea:#0d3a55;--sea2:#11506f;--ink:#eaf6ff;--mut:#9cc3d8;--line:#1d5878;
   --gold:#ffcf3f;--ok:#5ee0c8;--bad:#ff6b6b;--pix:"Pixelify Sans",ui-monospace,monospace;
   --t-plankton:#c3ccd6;--t-tooclever:#c3ccd6;--t-schooler:#7fd3f2;--t-rare:#ff6b6b;--t-deepcut:#b48cff;--t-krillion:#ffd84a;
@@ -54,7 +62,7 @@ section{padding:30px 0}
 .board .mw{display:flex;align-items:center;gap:12px}
 .logo{flex:none;width:30px;height:30px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
 .gw .logo,td.nm .logo{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
-.board .mdl b{display:block;font-size:16px}
+.board .mdl b{display:block;font-size:16px;white-space:nowrap}
 .board .mdl small,.board .num small{display:block;font-size:12px;white-space:nowrap}
 .board .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .board .num b{font:800 19px Nunito,sans-serif}
@@ -284,7 +292,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
     <table class="t">
       <tr><th>Hearts</th><td>1 at start (max 5)</td></tr>
       <tr><th>Meter</th><td>valid answers add points; 5,000 points = +1 heart</td></tr>
-      <tr><th>Categories</th><td>a new one after 2 pops, or when under 30% of answers are left</td></tr>
+      <tr><th>Categories</th><td>a new one after 2 pops, when under 30% of answers are left, or as soon as the last answer is used (from 2026-12-20; earlier games popped instead)</td></tr>
       <tr><th>Game end</th><td>one player left, or 600 turns (then ranked by hearts, then meter)</td></tr>
       <tr><th>Seats</th><td>shuffled by the game seed</td></tr>
     </table>
@@ -294,7 +302,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="cols">
   <div>
     <h3>Answers and rarity</h3>
-    <p>Answers are checked against official answer sheets: {{bank_cats}} categories, {{bank_answers}} accepted answers, each with a rarity tier. Matching ignores case and punctuation, and allows a 1–2 letter typo with the same first letter.</p>
+    <p>Answers are checked against official answer sheets: {{bank_cats}} categories, {{bank_answers}} accepted answers, each with a rarity tier. Matching ignores case, punctuation, spaces, accents and a plural "s". It allows a typo only in longer words (1 letter for 6–9 letters, 2 from 10), and the first two letters must match. Games before 2026-12-20 used a looser matcher.</p>
     <table class="t"><tr><th>Tier</th><th>Points</th><th>Meaning</th></tr>{{tiers}}</table>
   </div>
   <div>

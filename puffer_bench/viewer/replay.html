@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game replay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%A1%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="A replay viewer for benchmark games of a fast party word game played by AI agents and bots. Step forward and back through every answer, play it back at different speeds, scrub a timeline, and jump to pops and category changes. Players sit around an underwater table while a drawn puffer fish in the middle turns to face whoever's turn it is and swells as the hidden fuse burns down.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&family=Nunito:wght@400;600;800&display=swap">
@@ -202,7 +203,7 @@ footer a{color:var(--gold)}
   <div class="pick">
     <label for="game" class="meta">Game</label>
     <select id="game"></select>
-    <label class="file" for="fileIn">Open events.jsonl<input id="fileIn" type="file" accept=".jsonl,.json,application/json"></label>
+    <label class="file" for="fileIn" title="Open an events.jsonl log from your computer">Open log<input id="fileIn" type="file" accept=".jsonl,.json,application/json"></label>
   </div>
 </header>
 
@@ -695,8 +696,8 @@ function mountGame(game) {
     d.id = "seat" + s;
     d.style.setProperty("--c", G.color[s]);
     const pv = providerOf(G.names[s]);
-    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(G.names[s]) : ""}">${pv ? iconOf(pv) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
-    d.querySelector(".nm").textContent = G.names[s];
+    d.innerHTML = `<div class="bw"><div class="bub" hidden></div><i class="tail"></i></div><div class="critter${pv ? " icon" : ""}" title="${pv ? esc(prettyName(G.names[s])) : ""}">${pv ? iconOf(pv) : critter(critterOf(G.names[s], k), G.color[s])}</div><div class="rock">${rock(k * 31 + Number(s))}</div><div class="tag"><div class="nm"></div><div class="hp"></div><div class="mt"><div></div></div><span class="place" hidden></span></div>`;
+    d.querySelector(".nm").textContent = prettyName(G.names[s]);
     st.appendChild(d);
   });
   placeSeats();
@@ -727,7 +728,7 @@ function openTrace(e) {
   return u.reasoning_text && OPEN_MODELS.test(u.spec_model || u.model || G.names[e.seat] || "") ? u.reasoning_text : "";
 }
 function logRow(f, k) {
-  const e = f.e, nm = s => esc(G.names[s]);
+  const e = f.e, nm = s => esc(prettyName(G.names[s]));
   const t = `<span class="t">${clock(f.t)}</span>`;
   if (f.kind === "start") return `<li data-k="${k}" class="sep">${t}<span>Start: ${esc(G.promptOf(f.cat))}</span></li>`;
   if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}${e.reason === "empty" ? " (every answer used)" : ""}</span></li>`;
@@ -769,7 +770,7 @@ function go(k) {
   $("floor").textContent = f.floor ? `Rarity floor: ${TIER_NAME[f.floor] || f.floor} or rarer` : "";
   const up = f.kind === "pop" ? e.seat : f.holder;
   $("turnline").innerHTML = f.kind === "end" ? "game over" : up !== null && up !== undefined && G.names[up] !== undefined
-    ? `▸ <b>${esc(G.names[up])}</b> ${f.kind === "pop" ? "popped!" : "is up"}` : "";
+    ? `▸ <b>${esc(prettyName(G.names[up]))}</b> ${f.kind === "pop" ? "popped!" : "is up"}` : "";
   // an animated answer starts from the fuse before it; effects() ticks it down while they type
   setFuse(f, fwd && f.kind === "attempt" ? fuseBefore(i) : f.fuse, 0);
 
@@ -808,7 +809,7 @@ function usedList(f, e) {
   const used = f.used.slice(0, f.usedN);
   $("usedH").textContent = `Used answers (${used.length})`;
   $("used").innerHTML = used.length ? used.map((u, j) =>
-    `<span class="${e && j === used.length - 1 && f.kind === "attempt" && e.result === "valid" ? "new" : ""}" title="${esc(TIER_NAME[u.tier] || u.tier)} · ${esc(G.names[u.seat])}"><i style="background:var(--t-${esc(u.tier)})"></i><b style="color:var(--t-${esc(u.tier)});font-weight:600">${esc(u.name)}</b></span>`).join("")
+    `<span class="${e && j === used.length - 1 && f.kind === "attempt" && e.result === "valid" ? "new" : ""}" title="${esc(TIER_NAME[u.tier] || u.tier)} · ${esc(prettyName(G.names[u.seat]))}"><i style="background:var(--t-${esc(u.tier)})"></i><b style="color:var(--t-${esc(u.tier)});font-weight:600">${esc(u.name)}</b></span>`).join("")
     : `<span style="border-style:dashed;color:var(--mut)">none yet</span>`;
 }
 
@@ -881,7 +882,7 @@ function tierBub(b, tier) {
 }
 // The step's little show: thinking dots, letters typed one by one, then the verdict.
 function effects(f) {
-  const e = f.e, sp = speed(), nm = s => esc(G.names[s]);
+  const e = f.e, sp = speed(), nm = s => esc(prettyName(G.names[s]));
   if (f.kind === "attempt") {
     const b = $("seat" + e.seat).querySelector(".bub"), text = e.text || "";
     const think = Math.min(900, Math.max(250, (e.spent_ms || 1500) * 0.12)) / sp;
@@ -938,7 +939,7 @@ function tiles(f) {
 }
 
 function caption(f) {
-  const e = f.e, nm = s => esc(G.names[s]);
+  const e = f.e, nm = s => esc(prettyName(G.names[s]));
   let c = "", sub = "";
   if (f.kind === "start") { c = `${G.seats.length} players. First category: ${esc(G.promptOf(f.cat))}`; sub = "Press play or step through with the arrow keys."; }
   else if (f.kind === "attempt") {
@@ -1075,7 +1076,7 @@ function runResults(run) {
   }
   const rows = Object.entries(acc).sort((a, b) => b[1].wins - a[1].wins || b[1].valid / b[1].tries - a[1].valid / a[1].tries);
   $("runH").textContent = `Results in this run (${games.length} game${games.length === 1 ? "" : "s"})`;
-  $("runRes").innerHTML = rows.map(([n, a]) => `<div class="rr"><span>${esc(n)}</span><span>${a.wins} win${a.wins === 1 ? "" : "s"} <small>· ${Math.round(100 * a.valid / Math.max(1, a.tries))}% valid</small></span><div class="bar"><div style="width:${(100 * a.wins / Math.max(1, a.games)).toFixed(1)}%"></div></div>${tierMix(a)}</div>`).join("") +
+  $("runRes").innerHTML = rows.map(([n, a]) => `<div class="rr"><span>${esc(prettyName(n))}</span><span>${a.wins} win${a.wins === 1 ? "" : "s"} <small>· ${Math.round(100 * a.valid / Math.max(1, a.tries))}% valid</small></span><div class="bar"><div style="width:${(100 * a.wins / Math.max(1, a.games)).toFixed(1)}%"></div></div>${tierMix(a)}</div>`).join("") +
     `<p class="mixnote">Tier mix = share of each model's valid answers in each rarity tier.</p>`;
 }
 function load(db) {
