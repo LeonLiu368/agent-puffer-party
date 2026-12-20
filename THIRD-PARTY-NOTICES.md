@@ -2,12 +2,13 @@
 
 ## Lobe Icons (provider marks in the replay viewer)
 
-The OpenAI and Qwen pixel icons in `puffer_bench/viewer/replay.html` are the marks from
-[Lobe Icons](https://github.com/lobehub/lobe-icons) (`@lobehub/icons-static-svg` 1.107.0),
-drawn onto a coarse pixel grid (18 × 18 and 16 × 16) to match the other icons.
+The OpenAI mark (unmodified) and the Qwen, Gemini and DeepSeek pixel icons (the marks drawn
+onto 16–18 px grids)
+in `puffer_bench/viewer/replay.html` and the site's home page come from
+[Lobe Icons](https://github.com/lobehub/lobe-icons) (`@lobehub/icons-static-svg` 1.107.0).
 The OpenAI mark is shown in white, one of its standard one-colour forms.
 
-The marks are trademarks of OpenAI and Alibaba Cloud. They are used only to show which
+The marks are trademarks of OpenAI, Alibaba Cloud, Google and DeepSeek. They are used only to show which
 company's model plays in each seat. This project is not affiliated with or endorsed by them.
 
 ```

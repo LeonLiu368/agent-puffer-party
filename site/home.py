@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -119,6 +120,48 @@ def money(x: float) -> str:
     return "<$0.01" if x < 0.005 else f"${x:.2f}"
 
 
+VIEWER = (ROOT / "puffer_bench" / "viewer" / "replay.html").read_text()
+
+
+def _js_object(name: str) -> dict:
+    """A JSON-literal const from the replay viewer (ICONS, ICON_PAL), so both pages share one set of icons."""
+    start = VIEWER.index(f"const {name} = ") + len(f"const {name} = ")
+    obj, _ = json.JSONDecoder().raw_decode(VIEWER[start:])
+    return obj
+
+
+ICONS, ICON_PAL = _js_object("ICONS"), _js_object("ICON_PAL")
+VECTOR = dict(re.findall(r"^  (\w+): `(<svg.*?</svg>)`", VIEWER, re.S | re.M))
+LOGO_OF = [("claude", r"claude|anthropic"), ("openai", r"gpt|openai"), ("gemini", r"gemini|google"),
+           ("grok", r"grok|x-ai"), ("kimi", r"kimi|moonshot"), ("qwen", r"qwen|alibaba"), ("deepseek", r"deepseek")]
+
+
+def logo(name: str) -> str:
+    """The seat icon the replays use for this model, as inline SVG."""
+    pv = next((k for k, rx in LOGO_OF if re.search(rx, name.lower())), None)
+    if pv in VECTOR:
+        return VECTOR[pv].replace("<svg ", '<svg class="logo" ', 1)
+    if pv not in ICONS:
+        return '<span class="logo"></span>'
+    rows, pal = ICONS[pv], ICON_PAL[pv]
+    rects = []
+    for y, row in enumerate(rows):
+        x = 0
+        while x < len(row):
+            c = row[x]
+            if c not in pal:
+                x += 1
+                continue
+            x2 = x
+            while x2 < len(row) and row[x2] == c:
+                x2 += 1
+            rects.append(f'<rect x="{x}" y="{y}" width="{x2 - x}" height="1.02" fill="{pal[c]}"/>')
+            x = x2
+    w = max(len(r) for r in rows)
+    return (f'<svg class="logo" viewBox="0 0 {w} {len(rows)}" shape-rendering="crispEdges" '
+            f'aria-hidden="true">{"".join(rects)}</svg>')
+
+
 def provider_of(model: str | None) -> str:
     return PROVIDER.get((model or "").split("/")[0], (model or "").split("/")[0])
 
@@ -129,7 +172,7 @@ def page(board, games, total, replays: str) -> str:
     for i, r in enumerate(board, start=1):
         rows.append(f"""<tr>
   <td class="rk">{i}</td>
-  <td class="mdl"><b>{e(r["name"])}</b><small>{e(provider_of(r["model"]))}</small></td>
+  <td class="mdl"><div class="mw">{logo(r["name"])}<span><b>{e(r["name"])}</b><small>{e(provider_of(r["model"]))}</small></span></div></td>
   <td class="num"><b>{100 * r["rate"]:.0f}%</b><small>{r["wins"]}/{r["games"]} · CI {100 * r["lo"]:.0f}–{100 * r["hi"]:.0f}%</small></td>
   <td class="num" data-l="Avg place">{r["place"]:.2f}</td>
   <td class="num" data-l="Valid">{100 * r["valid_rate"]:.0f}%</td>
@@ -142,14 +185,14 @@ def page(board, games, total, replays: str) -> str:
         tag = ("turn cap · " if g["status"] == "max_turns" else "") + ("resumed" if g["resumed"] else "")
         cards.append(f"""<a class="game" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
-  <span class="gw">{e(g["winner"] or "no winner")} won</span>
+  <span class="gw">{logo(g["winner"] or "")}{e(g["winner"] or "no winner")} won</span>
   <span class="gm">seed {run_seed(g["seed"])}, game {g["rep"]} of {per_seed[g["seed"]]} · {g["turns"]} turns · {g["min"]:.0f} min</span>
   <span class="gc" title="{e(" → ".join(g["cats"]))}">{len(g["cats"])} categories: {e(" → ".join(c.removeprefix("Name ").removeprefix("a ").removeprefix("an ") for c in g["cats"]))}</span>
   {f'<span class="gt">{e(tag.strip(" ·"))}</span>' if tag else ""}
   <span class="go">Watch replay →</span>
 </a>""")
     models = "".join(
-        f'<tr><td>{e(r["name"])}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td>'
+        f'<tr><td class="nm">{logo(r["name"])}{e(r["name"])}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td>'
         f'<td class="num">{money(r["cost"] / r["games"])}</td></tr>' for r in board)
     tiers = "".join(f'<tr><td><i class="sw t-{t}"></i>{TIER_NAME[t]}</td><td class="num">{TIER_POINTS[t]}</td>'
                     f'<td>{d}</td></tr>' for t, d in zip(TIERS, [
