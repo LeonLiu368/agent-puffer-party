@@ -61,7 +61,21 @@ def time_rule(base_ms: float, ms_per_token: float, explain: bool = False) -> str
             f"plus {_sec(ms_per_token)} seconds per token you write, including any thinking. "
             f"Example: thinking {ex} tokens makes one answer take {_sec(base_ms)} + {_sec(ex * ms_per_token)} "
             f"= {_sec(base_ms + ex * ms_per_token)} seconds.")
-    return rule + (" Line 2 (the reason) is free." if explain else "")
+    return rule + (" Line 2 (the reason) is free." if explain else "") + pressure_note(ms_per_token)
+
+
+DEFAULT_MS_PER_TOKEN = 20.0
+
+
+def pressure_note(ms_per_token: float) -> str:
+    """Extra warning for the time-pressure sweep; empty at the main run's speed, so v9 stays as it was."""
+    if ms_per_token == DEFAULT_MS_PER_TOKEN:
+        return ""
+    level = "HIGH" if ms_per_token > DEFAULT_MS_PER_TOKEN else "LOW"
+    hint = ("Long thinking can use up the whole timer, so be aware of how much you write."
+            if level == "HIGH" else "Thinking costs little time here.")
+    return (f"\n- Time pressure in this game is {level}: every 100 tokens you write costs "
+            f"{_sec(100 * ms_per_token)} seconds, and the hidden timer can be as short as 10 seconds. {hint}")
 
 
 def system_prompt(meter_target: int, explain: bool = False, base_ms: float = 3000.0,
@@ -337,7 +351,7 @@ class OpenRouterAgent(Agent):
                 "cut_off": choice.get("finish_reason") == "length" and not text.strip(),
                 "raw_text": text[:1000],
                 "reasoning_text": reasoning_text(msg),
-                "prompt_version": PROMPT_VERSION,
+                "prompt_version": PROMPT_VERSION + ("+pressure" if pressure_note(self.ms_per_token) else ""),
                 **({"explain": reason, "explain_tokens_est": reason_tokens} if self.explain else {}),
             },
         )
