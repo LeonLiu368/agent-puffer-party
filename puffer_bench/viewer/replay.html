@@ -730,7 +730,7 @@ function logRow(f, k) {
   const e = f.e, nm = s => esc(G.names[s]);
   const t = `<span class="t">${clock(f.t)}</span>`;
   if (f.kind === "start") return `<li data-k="${k}" class="sep">${t}<span>Start: ${esc(G.promptOf(f.cat))}</span></li>`;
-  if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}</span></li>`;
+  if (f.kind === "category") return `<li data-k="${k}" class="sep">${t}<span>New category: ${esc(G.promptOf(f.cat))}${e.reason === "empty" ? " (every answer used)" : ""}</span></li>`;
   if (f.kind === "dive") return `<li data-k="${k}" class="sep">${t}<span>Rarity floor: ${esc(TIER_NAME[e.min_tier] || e.min_tier)} or rarer only</span></li>`;
   if (f.kind === "pop") return `<li data-k="${k}" class="popr">${t}<span>▸ ${nm(e.seat)} popped${f.place[e.seat] ? " and is out (#" + f.place[e.seat] + ")" : ""}</span></li>`;
   if (f.kind === "end") return `<li data-k="${k}" class="sep">${t}<span>Game over</span></li>`;
@@ -950,7 +950,7 @@ function caption(f) {
       sub = `${WHY[e.result] || e.result}` + (e.result === "repeat" && e.canonical ? ` (${esc(e.canonical)})` : "");
     }
   } else if (f.kind === "pop") { c = `<span class="pop">Pop!</span> ${nm(e.seat)} ${f.place[e.seat] ? "is out" : "loses a heart"}`; sub = f.place[e.seat] ? `finishes #${f.place[e.seat]}` : `${e.hearts} heart${e.hearts === 1 ? "" : "s"} left`; }
-  else if (f.kind === "category") { c = `New category: ${esc(G.promptOf(f.cat))}`; }
+  else if (f.kind === "category") { c = `New category: ${esc(G.promptOf(f.cat))}`; if (e.reason === "empty") sub = "Every answer was used, so the category changed with no pop"; }
   else if (f.kind === "dive") { c = `The rarity floor rises`; sub = `Only ${TIER_NAME[e.min_tier] || e.min_tier} answers or rarer count now`; }
   else if (f.kind === "end") {
     const order = G.seats.slice().sort((a, b) => (f.place[a] ?? 99) - (f.place[b] ?? 99));

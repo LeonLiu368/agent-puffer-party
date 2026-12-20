@@ -147,7 +147,7 @@ class Game:
                   rules={"lives": self.s.lives, "max_lives": self.s.max_lives,
                          "meter_target": self.s.meter_target, "strikes_per_turn": self.s.strikes_per_turn,
                          "dive_every_turns": self.s.dive_every_turns, "min_tier": self.s.min_tier,
-                         "matcher": MATCHER_VERSION})
+                         "matcher": MATCHER_VERSION, "swap_on_empty": self.s.swap_on_empty})
         turns = 0
         status, error = "done", None
 
@@ -226,6 +226,12 @@ class Game:
                           meter=p.meter, heart_gained=gained, hearts=p.hearts,
                           spent_ms=round(spent, 1), wall_ms=round(wall, 1), usage=act.usage)
                 passed = True
+                if self.s.swap_on_empty and len(used) >= len(cat.answers):
+                    # no answer left: change category now, not after a forced pop
+                    cat = self._next_category(cat)
+                    used, pops_on_cat = [], 0
+                    cat_log = []
+                    self._log("category", category=cat.id, reason="empty")
                 break
             if status == "aborted":
                 break

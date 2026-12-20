@@ -116,7 +116,9 @@ def resume_game(events: list[dict], config: dict, *, offline: bool = False,
         if live.name != names[seat]:
             sys.exit(f"seat {seat}: spec gives {live.name!r}, log says {names[seat]!r}")
         agents.append(ScriptedAgent(live, scripts[seat]))
-    settings = Settings(timing=config["timing"], max_turns=config["max_turns"], **PRESETS[config["preset"]])
+    settings = Settings(timing=config["timing"], max_turns=config["max_turns"],
+                        swap_on_empty=start["rules"].get("swap_on_empty", False),  # old logs: old rule
+                        **PRESETS[config["preset"]])
     try:
         r = Game(agents, cats, seed, make_policy(config["swap"]), settings).play()
     finally:

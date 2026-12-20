@@ -38,6 +38,7 @@ class Settings:
     attempt_floor_ms: int = 250      # every attempt costs at least this much time
     max_attempts_per_turn: int = 40  # safety stop for agents that never answer
     max_turns: int = 3_000           # safety stop for a whole game
+    swap_on_empty: bool = True       # change category as soon as its last answer is used (games before 2026-12-20: False)
     # --- GUESS: not known from the official game ---
     meter_overflow_carries: bool = False  # GUESS: meter resets to 0 after an extra heart
     start_after_pop: str = "next"         # GUESS: "next" seat or "same" player starts after a pop

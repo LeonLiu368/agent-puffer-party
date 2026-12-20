@@ -57,10 +57,13 @@ def test_resumed_game_matches_the_uninterrupted_one():
     # play the game with that seat order, once whole and once cut off at call 20 of seat 1
     def game(fail_after=None):
         agents = [Picky(n, int(n[1:]), fail_after if i == 1 else None) for i, n in enumerate(order)]
-        s = Settings(timing="virtual", max_turns=300, **PRESETS["bench"])
+        # old swap rule: these players are too good to lose otherwise, so the game would
+        # not end. resume_game reads the rule back from the log.
+        s = Settings(timing="virtual", max_turns=300, swap_on_empty=False, **PRESETS["bench"])
         return Game(agents, CATS, seed, make_policy("pool_or_pops"), s).play()
 
     whole, cut = game(), game(fail_after=20)
+    assert whole.events[0]["rules"]["swap_on_empty"] is False
     assert whole.status == "done" and cut.status == "aborted"
     old = json.loads(json.dumps(cut.events))
 

@@ -36,6 +36,13 @@ python -m puffer_bench.runner --players "openrouter:<provider>/<model>@<provider
 Guesses (changeable): the category swap rule (`--swap`), meter reset after a heart,
 who starts after a pop. See `puffer_bench/rules.py` and `puffer_bench/swap.py`.
 
+**Empty category (changed 2026-12-20).** When a valid answer uses the last answer
+in a category, the category now changes at once, with no pop (`swap_on_empty`).
+Before, the swap rule ran only after a pop, so the next holder had no answer left
+and had to lose a heart. This forced 5 heart losses in the 15 games so far (all
+played under the old rule; each log's `rules.swap_on_empty` says which rule it used,
+and the resume tool reads it back).
+
 ## Layout
 
 | Path | What it does |

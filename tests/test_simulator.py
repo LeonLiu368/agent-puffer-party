@@ -216,3 +216,51 @@ def test_category_noun_is_optional():
     assert hats.check("Bowler").canonical == "Bowler hat"
     assert hats.check("Fedora hat").canonical == "Fedora"
     assert c["fruits"].validator.check("Passion").canonical is None   # "fruit" is never dropped
+
+
+class Knower(Agent):
+    """Knows every category: gives the first unused answer of the current one."""
+    simulated_time = True
+
+    def __init__(self, name, cats, ms=500):
+        self.name, self.ms = name, ms
+        self.by_id = {c.id: c for c in cats}
+
+    def act(self, obs):
+        for a in self.by_id[obs.category_id].answers:
+            if a not in obs.used_answers:
+                return Action(a, self.ms)
+        return Action("Pass", self.ms)
+
+
+def tiny_cats(n=3, size=4):
+    cats = []
+    for i in range(n):
+        answers = {f"Tiny{i}x{j}": [] for j in range(size)}
+        cats.append(Category(f"t{i}", f"Name a tiny {i}", "open", answers, {a: "plankton" for a in answers}))
+    return cats
+
+
+def test_empty_category_changes_at_once_no_forced_pop():
+    cats = tiny_cats()
+    players = [Knower(f"k{i}", cats) for i in range(3)]
+    s = Settings(max_turns=30)
+    r = Game(players, cats, seed=5, swap=Never(), settings=s).play()
+    ev = r.events
+    assert ev[0]["rules"]["swap_on_empty"] is True
+    assert not [e for e in ev if e["event"] == "pop"]          # nobody is ever stuck
+    swaps = [i for i, e in enumerate(ev) if e["event"] == "category"]
+    assert swaps and all(ev[i]["reason"] == "empty" for i in swaps)
+    for i in swaps:   # the swap comes right after the last answer, before the next turn
+        before = [e for e in ev[:i] if e["event"] != "bank_recycled"][-1]
+        assert before["event"] == "attempt" and before["result"] == "valid"
+
+
+def test_old_rule_forces_a_pop_on_an_empty_category():
+    cats = tiny_cats()
+    players = [Knower(f"k{i}", cats) for i in range(3)]
+    s = Settings(max_turns=30, swap_on_empty=False)
+    r = Game(players, cats, seed=5, swap=Never(), settings=s).play()
+    first_pop = next(i for i, e in enumerate(r.events) if e["event"] == "pop")
+    valid = [e for e in r.events[:first_pop] if e["event"] == "attempt" and e["result"] == "valid"]
+    assert len(valid) == 4   # all 4 answers used, then the holder had to pop
