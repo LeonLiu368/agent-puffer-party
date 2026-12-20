@@ -319,8 +319,7 @@ def provider_of(model: str | None) -> str:
     return PROVIDER.get((model or "").split("/")[0], (model or "").split("/")[0])
 
 
-def page(board, games, total, replays: str, pressure: dict | None = None, games_raw: list | None = None) -> str:
-    lead = board[0]
+def board_rows(board: list[dict]) -> list[str]:
     rows = []
     for i, r in enumerate(board, start=1):
         bar = (f'<span class="wbar" style="--v:{100 * r["rate"]:.1f}%;--lo:{100 * r["lo"]:.1f}%;--hi:{100 * r["hi"]:.1f}%" '
@@ -335,6 +334,15 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
   <td class="num" data-l="Time / answer">{r["sec"]:.1f} s</td>
   <td class="tm">{mix(r["tiers"])}</td>
 </tr>""")
+    return rows
+
+
+def page(board, games, total, replays: str, pressure: dict | None = None, games_raw: list | None = None) -> str:
+    lead = board[0]
+    rows = board_rows(board)
+    board_all = None
+    if pressure:                               # all 15 games: main run + both pressure speeds
+        board_all, _, _ = stats((games_raw or []) + [g for gl in pressure.values() for g in gl])
     cards, per_seed = [], Counter(g["seed"] for g in games)
     for g in games:
         tag = ("turn cap · " if g["status"] == "max_turns" else "") + ("resumed" if g["resumed"] else "")
@@ -379,6 +387,10 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
             b, _, _ = stats(gl)
             by_speed[ms] = {r["name"]: r for r in b}
             think[ms] = thinking(gl, ms)
+        la = board_all[0]
+        vals.update(rows_all="\n".join(board_rows(board_all)), n_all=len(games_raw) + sum(len(gl) for gl in pressure.values()),
+                    lead_all=e(la["name"]), lead_all_w=la["wins"], lead_all_g=la["games"],
+                    lead_all_rate=f'{100 * la["rate"]:.0f}', lead_all_lo=f'{100 * la["lo"]:.0f}', lead_all_hi=f'{100 * la["hi"]:.0f}')
         vals.update(slope=slope(by_speed), pressure_table=pressure_table(by_speed, think),
                     n_press=sum(len(gl) for gl in pressure.values()),
                     press_cost=f'{sum(sum(g["cost"] for g in stats(gl)[1]) for gl in pressure.values()):.0f}')

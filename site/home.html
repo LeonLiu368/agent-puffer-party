@@ -7,6 +7,7 @@
 <meta name="description" content="A benchmark of AI models playing Puffer Party, a fast category word game: leaderboard, rarity of answers, game replays and method.">
 <script>/* old replay links (index.html#game-N) moved to the replay page */
 if (/^#game-\d+$/.test(location.hash)) location.replace("{{replays}}" + location.hash);
+document.documentElement.classList.add("js");
 /* load animations: only with JS, and not for people who ask for less motion */
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)
   document.documentElement.classList.add("anim");</script>
@@ -59,6 +60,11 @@ section{padding:30px 0}
 .board .num b{font:800 19px Nunito,sans-serif}
 .board th.num{text-align:left}
 .board .tm{width:34%;min-width:220px}
+.views{display:none;gap:6px;margin:12px 0 2px}
+.anim .views,.js .views{display:flex}
+.views button{font:800 13px Nunito,sans-serif;color:var(--mut);background:rgba(4,24,42,.72);border:0;border-bottom:3px solid var(--line);padding:7px 12px;cursor:pointer;clip-path:var(--cut)}
+.views button[aria-pressed="true"]{color:var(--deep);background:var(--gold);border-bottom-color:#b8901c}
+.views button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mix{display:flex;gap:1px;height:12px}
 .mix i{display:block;height:100%;min-width:2px}
 .mixn{display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.4}
@@ -194,15 +200,24 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
 <section id="leaderboard"><div class="w">
   <h2>Leaderboard</h2>
   <p>Ranked by win rate, then average finish place. Tier mix is the share of each model's valid answers in each rarity tier.</p>
+  <div class="views" role="group" aria-label="Which games to count">
+    <button type="button" data-view="main" aria-pressed="true">Main run · {{n_games}} games</button>
+    <button type="button" data-view="all" aria-pressed="false">All speeds · {{n_all}} games</button>
+  </div>
   <div class="card" style="padding-top:4px">
   <table class="board">
     <thead><tr><th></th><th>Model</th><th class="num">Win rate</th><th class="num">Avg place</th><th class="num">Valid</th><th class="num">Pts / answer</th><th class="num">Time / answer</th><th>Tier mix</th></tr></thead>
-    <tbody>
+    <tbody data-view="main">
 {{rows}}
+    </tbody>
+    <tbody data-view="all" hidden>
+{{rows_all}}
     </tbody>
   </table>
   </div>
-  <p class="note"><b>Small sample.</b> {{n_games}} games only. CI is the 95% Wilson interval: {{lead}} wins {{lead_rate}}% of games, but the true rate could be anywhere from {{lead_lo}}% to {{lead_hi}}%. Avg place: 1 = winner, 8 = first out. Valid = accepted answers ÷ all answers tried. Time / answer = game-clock cost of one answer (see the clock below).</p>
+  <p class="note" data-view="all" hidden><b>All speeds</b> adds the {{n_press}} <a href="#pressure">time-pressure games</a> (5 and 50 ms per token, same seeds) to the main run. Their clock and prompt differ, so this view mixes conditions: Time / answer averages three clocks.
+  {{lead_all}} leads with {{lead_all_w}}/{{lead_all_g}} wins ({{lead_all_rate}}%, CI {{lead_all_lo}}–{{lead_all_hi}}%).</p>
+  <p class="note"><b>Small sample.</b> {{n_games}} games in the main run. CI is the 95% Wilson interval: {{lead}} wins {{lead_rate}}% of games, but the true rate could be anywhere from {{lead_lo}}% to {{lead_hi}}%. Avg place: 1 = winner, 8 = first out. Valid = accepted answers ÷ all answers tried. Time / answer = game-clock cost of one answer (see the clock below).</p>
 </div></section>
 
 <section id="analysis"><div class="w">
@@ -324,6 +339,15 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   Model names belong to their owners. <a href="{{repo}}">Source code</a>
 </div></footer>
 <script>
+/* leaderboard view: main run or all speeds */
+document.querySelectorAll(".views button").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.view, sec = document.getElementById("leaderboard");
+  sec.querySelectorAll(".views button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  sec.querySelectorAll("tbody[data-view], p[data-view]").forEach(x => x.hidden = x.dataset.view !== v);
+  if (window.replayBoard) window.replayBoard();
+}));
+</script>
+<script>
 /* start each section's animation when it scrolls into view; the Leaderboard link plays it again */
 (() => {
   const root = document.documentElement;
@@ -343,11 +367,13 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
     if (en.isIntersecting) { play(en.target); io.unobserve(en.target); }
   }), {threshold: 0.12});
   document.querySelectorAll("#leaderboard,#analysis,#pressure,#games").forEach(s => io.observe(s));
-  document.querySelectorAll('a[href="#leaderboard"]').forEach(a => a.addEventListener("click", () => {
+  const replay = () => {
     const sec = document.getElementById("leaderboard");
     sec.classList.add("reset"); sec.classList.remove("in"); void sec.offsetWidth;
-    sec.classList.remove("reset"); setTimeout(() => play(sec), 300);
-  }));
+    sec.classList.remove("reset"); setTimeout(() => play(sec), 60);
+  };
+  window.replayBoard = replay;
+  document.querySelectorAll('a[href="#leaderboard"]').forEach(a => a.addEventListener("click", () => setTimeout(replay, 240)));
 })();
 </script>
 </body>
