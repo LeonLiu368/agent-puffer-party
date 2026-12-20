@@ -175,6 +175,12 @@ dt{color:var(--mut)} dd{margin:0;overflow-wrap:anywhere}
 .rr .bar{grid-column:1/-1;height:6px;background:#062033}
 .rr .bar div{height:100%;background:var(--gold)}
 .rr small{color:var(--mut)}
+.rr .mix{grid-column:1/-1;display:flex;gap:1px;height:8px;margin-top:7px}
+.rr .mix i{display:block;height:100%;min-width:2px}
+.rr .mixn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 9px;font-size:11.5px;color:var(--mut);line-height:1.4}
+.rr .mixn i{display:inline-block;width:7px;height:7px;margin-right:4px;vertical-align:0}
+.rr{margin-bottom:12px}
+.mixnote{grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:12px}
 .results{margin-top:-2px}
 @media(min-width:921px){aside{grid-column:2;grid-row:1/span 2}.results{grid-column:1;grid-row:2}}
 .results #runRes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
@@ -1041,20 +1047,32 @@ function winnerOf(g) {      // only a finished game has a winner (an aborted one
 }
 const abortedOf = g => (g.events.find(e => e.event === "game_end") || {}).status === "aborted";
 const resumedOf = g => !!(g.events.find(e => e.event === "game_end") || {}).resumed;
+// Share of a model's valid answers in each tier: a stacked bar, then the numbers.
+function tierMix(a) {
+  const n = TIERS.reduce((k, t) => k + (a.tiers[t] || 0), 0);
+  if (!n) return "";
+  const parts = TIERS.filter(t => a.tiers[t]).map(t => [t, 100 * a.tiers[t] / n]);
+  const lab = `${n} valid: ` + parts.map(([t, p]) => `${TIER_NAME[t]} ${p.toFixed(0)}%`).join(", ");
+  return `<div class="mix" role="img" aria-label="${esc(lab)}">` +
+    parts.map(([t, p]) => `<i style="width:${p.toFixed(2)}%;background:var(--t-${t})" title="${esc(TIER_NAME[t])}: ${p.toFixed(1)}% (${a.tiers[t]})"></i>`).join("") + `</div>` +
+    `<div class="mixn">` + parts.map(([t, p]) => `<span><i style="background:var(--t-${t})"></i>${esc(TIER_NAME[t])} ${p < 1 ? "<1" : p.toFixed(0)}%</span>`).join("") + `</div>`;
+}
 function runResults(run) {
   const games = DB.games.filter(g => (g.run || "") === run), acc = {};
   for (const g of games) {
     const s = g.events.find(e => e.event === "game_start");
     if (!s) continue;
-    for (const name of Object.values(s.players)) (acc[name] ??= {games: 0, wins: 0, valid: 0, tries: 0}).games++;
+    for (const name of Object.values(s.players)) (acc[name] ??= {games: 0, wins: 0, valid: 0, tries: 0, tiers: {}}).games++;
     const w = winnerOf(g); if (w) acc[w].wins++;
     for (const e of g.events) if (e.event === "attempt") {
-      const a = acc[s.players[e.seat]]; a.tries++; if (e.result === "valid") a.valid++;
+      const a = acc[s.players[e.seat]]; a.tries++;
+      if (e.result === "valid") { a.valid++; if (e.tier) a.tiers[e.tier] = (a.tiers[e.tier] || 0) + 1; }
     }
   }
   const rows = Object.entries(acc).sort((a, b) => b[1].wins - a[1].wins || b[1].valid / b[1].tries - a[1].valid / a[1].tries);
   $("runH").textContent = `Results in this run (${games.length} game${games.length === 1 ? "" : "s"})`;
-  $("runRes").innerHTML = rows.map(([n, a]) => `<div class="rr"><span>${esc(n)}</span><span>${a.wins} win${a.wins === 1 ? "" : "s"} <small>· ${Math.round(100 * a.valid / Math.max(1, a.tries))}% valid</small></span><div class="bar"><div style="width:${(100 * a.wins / Math.max(1, a.games)).toFixed(1)}%"></div></div></div>`).join("");
+  $("runRes").innerHTML = rows.map(([n, a]) => `<div class="rr"><span>${esc(n)}</span><span>${a.wins} win${a.wins === 1 ? "" : "s"} <small>· ${Math.round(100 * a.valid / Math.max(1, a.tries))}% valid</small></span><div class="bar"><div style="width:${(100 * a.wins / Math.max(1, a.games)).toFixed(1)}%"></div></div>${tierMix(a)}</div>`).join("") +
+    `<p class="mixnote">Tier mix = share of each model's valid answers in each rarity tier.</p>`;
 }
 function load(db) {
   DB = db;
