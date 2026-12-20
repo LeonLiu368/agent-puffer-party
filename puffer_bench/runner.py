@@ -293,13 +293,16 @@ def main(argv: list[str] | None = None) -> None:
                     help="continue a run in --out: keep its finished games, replay aborted or cut-off ones")
     ap.add_argument("--budget-usd", type=float, default=None,
                     help="start no new game once this run's API cost reaches this many dollars")
+    ap.add_argument("--max-game-usd", type=float, default=None,
+                    help="abort a game once its own API cost reaches this; finish it later with resume.py")
     args = ap.parse_args(argv)
     opts = {"base_url": args.base_url, "cua_max_steps": args.cua_max_steps, "traj_dir": args.traj}
     if args.speeds:
         opts["speeds"] = json.loads(Path(args.speeds).read_text())["speeds"]
 
     cats = load_bank(args.bank)
-    settings = Settings(timing=args.timing, max_turns=args.max_turns, **PRESETS[args.preset])
+    settings = Settings(timing=args.timing, max_turns=args.max_turns, max_game_usd=args.max_game_usd,
+                        **PRESETS[args.preset])
 
     out = Path(args.out) if args.out else None
     prior: list[GameResult] = []

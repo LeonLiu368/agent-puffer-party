@@ -277,6 +277,7 @@ python tools/audit_rejects.py runs/t1/events.jsonl
 | `--seed 1` | T1 and T2 share it | same seat and category order |
 | `--max-turns 600` | cost cap per game | then places go by hearts, then meter |
 | `--budget-usd 40` | start no new game past this | stops a runaway run |
+| `--max-game-usd 4` | abort one game past this, between turns; finish it with `python -m puffer_bench.resume` | stops one runaway game (a 600-turn game cost $9.12) |
 | `--workers 5` | 5 games at once | about 5× faster |
 
 - Each game is saved to `events.jsonl` the moment it ends. If a run stops, add `--resume`:

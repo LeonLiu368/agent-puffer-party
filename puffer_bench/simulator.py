@@ -58,6 +58,7 @@ class Game:
         self.rng.shuffle(self.queue)
         self.events: list[dict] = []
         self.clock_ms = 0.0
+        self.cost_usd = 0.0              # API cost so far (from each action's usage)
         for p in self.players:
             p.agent.reset(p.seat, random.Random(self.rng.random()))
 
@@ -127,6 +128,7 @@ class Game:
         t0 = time.perf_counter()
         act = agent.act(obs)
         wall = (time.perf_counter() - t0) * 1000
+        self.cost_usd += (act.usage or {}).get("cost_usd") or 0.0
         if self.s.timing == "virtual":
             spent = act.elapsed_ms
         else:  # wall clock: real time, plus the bot's own time model if it has one
@@ -155,6 +157,10 @@ class Game:
             turns += 1
             if turns > self.s.max_turns:
                 status = "max_turns"
+                break
+            if self.s.max_game_usd is not None and self.cost_usd >= self.s.max_game_usd:
+                # checked between turns, so the log ends cleanly and resume.py can finish the game
+                status, error = "aborted", f"cost cap: ${self.cost_usd:.2f} >= ${self.s.max_game_usd:.2f}"
                 break
             p = self.players[holder]
             min_turn = self._min_turn(turns)

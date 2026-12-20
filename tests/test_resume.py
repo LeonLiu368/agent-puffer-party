@@ -88,3 +88,28 @@ def test_replay_that_goes_another_way_is_caught():
     a["spent_ms"] += 60000          # longer than any fuse: it pops on this answer: the game goes another way
     with pytest.raises(RuntimeError, match="another way"):
         resume_game(old, config(), offline=True)
+
+
+def test_cost_cap_aborts_between_turns_and_resume_finishes_it():
+    seed = 7
+    order = seated(seed)
+
+    def game(cap=None):
+        agents = [Picky(n, int(n[1:])) for n in order]
+        s = Settings(timing="virtual", max_turns=300, swap_on_empty=False, max_game_usd=cap,
+                     **PRESETS["bench"])
+        return Game(agents, CATS, seed, make_policy("pool_or_pops"), s).play()
+
+    whole, cut = game(), game(cap=0.03)       # Picky costs $0.001 per call
+    assert whole.status == "done"
+    assert cut.status == "aborted" and cut.error.startswith("cost cap")
+    assert cut.events[-2]["event"] != "attempt"          # stopped between turns, not mid-turn
+    spent = sum(e["usage"]["cost_usd"] for e in cut.events if e["event"] == "attempt")
+    assert 0.03 <= spent < 0.04
+
+    old = json.loads(json.dumps(cut.events))
+    r, _ = resume_game(old, config(), offline=True)
+    assert same_prefix(old, r.events)[0]
+    r, agents = resume_game(old, config(), live_agent=lambda spec, bank: Picky(spec, int(spec[1:])))
+    assert r.status == "done"
+    assert strip_wall(json.loads(json.dumps(r.events))) == strip_wall(json.loads(json.dumps(whole.events)))
