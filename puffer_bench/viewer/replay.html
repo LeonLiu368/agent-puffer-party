@@ -705,10 +705,9 @@ function mountGame(game) {
   $("marks").innerHTML = fr.map((f, k) => f.kind === "pop" ? mark(k, "var(--coral)") : f.kind === "category" ? mark(k, "var(--ok)") : "").join("");
   $("log").innerHTML = fr.map((f, k) => logRow(f, k)).join("");
   const won = G.seats.find(s => fr[fr.length - 1].place[s] === 1);
-  $("meta").textContent = `Seed ${G.seed}${G.rep ? " (rep " + G.rep + ")" : ""} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
-    (won !== undefined && G.status !== "aborted" ? `winner: ${G.names[won]}` : `status: ${G.status || "unknown"}`) +
-    (G.status === "max_turns" ? " (turn cap: ranked by hearts, then meter)" : "") +
-    (G.resumed ? ` · resumed at turn ${G.resumed.turn} after an API error` : "");
+  $("meta").textContent = `Seed ${SEED_NO[G.seed] || G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
+    (won !== undefined && G.status !== "aborted" ? `winner: ${prettyName(G.names[won])}` : `status: ${G.status || "unknown"}`) +
+    (G.status === "max_turns" ? " (turn cap: ranked by hearts, then meter)" : "");
   try { if (typeof DB !== "undefined" && DB) history.replaceState(null, "", "#game-" + (DB.games.indexOf(G.game) + 1)); } catch (e) {}
   go(0);
 }
@@ -1037,7 +1036,21 @@ function winnerOf(g) {      // only a finished game has a winner (an aborted one
   return w ? s.players[w[0]] : null;
 }
 const abortedOf = g => (g.events.find(e => e.event === "game_end") || {}).status === "aborted";
-const resumedOf = g => !!(g.events.find(e => e.event === "game_end") || {}).resumed;
+const SEED_NO = {};          // game seed -> 1, 2, 3 ... (filled when a file loads)
+// Display names for the game picker: "gpt-6.3-astra" -> "GPT-6.3 Astra", "cua-plankton-bot" -> "Plankton bot (browser)"
+const WORD = {gpt: "GPT", deepseek: "DeepSeek", qwen4: "Qwen4", cua: "", bot: "bot", text: ""};
+function prettyName(n) {
+  if (!n) return "";
+  const parts = String(n).split("-"), out = [];
+  for (let i = 0; i < parts.length; i++) {
+    const w = parts[i], low = w.toLowerCase();
+    if (low === "gpt" && parts[i + 1]) { out.push("GPT-" + parts[++i]); continue; }
+    if (low in WORD) { if (WORD[low]) out.push(WORD[low]); continue; }
+    out.push(/^[a-z]\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  const tail = /^cua-/.test(n) ? " (browser)" : /-text$/.test(n) ? " (text)" : "";
+  return out.join(" ") + tail;
+}
 // Share of a model's valid answers in each tier: a stacked bar, then the numbers.
 function tierMix(a) {
   const n = TIERS.reduce((k, t) => k + (a.tiers[t] || 0), 0);
@@ -1078,8 +1091,15 @@ function load(db) {
   }
   if (!ok) return;
   const runs = [...new Set(DB.games.map(g => g.run || ""))];
-  const opt = k => { const g = DB.games[k], w = winnerOf(g);
-    return `<option value="${k}">Game ${k + 1} · seed ${esc(g.seed)}${g.rep ? " rep " + g.rep : ""}${w ? " · " + esc(w) + " won" : abortedOf(g) ? " · aborted" : ""}${resumedOf(g) ? " · resumed" : ""}</option>`; };
+  // seeds numbered 1, 2, 3 ... in the order they first appear (the main run comes first)
+  const seedNo = SEED_NO;
+  for (const k in seedNo) delete seedNo[k];
+  DB.games.forEach(g => { if (!(g.seed in seedNo)) seedNo[g.seed] = Object.keys(seedNo).length + 1; });
+  const nth = {};
+  const opt = k => { const g = DB.games[k], w = winnerOf(g), r = g.run || "";
+    nth[r] = (nth[r] || 0) + 1;
+    const res = w ? prettyName(w) + " won" : abortedOf(g) ? "aborted" : "no winner";
+    return `<option value="${k}">Game ${nth[r]} · seed ${seedNo[g.seed]} · ${esc(res)}</option>`; };
   const idx = DB.games.map((g, k) => k);
   $("game").innerHTML = runs.length > 1 || runs[0]
     ? runs.map(r => `<optgroup label="${esc(r || "run")}">${idx.filter(k => (DB.games[k].run || "") === r).map(opt).join("")}</optgroup>`).join("")
