@@ -155,6 +155,85 @@ def scatter(board: list[dict]) -> str:
             + "".join(g) + "".join(pts) + "</svg>")
 
 
+SPEEDS = (5, 20, 50)          # ms per token: light pressure, main run, heavy pressure
+
+
+def thinking(games: list[dict], ms: float) -> dict[str, dict]:
+    """Per model: median tokens charged per answer, and share of answers that came too late."""
+    out: dict[str, dict] = defaultdict(lambda: {"tok": [], "late": 0, "tries": 0})
+    for g in games:
+        start = next(x for x in g["events"] if x["event"] == "game_start")
+        for x in g["events"]:
+            if x["event"] == "attempt":
+                d = out[start["players"][str(x["seat"])]]
+                d["tok"].append((x["spent_ms"] - 3000) / ms)
+                d["tries"] += 1
+                d["late"] += x["result"] == "too_late"
+    return {n: {"tok": sorted(d["tok"])[len(d["tok"]) // 2], "late": d["late"] / max(1, d["tries"])}
+            for n, d in out.items()}
+
+
+def slope(by_speed: dict[int, dict[str, dict]]) -> str:
+    """Avg finish place at each clock speed, one line per model, logo + name at the right end."""
+    W, H, L, R, T, B = 720, 400, 96, 210, 24, 48
+    xs = {ms: L + i * (W - L - R) / (len(SPEEDS) - 1) for i, ms in enumerate(SPEEDS)}
+    Y = lambda p: T + (p - 1) / 7 * (H - T - B)
+    g = []
+    for p in range(1, 9):
+        g.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(p):.1f}" y2="{Y(p):.1f}" class="grid"/>'
+                 f'<text x="{L - 48}" y="{Y(p) + 4:.1f}" class="tick" text-anchor="end">{p}</text>')
+    names = {"5": "5 ms / token", "20": "20 ms (main run)", "50": "50 ms / token"}
+    for ms, x in xs.items():
+        g.append(f'<text x="{x:.1f}" y="{H - B + 22}" class="axt" text-anchor="middle">{names[str(ms)]}</text>')
+    g.append(f'<text transform="translate(16 {(T + H - B) / 2}) rotate(-90)" class="axt" text-anchor="middle">Avg finish place (1 = winner)</text>')
+    first = sorted(by_speed[SPEEDS[0]], key=lambda n: by_speed[SPEEDS[0]][n]["place"])
+    starts, last = {}, -1e9                # small left-end logos, nudged apart
+    for n in first:
+        y = max(Y(by_speed[SPEEDS[0]][n]["place"]), last + 19)
+        starts[n] = y; last = y
+    models = sorted(by_speed[SPEEDS[-1]], key=lambda n: by_speed[SPEEDS[-1]][n]["place"])
+    ends, last = [], -1e9                  # right-end labels, nudged apart
+    for n in models:
+        y = max(Y(by_speed[SPEEDS[-1]][n]["place"]), last + 27)
+        ends.append(y); last = y
+    shift = max(0, ends[-1] - (H - B + 6))
+    ends = [y - shift for y in ends]
+    lines = []
+    for i, (n, ly) in enumerate(zip(models, ends)):
+        pts = [(xs[ms], Y(by_speed[ms][n]["place"])) for ms in SPEEDS if n in by_speed[ms]]
+        path = " ".join(f'{"M" if j == 0 else "L"}{x:.1f},{y:.1f}' for j, (x, y) in enumerate(pts))
+        dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" class="dot"/>' for x, y in pts)
+        ex = W - R + 14
+        icon = logo(n).replace('class="logo"', f'class="logo" x="{ex:.1f}" y="{ly - 11:.1f}" width="22" height="22"', 1)
+        tip = n + ": " + ", ".join(f'{ms} ms place {by_speed[ms][n]["place"]:.2f} ({by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]} wins)'
+                                   for ms in SPEEDS if n in by_speed[ms])
+        sy = starts[n]
+        small = logo(n).replace('class="logo"', f'class="logo" x="{L - 34:.1f}" y="{sy - 8:.1f}" width="16" height="16"', 1)
+        lines.append(f'<g class="sl" tabindex="0" style="--i:{i}"><title>{e(tip)}</title>'
+                     f'<path d="M{L - 15:.1f},{sy:.1f} L{pts[0][0] - 3:.1f},{pts[0][1]:.1f}" class="lead"/>{small}'
+                     f'<path d="{path}" class="ln" pathLength="1"/>{dots}'
+                     f'<path d="M{pts[-1][0]:.1f},{pts[-1][1]:.1f} L{ex - 3:.1f},{ly:.1f}" class="lead"/>{icon}'
+                     f'<text x="{ex + 28:.1f}" y="{ly + 4.5:.1f}" class="lbl">{e(n)} <tspan class="sub">{by_speed[SPEEDS[-1]][n]["place"]:.2f}</tspan></text></g>')
+    return (f'<svg class="scatter slope" viewBox="0 0 {W} {H}" role="img" aria-label="Average finish place of each model at three clock speeds">'
+            + "".join(g) + "".join(lines) + "</svg>")
+
+
+def pressure_table(by_speed: dict[int, dict[str, dict]], think: dict[int, dict[str, dict]]) -> str:
+    top = max(think[ms][n]["tok"] for ms in SPEEDS for n in think[ms])
+    rows = []
+    for n in sorted(by_speed[20], key=lambda n: by_speed[20][n]["place"]):
+        bars = "".join(f'<span class="tk"><i class="s{ms}" style="width:{100 * think[ms][n]["tok"] / top:.1f}%"></i>'
+                       f'<b>{think[ms][n]["tok"]:.0f}</b></span>' for ms in SPEEDS)
+        late = "".join(f'<td class="num{" hi" if think[ms][n]["late"] >= .2 else ""}">{100 * think[ms][n]["late"]:.0f}%</td>' for ms in SPEEDS)
+        wins = "".join(f'<td class="num">{by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]}</td>' for ms in SPEEDS)
+        rows.append(f'<tr><td class="nm">{logo(n)}{e(n)}</td><td class="tks">{bars}</td>{late}{wins}</tr>')
+    sp = "".join(f"<th class=\"num\">{ms} ms</th>" for ms in SPEEDS)
+    return (f'<table class="t prs"><thead><tr><th rowspan="2">Model</th><th rowspan="2">Tokens charged per answer (median)<br>'
+            f'<span class="key"><i class="s5"></i>5 ms <i class="s20"></i>20 ms <i class="s50"></i>50 ms</span></th>'
+            f'<th colspan="3" class="grp">Too late</th><th colspan="3" class="grp">Wins</th></tr><tr>{sp}{sp}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
+
+
 def reject_table(board: list[dict]) -> str:
     head = "".join(f"<th class=\"num\">{e(n)}</th>" for _, n in REJ_COLS)
     rows = []
@@ -240,7 +319,7 @@ def provider_of(model: str | None) -> str:
     return PROVIDER.get((model or "").split("/")[0], (model or "").split("/")[0])
 
 
-def page(board, games, total, replays: str) -> str:
+def page(board, games, total, replays: str, pressure: dict | None = None, games_raw: list | None = None) -> str:
     lead = board[0]
     rows = []
     for i, r in enumerate(board, start=1):
@@ -293,6 +372,16 @@ def page(board, games, total, replays: str) -> str:
         tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped,
         bank_cats=len(load_bank(DEFAULT_BANK)),
         bank_answers=f'{sum(len(c.answers) for c in load_bank(DEFAULT_BANK)):,}')
+    if pressure:
+        by_speed = {20: {r["name"]: r for r in board}}
+        think = {20: thinking(games_raw, 20)}
+        for ms, gl in pressure.items():
+            b, _, _ = stats(gl)
+            by_speed[ms] = {r["name"]: r for r in b}
+            think[ms] = thinking(gl, ms)
+        vals.update(slope=slope(by_speed), pressure_table=pressure_table(by_speed, think),
+                    n_press=sum(len(gl) for gl in pressure.values()),
+                    press_cost=f'{sum(sum(g["cost"] for g in stats(gl)[1]) for gl in pressure.values()):.0f}')
     vals = {k: str(v) for k, v in vals.items()}
     return re.sub(r"\{\{(\w+)\}\}", lambda mt: vals[mt.group(1)], TEMPLATE)   # {{name}} slots
 
@@ -304,9 +393,12 @@ if __name__ == "__main__":
     ap.add_argument("events", help="events.jsonl of the leaderboard run")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--replays", default="replays.html", help="replay page, linked as <replays>#game-N")
+    ap.add_argument("--pressure", nargs="*", default=[], metavar="MS=EVENTS",
+                    help="time-pressure games, e.g. 5=light.jsonl 50=heavy.jsonl (main run is 20 ms)")
     a = ap.parse_args()
     games = group_events(Path(a.events).read_text().splitlines())
     board, rows, total = stats(games)
+    pressure = {int(k): group_events(Path(v).read_text().splitlines()) for k, v in (x.split("=", 1) for x in a.pressure)}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(page(board, rows, total, a.replays))
+    Path(a.out).write_text(page(board, rows, total, a.replays, pressure, games))
     print(f"wrote {a.out}: {len(board)} models, {len(rows)} games")

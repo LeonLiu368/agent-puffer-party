@@ -139,6 +139,29 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#04182a;padding:12px 
 .scatter .hit{fill:transparent}
 .scatter .pt:hover .hit,.scatter .pt:focus .hit{fill:rgba(255,207,63,.15)}
 .scatter .pt:focus{outline:none}
+/* time pressure */
+.slope .ln{fill:none;stroke:rgba(156,195,216,.5);stroke-width:2}
+.slope .dot{fill:#9cc3d8;stroke:var(--deep);stroke-width:2}
+.slope .lead{fill:none;stroke:rgba(156,195,216,.25);stroke-width:1}
+.slope .sl:hover .ln,.slope .sl:focus .ln{stroke:var(--gold);stroke-width:3}
+.slope .sl:hover .dot,.slope .sl:focus .dot{fill:var(--gold)}
+.slope .sl:focus{outline:none}
+.anim .slope .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease;transition-delay:calc(var(--i) * 80ms)}
+.anim .in .slope .ln{stroke-dashoffset:0}
+.anim .slope .dot,.anim .slope .logo,.anim .slope .lbl{opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--i) * 80ms + .9s)}
+.anim .in .slope .dot,.anim .in .slope .logo,.anim .in .slope .lbl{opacity:1}
+table.prs{font-size:13.5px;min-width:760px}
+table.prs th.grp{text-align:center;border-bottom:1px solid var(--line)}
+table.prs td.hi{color:var(--bad);font-weight:800}
+.tks{width:44%}
+.tk{display:flex;align-items:center;gap:6px;height:13px;margin:2px 0}
+.tk i{display:block;height:7px;min-width:2px;border-radius:0 3px 3px 0}
+.tk b{font:600 11.5px Nunito,sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.s5{background:#bfe9ff}.s20{background:#4fb3e8}.s50{background:#1f6fae}
+.key{font-weight:400;font-size:11.5px}.key i{display:inline-block;width:10px;height:7px;margin:0 3px 0 8px}
+.find{margin-top:14px}.find li{margin:6px 0}
+.anim .tk i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.anim .in .tk i{transform:none}
 table.rej{font-size:13.5px;min-width:900px}
 td.nm{white-space:nowrap}
 table.rej th{font-size:12px;line-height:1.25;vertical-align:bottom}
@@ -150,7 +173,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
 <body>
 <nav><div class="w">
   <a class="brand" href="#top">Agent Puffer Party</a>
-  <a href="#leaderboard">Leaderboard</a><a href="#analysis">Analysis</a><a href="#games">Games</a><a href="#method">Method</a>
+  <a href="#leaderboard">Leaderboard</a><a href="#analysis">Analysis</a><a href="#pressure">Time pressure</a><a href="#games">Games</a><a href="#method">Method</a>
   <a class="src" href="{{repo}}">Source</a><a class="cta" href="{{replays}}">Watch replays</a>
 </div></nav>
 
@@ -198,6 +221,21 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="card" style="padding:6px 14px;overflow-x:auto">{{reject_table}}</div>
   <p class="note">A rejected answer costs time, not a heart, and every model plays by the same sheets, so the game stays fair. But valid % understates models that know obscure answers.
   The verdicts were judged by an AI assistant (Claude), not checked by a person: <a href="{{repo}}/blob/main/data/audits/v9-rejects.json">all 162 verdicts</a>.</p>
+</div></section>
+
+<section id="pressure"><div class="w">
+  <h2>Time pressure</h2>
+  <p>Every result above uses one clock: an answer costs 3 s plus 20 ms per token written. To test that choice, {{n_press}} more games ran on the same 3 seeds with only the clock changed.
+  At 5 ms/token thinking is almost free; at 50 ms it costs 2.5× more. Each model was told the speed with one extra line in its prompt (see the method).</p>
+  <div class="card chart">{{slope}}</div>
+  <div class="card" style="padding:6px 14px;margin-top:12px;overflow-x:auto">{{pressure_table}}</div>
+  <ul class="find">
+    <li><b>The Claude and GPT models barely think</b> (1–21 tokens per answer), so the clock speed hardly touches them.</li>
+    <li><b>The models that think more cut back as thinking gets costlier:</b> Qwen 140 → 62 → 40 tokens, Kimi 138 → 97 → 67, DeepSeek 327 → 307 → 168, Gemini 69 → 31 → 32. For Kimi it was not enough: 38% of its answers came too late at 50 ms.</li>
+    <li><b>The top spot moved.</b> Astra won 6 of 9 at 20 ms but 1 of 3 at both new speeds. Fable had the best average place at 5 ms (2.00) and 50 ms (1.33).</li>
+  </ul>
+  <p class="note"><b>Small sample.</b> 3 games per new speed (9 at 20 ms), so the shifts are hints, not results. Lines show average place; hover a line for wins at each speed.
+  Tokens charged = output tokens the clock counted, minus the free reason line. These games cost ${{press_cost}} and are in the replays.</p>
 </div></section>
 
 <section id="games"><div class="w">
@@ -251,6 +289,8 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
       <li>Thinking costs time: 250 thinking tokens add 5 s.</li>
       <li>The reason line after the answer is free.</li>
       <li>Models are told this clock in the rules.</li>
+      <li><a href="#pressure">Time-pressure games</a> use 0.005 s or 0.05 s per token and add one line after the clock rule, e.g.
+        <i>"Time pressure in this game is HIGH: every 100 tokens you write costs 5 seconds, and the hidden timer can be as short as 10 seconds. Long thinking can use up the whole timer, so be aware of how much you write."</i></li>
     </ul>
   </div>
   </div>
@@ -302,7 +342,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { play(en.target); io.unobserve(en.target); }
   }), {threshold: 0.12});
-  document.querySelectorAll("#leaderboard,#analysis,#games").forEach(s => io.observe(s));
+  document.querySelectorAll("#leaderboard,#analysis,#pressure,#games").forEach(s => io.observe(s));
   document.querySelectorAll('a[href="#leaderboard"]').forEach(a => a.addEventListener("click", () => {
     const sec = document.getElementById("leaderboard");
     sec.classList.add("reset"); sec.classList.remove("in"); void sec.offsetWidth;
