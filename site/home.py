@@ -406,8 +406,20 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         lead_hi=f'{100 * lead["hi"]:.0f}', rows="\n".join(rows), cards="\n".join(cards), models=models,
         tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped, n_forced=sum(1 for g in games if g["forced"]),
         bank_cats=len(load_bank(DEFAULT_BANK)),
-        bank_answers=f'{sum(len(c.answers) for c in load_bank(DEFAULT_BANK)):,}')
+        bank_answers=f'{sum(len(c.answers) for c in load_bank(DEFAULT_BANK)):,}',
+        hero_note="", h_n_games=total["games"], h_n_turns=f'{total["turns"]:,}', h_n_answers=f'{total["attempts"]:,}',
+        h_cost=f'{total["cost"]:.0f}', h_hours=f'{total["ms"] / 3.6e6:.1f}')
     if pressure:
+        allt = {k: total[k] for k in ("games", "turns", "attempts", "ms", "cost")}
+        for gl in pressure.values():
+            t = stats(gl)[2]
+            for k in allt:
+                allt[k] += t[k]
+        n_p = sum(len(gl) for gl in pressure.values())
+        vals.update(h_n_games=allt["games"], h_n_answers=f'{allt["attempts"]:,}', h_n_turns=f'{allt["turns"]:,}',
+                    h_cost=f'{allt["cost"]:.0f}', h_hours=f'{allt["ms"] / 3.6e6:.1f}',
+                    hero_note=f'<p class="hnote">{total["games"]} main-run games + {n_p} time-pressure games. '
+                              f'The leaderboard starts on the main run.</p>')
         by_speed = {20: {r["name"]: r for r in board}}
         think = {20: thinking(games_raw, 20)}
         for ms, gl in pressure.items():
