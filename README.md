@@ -332,6 +332,7 @@ To add a run, copy its `events.jsonl` to `site/data/` and list it in `site/build
 
 ## Licenses
 
+- Code: MIT, see `LICENSE`. It does not cover the data and marks below.
 - Answer data: see `data/krillion/DATA-NOTICE.md`.
 - WordNet 3.0 © 2006 Princeton University, under the
   [WordNet license](https://wordnet.princeton.edu/license-and-commercial-use).
