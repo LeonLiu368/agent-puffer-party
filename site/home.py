@@ -295,7 +295,7 @@ def run_seed(game_seed: int) -> str:
 
 
 def money(x: float) -> str:
-    return "<$0.01" if x < 0.005 else f"${x:.2f}"
+    return "&lt;$0.01" if x < 0.005 else f"${x:.2f}"
 
 
 VIEWER = (ROOT / "puffer_bench" / "viewer" / "replay.html").read_text()

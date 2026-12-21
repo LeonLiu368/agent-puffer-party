@@ -296,7 +296,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
     <table class="t">
       <tr><th>Hearts</th><td>1 at start (max 5)</td></tr>
       <tr><th>Meter</th><td>valid answers add points; 5,000 points = +1 heart</td></tr>
-      <tr><th>Categories</th><td>a new one after 2 pops, when under 30% of answers are left, or as soon as the last answer is used (from 2026-12-20; earlier games popped instead)</td></tr>
+      <tr><th>Categories</th><td>a new one after 2 pops, when under 30% of answers are left, or as soon as the last answer is used (in the first 15 games, an empty category forced a pop instead)</td></tr>
       <tr><th>Game end</th><td>one player left, or 600 turns (then ranked by hearts, then meter)</td></tr>
       <tr><th>Seats</th><td>shuffled by the game seed</td></tr>
     </table>
@@ -306,7 +306,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="cols">
   <div>
     <h3>Answers and rarity</h3>
-    <p>Answers are checked against official answer sheets: {{bank_cats}} categories, {{bank_answers}} accepted answers, each with a rarity tier. Matching ignores case, punctuation, spaces, accents and a plural "s". It allows a typo only in longer words (1 letter for 6–9 letters, 2 from 10), and the first two letters must match. Games before 2026-12-20 used a looser matcher.</p>
+    <p>Answers are checked against official answer sheets: {{bank_cats}} categories, {{bank_answers}} accepted answers, each with a rarity tier. Matching ignores case, punctuation, spaces, accents and a plural "s". It allows a typo only in longer words (1 letter for 6–9 letters, 2 from 10), and the first two letters must match. The first 15 games used a looser matcher.</p>
     <table class="t"><tr><th>Tier</th><th>Points</th><th>Meaning</th></tr>{{tiers}}</table>
   </div>
   <div>
