@@ -41,7 +41,7 @@ select,.file{background:var(--sea);border:3px solid var(--line);border-radius:0;
 @media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* info tiles */
-.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 6px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 -12px}   /* 6px under it, after the 18px grid gap */
 .tile{background:rgba(4,24,42,.75);clip-path:var(--cut);padding:3px 12px 4px;text-align:center;min-width:78px;border-bottom:3px solid var(--line);display:flex;gap:6px;align-items:baseline;justify-content:center}
 .tile b{font:800 17px/1.2 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .tile small{color:var(--mut);font-size:12px}
@@ -188,7 +188,8 @@ aside{display:flex;flex-direction:column;gap:12px}
 .rr{margin-bottom:12px}
 .mixnote{grid-column:1/-1;margin:2px 0 0;color:var(--mut);font-size:12px}
 .results{margin-top:-2px}
-@media(min-width:921px){aside{grid-column:2;grid-row:1/span 2}.results{grid-column:1;grid-row:2}}
+/* desktop: tiles on their own row, so the play by play starts level with the stage */
+@media(min-width:921px){.wrap>.tiles{grid-column:1;grid-row:1}.wrap>section{grid-column:1;grid-row:2}aside{grid-column:2;grid-row:2/span 2}.results{grid-column:1;grid-row:3}}
 .results #runRes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px}
 .empty{max-width:560px;margin:12vh auto;text-align:center;padding:0 16px}
 .empty p{color:var(--mut)}
@@ -215,8 +216,8 @@ footer a{color:var(--gold)}
 </div>
 
 <div class="wrap" id="main">
+  <div class="tiles" id="tiles"></div>
   <section>
-    <div class="tiles" id="tiles"></div>
     <div class="stage" id="stage"><div id="world">
       <svg id="scene" aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="none"></svg>
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1075,7 +1076,7 @@ function runResults(run) {
     for (const name of Object.values(s.players)) (acc[name] ??= {games: 0, wins: 0, valid: 0, tries: 0, tiers: {}}).games++;
     const w = winnerOf(g); if (w) acc[w].wins++;
     for (const e of g.events) if (e.event === "attempt") {
-      const a = acc[s.players[e.seat]]; a.tries++;
+      const a = acc[s.players[e.seat]]; if (e.result !== "too_late") a.tries++;   // the answer cut off by a pop is not counted
       if (e.result === "valid") { a.valid++; if (e.tier) a.tiers[e.tier] = (a.tiers[e.tier] || 0) + 1; }
     }
   }

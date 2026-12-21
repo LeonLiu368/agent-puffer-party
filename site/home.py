@@ -40,7 +40,7 @@ Players still in: 8."""
 
 
 def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
-    m: dict[str, dict] = defaultdict(lambda: {"games": 0, "wins": 0, "places": [], "tries": 0, "valid": 0,
+    m: dict[str, dict] = defaultdict(lambda: {"games": 0, "wins": 0, "places": [], "tries": 0, "late": 0, "valid": 0,
                                               "tiers": Counter(), "spent": [], "cost": 0.0, "points": 0,
                                               "model": None, "provider": None, "rej": Counter()})
     rows, total = [], Counter()
@@ -74,6 +74,7 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
                 continue
             s, u = m[names[x["seat"]]], x.get("usage") or {}
             s["tries"] += 1
+            s["late"] += x["result"] == "too_late"   # the answer the puffer popped on
             s["spent"].append(x.get("spent_ms") or 0)
             s["cost"] += u.get("cost_usd") or 0
             cost += u.get("cost_usd") or 0
@@ -102,7 +103,7 @@ def stats(games: list[dict]) -> tuple[list[dict], list[dict], dict]:
         lo, hi = wilson(s["wins"], s["games"])
         board.append({"name": name, **s, "rate": s["wins"] / s["games"], "lo": lo, "hi": hi,
                       "place": sum(s["places"]) / len(s["places"]),
-                      "valid_rate": s["valid"] / max(1, s["tries"]),
+                      "valid_rate": s["valid"] / max(1, s["tries"] - s["late"]),   # too-late answers left out
                       "sec": sum(s["spent"]) / max(1, len(s["spent"])) / 1000,
                       "ppa": s["points"] / max(1, s["valid"])})
     board.sort(key=lambda r: (-r["rate"], r["place"]))
@@ -142,18 +143,18 @@ def rare_share(r: dict) -> float:
 def scatter(board: list[dict]) -> str:
     """Risk (share of rare-or-rarer answers) vs accuracy (valid %), one logo per model."""
     W, H, L, Rm, T, B = 720, 430, 64, 24, 20, 56
-    x0, x1, y0, y1 = 60, 100, 40, 100
+    x0, x1, y0, y1 = 60, 100, 70, 100
     X = lambda v: L + (v - x0) / (x1 - x0) * (W - L - Rm)
     Y = lambda v: T + (y1 - v) / (y1 - y0) * (H - T - B)
     g = []
     for v in range(x0, x1 + 1, 10):
         g.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H - B}" class="grid"/>'
                  f'<text x="{X(v):.1f}" y="{H - B + 20}" class="tick" text-anchor="middle">{v}%</text>')
-    for v in range(y0, y1 + 1, 10):
+    for v in range(y0, y1 + 1, 5):
         g.append(f'<line x1="{L}" x2="{W - Rm}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>'
                  f'<text x="{L - 10}" y="{Y(v) + 4:.1f}" class="tick" text-anchor="end">{v}%</text>')
     g.append(f'<text x="{(L + W - Rm) / 2}" y="{H - 10}" class="axt" text-anchor="middle">Risk: share of valid answers that are rare or rarer →</text>'
-             f'<text transform="translate(16 {(T + H - B) / 2}) rotate(-90)" class="axt" text-anchor="middle">Accuracy: valid answers ÷ all tries →</text>')
+             f'<text transform="translate(16 {(T + H - B) / 2}) rotate(-90)" class="axt" text-anchor="middle">Accuracy: valid % →</text>')
     pts, boxes = [], []
     def hits(bx):
         return sum(max(0, min(bx[2], o[2]) - max(bx[0], o[0])) * max(0, min(bx[3], o[3]) - max(bx[1], o[1])) for o in boxes)
@@ -163,6 +164,8 @@ def scatter(board: list[dict]) -> str:
     for r in board:
         x, y = X(100 * rare_share(r)), Y(100 * r["valid_rate"])
         name, sub = r["name"], f'{100 * r["valid_rate"]:.0f}% · {100 * rare_share(r):.0f}%'
+        if r["tries"] - r["late"] < 50:      # few answers: the point is shaky
+            sub += f' · only {r["tries"] - r["late"]} answers'
         w = 7.4 * len(name) + 6.4 * len(sub) + 6
         # try right, left, above, below; keep the spot that overlaps least and stays inside the plot
         spots = [(x + 19, y + 4, "start", (x + 17, y - 9, x + 19 + w, y + 8)),
@@ -184,17 +187,16 @@ SPEEDS = (5, 20, 50)          # ms per token: light pressure, main run, heavy pr
 
 
 def thinking(games: list[dict], ms: float) -> dict[str, dict]:
-    """Per model: median tokens charged per answer, and share of answers that came too late."""
-    out: dict[str, dict] = defaultdict(lambda: {"tok": [], "late": 0, "tries": 0})
+    """Per model: median tokens charged per answer, and mean game-clock seconds per answer."""
+    out: dict[str, dict] = defaultdict(lambda: {"tok": [], "sec": []})
     for g in games:
         start = next(x for x in g["events"] if x["event"] == "game_start")
         for x in g["events"]:
             if x["event"] == "attempt":
                 d = out[start["players"][str(x["seat"])]]
                 d["tok"].append((x["spent_ms"] - 3000) / ms)
-                d["tries"] += 1
-                d["late"] += x["result"] == "too_late"
-    return {n: {"tok": sorted(d["tok"])[len(d["tok"]) // 2], "late": d["late"] / max(1, d["tries"])}
+                d["sec"].append(x["spent_ms"] / 1000)
+    return {n: {"tok": sorted(d["tok"])[len(d["tok"]) // 2], "sec": sum(d["sec"]) / max(1, len(d["sec"]))}
             for n, d in out.items()}
 
 
@@ -249,13 +251,13 @@ def pressure_table(by_speed: dict[int, dict[str, dict]], think: dict[int, dict[s
     for n in sorted(by_speed[20], key=lambda n: by_speed[20][n]["place"]):
         bars = "".join(f'<span class="tk"><i class="s{ms}" style="width:{100 * think[ms][n]["tok"] / top:.1f}%"></i>'
                        f'<b>{think[ms][n]["tok"]:.0f}</b></span>' for ms in SPEEDS)
-        late = "".join(f'<td class="num{" hi" if think[ms][n]["late"] >= .2 else ""}">{100 * think[ms][n]["late"]:.0f}%</td>' for ms in SPEEDS)
+        late = "".join(f'<td class="num{" hi" if think[ms][n]["sec"] >= 6 else ""}">{think[ms][n]["sec"]:.1f} s</td>' for ms in SPEEDS)
         wins = "".join(f'<td class="num">{by_speed[ms][n]["wins"]}/{by_speed[ms][n]["games"]}</td>' for ms in SPEEDS)
         rows.append(f'<tr><td class="nm">{logo(n)}{e(pretty(n))}</td><td class="tks">{bars}</td>{late}{wins}</tr>')
     sp = "".join(f"<th class=\"num\">{ms} ms</th>" for ms in SPEEDS)
     return (f'<table class="t prs"><thead><tr><th rowspan="2">Model</th><th rowspan="2">Tokens charged per answer (median)<br>'
             f'<span class="key"><i class="s5"></i>5 ms <i class="s20"></i>20 ms <i class="s50"></i>50 ms</span></th>'
-            f'<th colspan="3" class="grp">Too late</th><th colspan="3" class="grp">Wins</th></tr><tr>{sp}{sp}</tr></thead>'
+            f'<th colspan="3" class="grp">Clock time per answer</th><th colspan="3" class="grp">Wins</th></tr><tr>{sp}{sp}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>')
 
 
@@ -265,7 +267,7 @@ def reject_table(board: list[dict]) -> str:
     for r in board:
         rj = r["rej"]
         gap = rj["real"] + rj["variant"]
-        fair = (r["valid"] + gap) / max(1, r["tries"])
+        fair = (r["valid"] + gap) / max(1, r["tries"] - r["late"])
         cells = "".join(f'<td class="num{" z" if not rj[k] else ""}">{rj[k]}</td>' for k, _ in REJ_COLS)
         rows.append(f'<tr><td class="nm">{logo(r["name"])}{e(pretty(r["name"]))}</td><td class="num">{r["tries"]}</td>'
                     f'<td class="num">{sum(rj.values())}</td>{cells}'

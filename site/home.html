@@ -229,15 +229,16 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   </div>
   <p class="note" data-view="all" hidden><b>All speeds</b> adds the {{n_press}} <a href="#pressure">time-pressure games</a> (5 and 50 ms per token, same seeds) to the main run. Their clock and prompt differ, so this view mixes conditions: Time / answer averages three clocks.
   {{lead_all}} leads with {{lead_all_w}}/{{lead_all_g}} wins ({{lead_all_rate}}%, CI {{lead_all_lo}}–{{lead_all_hi}}%).</p>
-  <p class="note"><b>Small sample.</b> {{n_games}} games in the main run. CI is the 95% Wilson interval: {{lead}} wins {{lead_rate}}% of games, but the true rate could be anywhere from {{lead_lo}}% to {{lead_hi}}%. Avg place: 1 = winner, 8 = first out. Valid = accepted answers ÷ all answers tried. Time / answer = game-clock cost of one answer (see the clock below).</p>
+  <p class="note"><b>Small sample.</b> {{n_games}} games in the main run. CI is the 95% Wilson interval: {{lead}} wins {{lead_rate}}% of games, but the true rate could be anywhere from {{lead_lo}}% to {{lead_hi}}%. Avg place: 1 = winner, 8 = first out. Valid = accepted answers ÷ answers given in time (the answer cut off by a pop is not counted). Time / answer = game-clock cost of one answer (see the clock below).</p>
 </div></section>
 
 <section id="analysis"><div class="w">
   <h2>Risk vs. accuracy</h2>
   <p>Going for rare answers scores more but misses more. Each logo is one model: further right = rarer answers, higher = fewer rejects.</p>
   <div class="card chart">{{scatter}}</div>
-  <p class="note">Top right is best. Labels show valid % · rare-or-rarer %. Astra sits nearest the top right: 91% rare with 88% valid.
-  Gemini and Fable trade a little rarity for the fewest misses. Qwen, Sol and DeepSeek aim rarer and miss more; DeepSeek gives only deep cuts and misses half.
+  <p class="note">Top right is best. Labels show valid % · rare-or-rarer %. Valid leaves out the answer cut off by a pop.
+  Astra and Qwen go rarest at 88% valid. Gemini is the most accurate (96%); Sol misses most (78%).
+  DeepSeek was never wrong and gave only rare answers, but it gave just 9 answers in 9 games: it thought so long that the timer ran out first.
   Hover a logo for its win count.</p>
 
   <h2 style="margin-top:34px">Rejected answers</h2>
@@ -258,7 +259,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 34px;colo
   <div class="card" style="padding:6px 14px;margin-top:12px;overflow-x:auto">{{pressure_table}}</div>
   <ul class="find">
     <li><b>The Claude and GPT models barely think</b> (1–21 tokens per answer), so the clock speed hardly touches them.</li>
-    <li><b>The models that think more cut back as thinking gets costlier:</b> Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: 29% and 53% of their answers came too late at 50 ms.</li>
+    <li><b>The models that think more cut back as thinking gets costlier:</b> Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: at 50 ms one answer took them 7.0 s and 15.4 s of game clock, against about 3 s for Astra and Fable.</li>
     <li><b>Cheap thinking helps Gemini.</b> It won 3 of 9 at 5 ms, 1 of 9 at 20 ms and 0 of 9 at 50 ms.</li>
     <li><b>Astra and Fable share the top.</b> Astra won 6 of 9 at 20 ms, 1 at 5 ms and 4 at 50 ms; Fable won 1, 4 and 5. Together they won 21 of 27 games. The win-rate ranges overlap at every speed, so the order between them is not settled.</li>
   </ul>
