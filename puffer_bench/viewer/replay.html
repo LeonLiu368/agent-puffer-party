@@ -157,6 +157,7 @@ aside{display:flex;flex-direction:column;gap:12px}
 .card h2{margin-top:0}
 #log{max-height:min(70vh,760px);overflow-y:auto;margin:0;padding:0;list-style:none}
 #log li{display:grid;grid-template-columns:42px 10px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:8px 10px;cursor:pointer;font-size:15px;line-height:1.35;border-bottom:1px solid rgba(255,255,255,.05)}
+#log li[hidden]{display:none}
 #log li.sep,#log li.popr{grid-template-columns:42px minmax(0,1fr)}
 #log li .body{min-width:0}
 #log li .line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
@@ -704,7 +705,7 @@ function mountGame(game) {
   const fr = G.frames;
   $("scrub").max = fr.length - 1;
   $("marks").innerHTML = fr.map((f, k) => f.kind === "pop" ? mark(k, "var(--coral)") : f.kind === "category" ? mark(k, "var(--ok)") : "").join("");
-  $("log").innerHTML = fr.map((f, k) => logRow(f, k)).join("");
+  $("log").innerHTML = fr.map((f, k) => logRow(f, k)).reverse().join("");   // newest first
   const won = G.seats.find(s => fr[fr.length - 1].place[s] === 1);
   $("meta").textContent = `Seed ${SEED_NO[G.seed] || G.seed} · ${G.seats.length} players · ${fr.length - 1} steps · ` +
     (won !== undefined && G.status !== "aborted" ? `winner: ${prettyName(G.names[won])}` : `status: ${G.status || "unknown"}`) +
@@ -799,10 +800,14 @@ function go(k) {
   if (hold_back) usedList(G.frames[i - 1], null); else usedList(f, e);
   if (fwd) effects(f);
 
-  const lis = $("log").children;
-  for (const li of lis) li.classList.remove("on");
-  const cur = lis[i];
-  if (cur) { cur.classList.add("on"); const L = $("log"); if (cur.offsetTop < L.scrollTop || cur.offsetTop > L.scrollTop + L.clientHeight - 40) L.scrollTop = cur.offsetTop - L.clientHeight / 2; }
+  // play by play: newest first, the current step on top, later steps hidden
+  const L = $("log"), n = L.children.length;
+  for (let j = 0; j < n; j++) {
+    const li = L.children[j], k = n - 1 - j;
+    li.hidden = k > i;
+    li.classList.toggle("on", k === i);
+  }
+  L.scrollTop = 0;
 }
 
 function usedList(f, e) {
