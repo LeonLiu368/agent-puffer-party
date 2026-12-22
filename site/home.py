@@ -24,7 +24,7 @@ from puffer_bench.runner import wilson  # noqa: E402
 from puffer_bench.viewer import group_events  # noqa: E402
 
 TIER_NAME = {"plankton": "plankton", "tooclever": "too clever", "schooler": "schooler",
-             "rare": "rare", "deepcut": "deep cut", "krillion": "krillion"}
+             "rare": "rare", "deepcut": "deep cut", "krillion": "one in a krillion"}
 PROVIDER = {"anthropic": "Anthropic", "openai": "OpenAI", "google": "Google", "qwen": "Alibaba",
             "moonshotai": "Moonshot AI", "deepseek": "DeepSeek", "x-ai": "xAI", "mistralai": "Mistral"}
 REPO = "https://github.com/LeonLiu368/agent-puffer-party"

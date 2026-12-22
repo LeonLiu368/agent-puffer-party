@@ -186,7 +186,7 @@ with Krillion's publisher. Its `DATA-NOTICE.md` is kept in `data/krillion/`.
 | schooler | 30 | common |
 | rare | 60 | uncommon |
 | deep cut | 85 | very rare |
-| krillion | 100 | the rarest, 1–2 per prompt |
+| one in a krillion | 100 | the rarest, 1–2 per prompt |
 
 ### Matching
 
