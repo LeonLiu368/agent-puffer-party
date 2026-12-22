@@ -225,6 +225,8 @@ def slope(by_speed: dict[int, dict[str, dict]]) -> str:
         ends.append(y); last = y
     shift = max(0, ends[-1] - (H - B + 6))
     ends = [y - shift for y in ends]
+    wins = {n: sum(by_speed[ms][n]["wins"] for ms in SPEEDS if n in by_speed[ms]) for n in models}
+    top2 = set(sorted(models, key=lambda n: -wins[n])[:2])   # the two most-winning models get colour
     lines = []
     for i, (n, ly) in enumerate(zip(models, ends)):
         pts = [(xs[ms], Y(by_speed[ms][n]["place"])) for ms in SPEEDS if n in by_speed[ms]]
@@ -236,7 +238,7 @@ def slope(by_speed: dict[int, dict[str, dict]]) -> str:
                                    for ms in SPEEDS if n in by_speed[ms])
         sy = starts[n]
         small = logo(n).replace('class="logo"', f'class="logo" x="{L - 34:.1f}" y="{sy - 8:.1f}" width="16" height="16"', 1)
-        lines.append(f'<g class="sl" tabindex="0" style="--i:{i}"><title>{e(tip)}</title>'
+        lines.append(f'<g class="sl{" hl" if n in top2 else ""}" tabindex="0" style="--i:{i}"><title>{e(tip)}</title>'
                      f'<path d="M{L - 15:.1f},{sy:.1f} L{pts[0][0] - 3:.1f},{pts[0][1]:.1f}" class="lead"/>{small}'
                      f'<path d="{path}" class="ln" pathLength="1"/>{dots}'
                      f'<path d="M{pts[-1][0]:.1f},{pts[-1][1]:.1f} L{ex - 3:.1f},{ly:.1f}" class="lead"/>{icon}'
@@ -378,8 +380,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         cards.append(f"""<a class="game" style="--i:{len(cards)}" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
   <span class="gw">{logo(g["winner"] or "")}{e(pretty(g["winner"]) if g["winner"] else "no winner")} won</span>
-  <span class="gm">seed {run_seed(g["seed"])}, game {g["rep"]} of {per_seed[g["seed"]]} · {g["turns"]} turns · {g["min"]:.0f} min</span>
-  <span class="gc" title="{e(" → ".join(g["cats"]))}">{len(g["cats"])} categories: {e(" → ".join(c.removeprefix("Name ").removeprefix("a ").removeprefix("an ") for c in g["cats"]))}</span>
+  <span class="gm" title="{e(" → ".join(g["cats"]))}">seed {run_seed(g["seed"])} · {g["turns"]} turns · {g["min"]:.0f} min</span>
   {f'<span class="gt">{e(tag.strip(" ·"))}</span>' if tag else ""}
   <span class="go">Watch replay →</span>
 </a>""")

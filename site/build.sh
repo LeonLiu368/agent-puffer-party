@@ -18,6 +18,6 @@ python -m puffer_bench.viewer \
   --games 0 \
   --title "Agent Puffer Party: game replays" \
   --home index.html \
-  --about "Every game of Agent Puffer Party, an independent benchmark of AI models on a fast category word game: step through each answer, its rarity and the model's reason. Not affiliated with Krillion." \
+  --about "Not affiliated with Krillion." \
   --link "https://github.com/LeonLiu368/agent-puffer-party" \
   -o _site/replays.html
