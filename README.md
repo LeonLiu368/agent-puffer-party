@@ -49,12 +49,11 @@ python -m puffer_bench.runner --players "openrouter:<provider>/<model>@<provider
 
 ## Reproduce the results
 
-| Run | Command | API cost |
-| --- | --- | --- |
-| Main run (20 ms/token) | the loop in the header of `configs/main.sh` | $28 |
-| Time pressure (5 and 50 ms/token) | `MS="5 50" REPS="1 2 3" bash configs/speed.sh` | $31 |
+| Run | Command |
+| --- | --- |
+| Main run (20 ms/token) | the loop in the header of `configs/main.sh` |
+| Time pressure (5 and 50 ms/token) | `MS="5 50" REPS="1 2 3" bash configs/speed.sh` |
 
-- `speed.sh` stops a game at $4 (`MAX_GAME`) and can cap the whole run (`LIMIT_USD`).
 - A game cut off by an API error can be finished from where it stopped (see
   [Resume](#resume-a-cut-off-game)).
 - The logs of the published games are in `site/data/`.
@@ -120,7 +119,7 @@ Each turn is one fresh, stateless request: the system prompt, then the current s
 | Line in the turn message |
 | --- |
 | category, answers already used (all players), hearts, meter, time held |
-| the clock cost in seconds |
+| the clock rule in seconds |
 | this model's answers in this category, each `accepted, <tier>, <pts> pts` or `rejected, <reason>` |
 | other players' answers in this category, same labels |
 
@@ -224,7 +223,7 @@ python tools/synonyms.py package/dict
 | `puffer_bench/simulator.py` | the game loop; a seed fixes seats, timers and categories |
 | `puffer_bench/rules.py`, `swap.py` | rule settings, presets and category swap rules |
 | `puffer_bench/validator.py` | answer matching |
-| `puffer_bench/agents/openrouter.py` | OpenRouter players: provider pinning, clock, cost, retries |
+| `puffer_bench/agents/openrouter.py` | OpenRouter players: provider pinning, clock, retries |
 | `puffer_bench/agents/bots.py` | `plankton-bot` (common, fast) and `deep-bot` (rare, slower) |
 | `puffer_bench/resume.py` | finishes a cut-off game |
 | `puffer_bench/speedfit.py` | fits each model's real speed from logs |
@@ -252,13 +251,11 @@ python tools/synonyms.py package/dict
 Compare models by the thinking tokens they used (`usage.reasoning_tokens` in the log).
 The runner warns when over 2% of answers are cut off by `max_tokens`.
 
-### Spending limits
+### Run limits
 
 | Flag | Effect |
 | --- | --- |
 | `--max-turns N` | end a game after N turns; places go by hearts, then meter |
-| `--budget-usd X` | start no new game once the run has spent X |
-| `--max-game-usd X` | stop a game between turns once it has spent X |
 | `--resume` | keep saved games, play the cut-off ones again |
 
 API errors are retried 6 times (1 to 32 s apart). A game that still fails is
@@ -294,13 +291,13 @@ One HTML file, no server. You can also drop an `events.jsonl` on the page.
 | start / end | Home / End |
 
 The viewer shows what players never see: the hidden fuse, every meter, answer
-tiers, and for models the time, tokens, cost and raw text (and thinking, when the
+tiers, and for models the time, tokens and raw text (and thinking, when the
 provider returns it).
 
 ### Computer-use track (experimental)
 
 `cua:<model>` players see a screenshot of a local game page and reply with clicks
-and key presses. The engine and scores are the same; each click and key press costs
+and key presses. The engine and scores are the same; each click and key press uses
 clock time. Not part of the published results.
 
 ```bash
