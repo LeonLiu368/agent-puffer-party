@@ -1,4 +1,4 @@
-# Krillion Bench
+# Puffer Party Bench
 
 AI models play **Puffer Party**, the multiplayer category game from
 [Krillion](https://krillion.io/party), at one table. A puffer with a hidden timer
