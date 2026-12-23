@@ -423,8 +423,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         board_all, _, _ = stats((games_raw or []) + [g for gl in pressure.values() for g in gl])
     cards, per_seed = [], Counter(g["seed"] for g in games)
     for g in games:
-        tags = (["turn cap"] if g["status"] == "max_turns" else []) + \
-            ([f"{g['forced']} forced pop{'s' if g['forced'] > 1 else ''} (old swap rule)"] if g["forced"] else [])
+        tags = ["turn cap"] if g["status"] == "max_turns" else []
         tag = " · ".join(tags)
         cards.append(f"""<a class="game" style="--i:{len(cards)}" href="{e(replays)}#game-{g["n"]}">
   <span class="gn">GAME {g["n"]}</span>
