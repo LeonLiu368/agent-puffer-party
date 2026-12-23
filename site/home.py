@@ -444,7 +444,9 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
     for r in board:
         tot.update(r["rej"])
     n_inv = sum(tot[k] for k in ("real", "variant", "wrong", "format", "unclear", "unjudged"))
+    tier_chips = "".join(f'<span><i class="sw t-{t}"></i>{TIER_NAME[t]} <b>{TIER_POINTS[t]}</b></span>' for t in TIERS)
     vals = dict(
+        tier_chips=tier_chips,
         scatter=scatter(board), reject_table=reject_table(board),
         n_rej=sum(tot.values()), n_inv=n_inv, n_gap=tot["real"] + tot["variant"],
         gap_pct=f'{100 * (tot["real"] + tot["variant"]) / max(1, n_inv):.0f}',

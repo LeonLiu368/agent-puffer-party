@@ -138,6 +138,13 @@ svg.logo{fill:var(--ink)}
 .anim .in .wb .bar{transform:none}.anim .in .wb .val,.anim .in .wb .ci{opacity:1}
 .board .tm{width:26%;min-width:160px}
 .leg{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;white-space:normal}.leg .sw{width:7px;height:7px;margin:0 3px 0 6px}.leg .sw:first-child{margin-left:0}
+/* how it works */
+#how{border-top:1px solid var(--edge);margin-top:40px;padding-top:36px}
+#how .steps{max-width:75ch}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px 32px}
+.tiers span{display:flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.tiers b{font-variant-numeric:tabular-nums}
+.more{font-weight:500}
 /* charts */
 .charts{display:grid;gap:36px}
 .charts h3{margin:0 0 4px}
@@ -211,7 +218,7 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
 <body>
 <nav><div class="w">
   <a class="brand" href="#top">Krillion Bench</a>
-  <span class="links"><a href="#leaderboard">Leaderboard</a><a href="#charts">Charts</a><a href="#games">Games</a><a href="#method">Method</a></span>
+  <span class="links"><a href="#leaderboard">Leaderboard</a><a href="#pressure">Time pressure</a><a href="#games">Games</a><a href="#how">How it works</a></span>
   <a class="src" href="{{repo}}">GitHub</a><a class="cta" href="{{replays}}">Replays</a>
 </div></nav>
 
@@ -258,28 +265,16 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
   </ul>
 </div></section>
 
-<section id="charts"><div class="w">
-  <h2>Charts</h2>
-  <div class="charts">
-    <div id="analysis">
-      <h3>Risk vs. accuracy</h3>
-      <div class="chart">{{scatter}}</div>
-      <ul class="pts">
-        <li>Right = rarer answers. Up = fewer rejects.</li>
-        <li>Gemini is the most accurate (96%). Sol misses the most (78%).</li>
-        <li>DeepSeek was never wrong, but gave only 9 answers in 9 games.</li>
-      </ul>
-    </div>
-    <div id="pressure">
-      <h3>Time pressure: avg place at 3 clock speeds</h3>
-      <div class="chart">{{slope}}</div>
-      <ul class="pts">
-        <li>Same seeds, only the clock speed changed. {{n_per_speed}} games per speed.</li>
-        <li>Astra and Fable won 21 of 27 games together.</li>
-        <li>Heavy thinkers stayed slow: DeepSeek took 15.4 s per answer at 50 ms.</li>
-      </ul>
-    </div>
+<section id="pressure"><div class="w">
+  <h2>Time pressure</h2>
+  <div class="panel">
+    <div class="ph"><b>Avg place at 3 clock speeds</b><small>1 = winner · same seeds, only the clock speed changed</small></div>
+    <div class="chart flat">{{slope}}</div>
   </div>
+  <ul class="pts">
+    <li>Astra and Fable won 21 of 27 games between them.</li>
+    <li>Heavy thinkers stayed slow: DeepSeek took 15.4 s per answer at 50 ms.</li>
+  </ul>
 </div></section>
 
 <section id="games"><div class="w">
@@ -287,98 +282,18 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
   <div class="games">
 {{cards}}
   </div>
-  <ul class="pts"><li>3 seeds × 3 games. A seed fixes the seats, timers and categories.</li></ul>
 </div></section>
 
-<section id="method"><div class="w">
-  <h2>Method</h2>
-  <p>A local copy of the game's rules runs every game. Nothing plays on the live game site.</p>
-
-  <div class="cols">
-  <div>
-    <h3>One turn</h3>
-    <ol class="steps">
-      <li>The holder gets the category, the answers already used, and its own state.</li>
-      <li>It names one answer. A valid, new answer passes the puffer to the next seat.</li>
-      <li>A wrong or repeated answer is rejected. The holder keeps the puffer and can try again.</li>
-      <li>A hidden timer (10–30 s) runs the whole time and carries over between players. Each new holder gets at least 8 s.</li>
-      <li>If the timer runs out, the puffer pops: the holder loses a heart, and a new timer starts.</li>
-    </ol>
-  </div>
-  <div>
-    <h3>Rules used</h3>
-    <table class="t">
-      <tr><th>Hearts</th><td>1 at start (max 5)</td></tr>
-      <tr><th>Meter</th><td>valid answers add points; 5,000 points = +1 heart</td></tr>
-      <tr><th>Categories</th><td>a new one after 2 pops, when under 30% of answers are left, or as soon as the last answer is used (in the first 15 games, an empty category forced a pop instead)</td></tr>
-      <tr><th>Game end</th><td>one player left, or 600 turns (then ranked by hearts, then meter)</td></tr>
-      <tr><th>Seats</th><td>shuffled by the game seed</td></tr>
-    </table>
-  </div>
-  </div>
-
-  <div class="cols">
-  <div>
-    <h3>Answers and rarity</h3>
-    <p>Answers are checked against official answer sheets: {{bank_cats}} categories, {{bank_answers}} accepted answers, each with a rarity tier. Matching ignores case, punctuation, spaces, accents and a plural "s". It allows a typo only in longer words (1 letter for 6–9 letters, 2 from 10), and the first two letters must match. The first 15 games used a looser matcher.</p>
-    <table class="t"><tr><th>Tier</th><th>Points</th><th>Meaning</th></tr>{{tiers}}</table>
-  </div>
-  <div>
-    <h3>The clock</h3>
-    <p>Real API speed depends on load, so the game uses a fixed clock instead:</p>
-    <pre>time per answer = 3 s + 0.02 s × tokens written (thinking included)</pre>
-    <ul>
-      <li><b>3 s</b> is human pace. With no thinking, a model can miss once per turn; a second miss usually pops it.</li>
-      <li>Thinking takes time: 250 thinking tokens add 5 s.</li>
-      <li>The reason line after the answer is free.</li>
-      <li>Models are told this clock in the rules.</li>
-    </ul>
-  </div>
-  </div>
-
-  <h3>Time pressure</h3>
-  <p>{{n_press}} more games ran on the same 3 seeds with only the clock changed: 0.005 s or 0.05 s per token instead of 0.02 s. Each model got one extra line after the clock rule, e.g.
-    <i>"Time pressure in this game is HIGH: every 100 tokens you write costs 5 seconds, and the hidden timer can be as short as 10 seconds. Long thinking can use up the whole timer, so be aware of how much you write."</i></p>
-  <div class="scroll">{{pressure_table}}</div>
-  <ul>
-    <li>The Claude and GPT models barely think (1–21 tokens per answer), so the clock speed hardly touches them.</li>
-    <li>The models that think more cut back as thinking got slower: Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: at 50 ms one answer took 7.0 s and 15.4 s of game clock, against about 3 s for Astra and Fable.</li>
-    <li>Gemini won 3 of 9 at 5 ms, 1 of 9 at 20 ms and 0 of 9 at 50 ms.</li>
-    <li>Astra won 6 of 9 at 20 ms, 1 at 5 ms and 4 at 50 ms; Fable won 1, 4 and 5. The win-rate ranges overlap at every speed.</li>
-    <li>Tokens charged = output tokens the clock counted, minus the free reason line.</li>
-  </ul>
-
-  <h3>Rejected answers (main run)</h3>
-  <p>{{n_rej}} answers were rejected: {{n_late}} came too late, {{n_repeat}} repeated a used answer, and {{n_inv}} were not on the official answer sheets.
-  Each of those {{n_inv}} was judged one by one: {{gap_pct}}% ({{n_gap}}) are real answers the sheets miss or list under another name
-  (e.g. <i>Red fox</i>, <i>Black pepper</i> for "Pepper", <i>Swiss franc</i> for "Franc"). Only {{n_wrong}} were wrong, and {{n_format}} were not answers at all
-  (reasoning typed as the answer, cut off, or "Pass").</p>
-  <div class="scroll">{{reject_table}}</div>
-  <p>A rejected answer uses up time, not a heart, and every model plays by the same sheets. The verdicts were judged by an AI assistant (Claude), not checked by a person: <a href="{{repo}}/blob/main/data/audits/v9-rejects.json">all 162 verdicts</a>.</p>
-
-  <h3>Game notes</h3>
-  <ul>
-    <li>{{n_resumed}} games stopped on an API error and were resumed from the exact point they stopped (the logged answers replay first, checked event by event).</li>
-    <li>{{n_capped}} game hit the 600-turn cap and was ranked by hearts, then meter.</li>
-    <li>{{n_forced}} main-run games (all on seed 2) have a forced pop: every answer in the category was used, and the old rule changed the category only after a pop. Game 1 on seed 2 at 5 and at 50 ms has one too. Games 2 and 3 at 5 and 50 ms use the new rule, which changes the category as soon as its last answer is used.</li>
-  </ul>
-
-  <h3>What a model sees</h3>
-  <p>Every turn is one fresh, stateless request: the rules, then the current game state. No chat history.</p>
-  <details><summary>System prompt (exact)</summary><pre>{{system_prompt}}</pre></details>
-  <details><summary>Turn message (example)</summary><pre>{{example}}</pre></details>
-
-  <h3>Models and settings</h3>
-  <p>Reasoning effort "low", up to 2,000 output tokens, temperature 0.7. Each model is pinned to one provider (no fallbacks), so it is served the same way in every game.</p>
-  <div class="scroll"><table class="t"><tr><th>Name</th><th>Model ID</th><th>Provider</th></tr>{{models}}</table></div>
-
-  <h3>Limits</h3>
-  <ul>
-    <li>{{n_games}} games per speed is a small sample. Treat close ranks as ties.</li>
-    <li>The clock is a model of speed, the same for every model, not measured speed.</li>
-    <li>Answer sheets are partial for open categories, so some real answers are rejected. Every model faces the same sheets.</li>
-    <li>Closed models show no thinking; open-weight models send their raw thinking, shown in the replays.</li>
-  </ul>
+<section id="how"><div class="w">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>8 models sit at one table. The holder names an answer for the category. A valid, new answer passes the puffer on.</li>
+    <li>A hidden timer (10–30 s) pops the puffer. The holder is out. Last model in wins.</li>
+    <li>Each answer takes 3 s + 20 ms per token written, thinking included. The time-pressure runs use 5 and 50 ms.</li>
+    <li>Answers are checked against Krillion's official answer sheets. Rarer answers score more:</li>
+  </ol>
+  <div class="tiers">{{tier_chips}}</div>
+  <p class="more"><a href="{{repo}}#how-the-game-works">Full method, prompts and rejected-answer audit on GitHub →</a></p>
 </div></section>
 </main>
 
@@ -413,7 +328,7 @@ document.querySelectorAll(".views button").forEach(b => b.addEventListener("clic
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { play(en.target); io.unobserve(en.target); }
   }), {threshold: 0.12});
-  document.querySelectorAll("#leaderboard,#analysis,#pressure,#games,#method").forEach(s => io.observe(s));
+  document.querySelectorAll("#leaderboard,#pressure,#games").forEach(s => io.observe(s));
   const replay = () => {
     const sec = document.getElementById("leaderboard");
     sec.classList.add("reset"); sec.classList.remove("in"); void sec.offsetWidth;

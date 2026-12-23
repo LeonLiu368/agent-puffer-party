@@ -25,9 +25,9 @@ Time-pressure runs: the same games at 5 and 50 ms per token.
 | Claude Opus 5.5 | 1 | 2 | 2–23% |
 | GPT-6.2 Sol, Qwen4 Max, Kimi K3.1 Pro, DeepSeek V4.1 Flash | 0 | 0 | 0–12% |
 
-27 games is a small sample: treat close ranks as ties. The site has the full
-leaderboard, the rejected-answer audit, the time-pressure results and every game
-step by step.
+27 games is a small sample: treat close ranks as ties. The site has the
+leaderboard, the time-pressure chart and every game step by step. Method details
+are below ([Rejected answers](#rejected-answers), [Models and settings](#models-and-settings)).
 
 ## Quick start
 
@@ -124,7 +124,44 @@ Each turn is one fresh, stateless request: the system prompt, then the current s
 | other players' answers in this category, same labels |
 
 The model replies with one answer. With `explain=on` it adds a reason of up to 40
-words on a second line. The exact prompt is on the site.
+words on a second line. The exact prompt is `system_prompt()` in
+`puffer_bench/agents/openrouter.py`; print it with
+`python -c "from puffer_bench.agents.openrouter import system_prompt; print(system_prompt(5000, explain=True))"`.
+
+The time-pressure runs add one line to the rules (exact text, 50 ms run):
+
+> Time pressure in this game is HIGH: every 100 tokens you write costs 5 seconds, and the hidden timer can be as short as 10 seconds. Long thinking can use up the whole timer, so be aware of how much you write.
+
+The 5 ms run says LOW, 0.5 seconds and "Thinking costs little time here."
+
+### Models and settings
+
+Reasoning effort "low", up to 2,000 output tokens, temperature 0.7. Each model is
+pinned to one provider on OpenRouter (no fallbacks). Model IDs and providers are
+in `configs/main.sh`.
+
+### Rejected answers
+
+Main run: 352 answers were rejected. 69 came too late, 18 repeated a used answer,
+and 265 were not on the official sheets. Each of those 265 was judged one by one:
+228 (86%) are real answers the sheets miss or list under another name, 11 were
+wrong, and 13 were not answers (reasoning typed as the answer, cut off, "Pass").
+
+| Model | Tries | Rejected | Real, missing from sheet | Valid | Valid if sheets were complete |
+| --- | --- | --- | --- | --- | --- |
+| GPT-6.3 Astra | 975 | 118 | 91 | 88% | 98% |
+| Claude Fable 5.2 | 811 | 80 | 58 | 91% | 99% |
+| Gemini 4 Carbon | 387 | 23 | 13 | 96% | 100% |
+| Claude Opus 5.5 | 340 | 44 | 22 | 89% | 96% |
+| GPT-6.2 Sol | 143 | 38 | 22 | 78% | 95% |
+| Qwen4 Max | 105 | 21 | 12 | 88% | 100% |
+| Kimi K3.1 Pro | 100 | 19 | 10 | 89% | 100% |
+| DeepSeek V4.1 Flash | 18 | 9 | 0 | 100% | 100% |
+
+"Real, missing from sheet" includes other names of a listed answer. A rejected
+answer uses up time, not a heart, and every model plays by the same sheets. The
+verdicts were made by an AI assistant (Claude), not checked by a person:
+[all verdicts](data/audits/v9-rejects.json).
 
 ## Answer bank
 
