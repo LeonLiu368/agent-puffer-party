@@ -346,20 +346,71 @@ def provider_of(model: str | None) -> str:
     return PROVIDER.get((model or "").split("/")[0], (model or "").split("/")[0])
 
 
+def winbars(board: list[dict]) -> str:
+    """Headline chart: win rate per model as bars, 95% CI as a whisker, logo and name under each bar."""
+    W, H, L, R, T, B = 1000, 340, 46, 10, 30, 84
+    hi_max = max(r["hi"] for r in board) * 100
+    top = 100 if hi_max > 60 else max(20, -(-hi_max // 20) * 20)
+    Y = lambda v: T + (top - v) / top * (H - T - B)
+    slot = (W - L - R) / len(board)
+    bw = min(58, slot * 0.46)
+    g = []
+    for v in range(0, int(top) + 1, 20):
+        g.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="grid"/>'
+                 f'<text x="{L - 10}" y="{Y(v) + 4:.1f}" class="tick" text-anchor="end">{v}%</text>')
+    for i, r in enumerate(board):
+        cx = L + slot * (i + .5)
+        v, lo, hi = 100 * r["rate"], 100 * r["lo"], 100 * r["hi"]
+        h = max(2.0, Y(0) - Y(v))
+        name = pretty(r["name"])
+        first, _, rest = name.partition(" ")
+        icon = logo(r["name"]).replace('class="logo"', f'class="logo" x="{cx - 12:.1f}" y="{H - B + 12}" width="24" height="24"', 1)
+        g.append(f'<g class="b{" top" if i == 0 else ""}" style="--i:{i}" tabindex="0">'
+                 f'<title>{e(name)}: {v:.0f}% ({r["wins"]}/{r["games"]} wins), 95% CI {lo:.0f}–{hi:.0f}%</title>'
+                 f'<rect class="bar" x="{cx - bw / 2:.1f}" y="{Y(0) - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="4"/>'
+                 f'<path class="ci" d="M{cx:.1f} {Y(lo):.1f}V{Y(hi):.1f}M{cx - 6:.1f} {Y(hi):.1f}h12M{cx - 6:.1f} {Y(lo):.1f}h12"/>'
+                 f'<text class="val" x="{cx:.1f}" y="{Y(hi) - 9:.1f}" text-anchor="middle">{v:.0f}%</text>'
+                 f'{icon}<text class="lbl" x="{cx:.1f}" y="{H - B + 56}" text-anchor="middle">{e(first)}'
+                 f'<tspan class="sub" x="{cx:.1f}" dy="16">{e(rest)}</tspan></text></g>')
+    return (f'<svg class="scatter wb" viewBox="0 0 {W} {H}" role="img" '
+            f'aria-label="Win rate per model with 95% confidence intervals">{"".join(g)}</svg>' + winbars_h(board))
+
+
+def winbars_h(board: list[dict]) -> str:
+    """Phone version of winbars: one horizontal bar per model."""
+    W, L, R, rh, T = 360, 150, 38, 30, 6
+    hi_max = max(r["hi"] for r in board) * 100
+    top = 100 if hi_max > 60 else max(20, -(-hi_max // 20) * 20)
+    X = lambda v: L + v / top * (W - L - R)
+    H = T + rh * len(board) + 4
+    g = []
+    for i, r in enumerate(board):
+        y = T + rh * i
+        cy = y + rh / 2
+        v, lo, hi = 100 * r["rate"], 100 * r["lo"], 100 * r["hi"]
+        w = max(2.0, X(v) - L)
+        icon = logo(r["name"]).replace('class="logo"', f'class="logo" x="0" y="{cy - 9:.1f}" width="18" height="18"', 1)
+        g.append(f'<g class="b{" top" if i == 0 else ""}" style="--i:{i}">'
+                 f'{icon}<text class="lbl" x="24" y="{cy + 4:.1f}">{e(pretty(r["name"]))}</text>'
+                 f'<rect class="bar" x="{L}" y="{cy - 8:.1f}" width="{w:.1f}" height="16" rx="3"/>'
+                 f'<path class="ci" d="M{X(lo):.1f} {cy:.1f}H{X(hi):.1f}M{X(lo):.1f} {cy - 4:.1f}v8M{X(hi):.1f} {cy - 4:.1f}v8"/>'
+                 f'<text class="val" x="{X(hi) + 6:.1f}" y="{cy + 4:.1f}">{v:.0f}%</text></g>')
+    return (f'<svg class="scatter wb wbh" viewBox="0 0 {W} {H}" role="img" '
+            f'aria-label="Win rate per model with 95% confidence intervals">{"".join(g)}</svg>')
+
+
 def board_rows(board: list[dict]) -> list[str]:
     rows = []
     for i, r in enumerate(board, start=1):
-        bar = (f'<span class="wbar" style="--v:{100 * r["rate"]:.1f}%;--lo:{100 * r["lo"]:.1f}%;--hi:{100 * r["hi"]:.1f}%" '
-               f'aria-hidden="true"><i class="ci"></i><i class="fill"></i></span>')
         rows.append(f"""<tr style="--i:{i - 1}">
   <td class="rk">{i}</td>
   <td class="mdl"><div class="mw">{logo(r["name"])}<span><b>{e(pretty(r["name"]))}</b><small>{e(provider_of(r["model"]))}</small></span></div></td>
-  <td class="num wr"><b data-v="{100 * r["rate"]:.0f}">{100 * r["rate"]:.0f}%</b>{bar}<small>{r["wins"]}/{r["games"]} · CI {100 * r["lo"]:.0f}–{100 * r["hi"]:.0f}%</small></td>
+  <td class="num wr"><b data-v="{100 * r["rate"]:.0f}">{100 * r["rate"]:.0f}%</b><small>{r["wins"]}/{r["games"]} wins</small></td>
   <td class="num" data-l="Avg place">{r["place"]:.2f}</td>
   <td class="num" data-l="Valid">{100 * r["valid_rate"]:.0f}%</td>
   <td class="num" data-l="Pts / answer">{r["ppa"]:.0f}</td>
   <td class="num" data-l="Time / answer">{r["sec"]:.1f} s</td>
-  <td class="tm">{mix(r["tiers"])}</td>
+  <td class="tm">{mix(r["tiers"], legend=False)}</td>
 </tr>""")
     return rows
 
@@ -403,7 +454,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         n_models=total["models"], n_games=total["games"], n_answers=f'{total["attempts"]:,}',
         n_turns=f'{total["turns"]:,}', cost=f'{total["cost"]:.0f}', hours=f'{total["ms"] / 3.6e6:.1f}',
         lead=e(pretty(lead["name"])), lead_rate=f'{100 * lead["rate"]:.0f}', lead_lo=f'{100 * lead["lo"]:.0f}',
-        lead_hi=f'{100 * lead["hi"]:.0f}', rows="\n".join(rows), cards="\n".join(cards), models=models,
+        lead_hi=f'{100 * lead["hi"]:.0f}', rows="\n".join(rows), bars=winbars(board), bars_all="", cards="\n".join(cards), models=models,
         tiers=tiers, replays=e(replays), repo=REPO, n_resumed=n_resumed, n_capped=n_capped, n_forced=sum(1 for g in games if g["forced"]),
         bank_cats=len(load_bank(DEFAULT_BANK)),
         bank_answers=f'{sum(len(c.answers) for c in load_bank(DEFAULT_BANK)):,}',
@@ -419,7 +470,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
         vals.update(h_n_games=allt["games"], h_n_answers=f'{allt["attempts"]:,}', h_n_turns=f'{allt["turns"]:,}',
                     h_cost=f'{allt["cost"]:.0f}', h_hours=f'{allt["ms"] / 3.6e6:.1f}',
                     hero_note=f'<p class="hnote">{total["games"]} main-run games + {n_p} time-pressure games. '
-                              f'The leaderboard starts on the main run.</p>')
+                              f'The leaderboard counts all of them.</p>')
         by_speed = {20: {r["name"]: r for r in board}}
         think = {20: thinking(games_raw, 20)}
         for ms, gl in pressure.items():
@@ -427,7 +478,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
             by_speed[ms] = {r["name"]: r for r in b}
             think[ms] = thinking(gl, ms)
         la = board_all[0]
-        vals.update(rows_all="\n".join(board_rows(board_all)), n_all=len(games_raw) + sum(len(gl) for gl in pressure.values()),
+        vals.update(rows_all="\n".join(board_rows(board_all)), bars_all=winbars(board_all), n_all=len(games_raw) + sum(len(gl) for gl in pressure.values()),
                     lead_all=e(pretty(la["name"])), lead_all_w=la["wins"], lead_all_g=la["games"],
                     lead_all_rate=f'{100 * la["rate"]:.0f}', lead_all_lo=f'{100 * la["lo"]:.0f}', lead_all_hi=f'{100 * la["hi"]:.0f}')
         vals.update(slope=slope(by_speed), pressure_table=pressure_table(by_speed, think),

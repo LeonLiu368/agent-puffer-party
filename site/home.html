@@ -113,12 +113,31 @@ svg.logo{fill:var(--ink)}
   .board td.num[data-l]::before{content:attr(data-l);display:block;color:var(--mut);font-size:11px;white-space:normal;line-height:1.2}
   .board td.tm{grid-column:2/-1;margin-top:6px;min-width:0;width:auto}
   .board .num small{white-space:normal}
+  .board td.wr small{white-space:nowrap}
   nav .w{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding-top:6px}
   nav .links{grid-column:1/-1;grid-row:2;display:flex;gap:18px;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;scrollbar-width:none;padding:6px 48px 8px 0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}
   nav .links a{flex:none}
   nav .links::-webkit-scrollbar{display:none}
   nav a.src{display:none}
 }
+/* leaderboard panels */
+.lbh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.lbh h2{margin:0}.lbh .views{margin:0}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 6px}.ph b{font-weight:600}.ph small{font-size:12.5px}
+.chart.flat{background:none;border:0;padding:0}
+.scatter.wb{min-width:640px;max-width:none}
+.scatter.wbh{display:none;min-width:0}.wbh .lbl{font-size:11.5px}.wbh .val{font-size:12.5px}
+@media(max-width:560px){.scatter.wb{display:none}.scatter.wbh{display:block}.anim .wbh .bar{transform:scaleX(0);transform-origin:left}.anim .in .wbh .bar{transform:none}}
+.wb .bar{fill:#3fa7c9}.wb .top .bar{fill:var(--acc)}
+.wb .ci{stroke:rgba(234,246,255,.55);stroke-width:1.5;fill:none}
+.wb .val{fill:var(--ink);font-size:14px;font-weight:700}
+.wb .b:hover .bar,.wb .b:focus .bar{fill:var(--ok)}.wb .b:focus{outline:none}
+.anim .wb .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.anim .wb .val,.anim .wb .ci{opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--i) * 70ms + .7s)}
+.anim .in .wb .bar{transform:none}.anim .in .wb .val,.anim .in .wb .ci{opacity:1}
+.board .tm{width:26%;min-width:160px}
+.leg{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;white-space:normal}.leg .sw{width:7px;height:7px;margin:0 3px 0 6px}.leg .sw:first-child{margin-left:0}
 /* charts */
 .charts{display:grid;gap:36px}
 .charts h3{margin:0 0 4px}
@@ -209,24 +228,33 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
 
 <main>
 <section id="leaderboard"><div class="w">
-  <h2>Leaderboard</h2>
-  <div class="views" role="group" aria-label="Which games to count">
-    <button type="button" data-view="main" aria-pressed="true">Main run · {{n_games}} games</button>
-    <button type="button" data-view="all" aria-pressed="false">All speeds · {{n_all}} games</button>
+  <div class="lbh">
+    <h2>Leaderboard</h2>
+    <div class="views" role="group" aria-label="Which games to count">
+      <button type="button" data-view="all" aria-pressed="true">All speeds · {{n_all}} games</button>
+      <button type="button" data-view="main" aria-pressed="false">Main run · {{n_games}} games</button>
+    </div>
   </div>
-  <table class="board">
-    <thead><tr><th></th><th>Model</th><th class="num">Win rate</th><th class="num">Avg place</th><th class="num">Valid</th><th class="num">Pts / answer</th><th class="num">Time / answer</th><th>Tier mix</th></tr></thead>
-    <tbody data-view="main">
-{{rows}}
-    </tbody>
-    <tbody data-view="all" hidden>
+  <div class="panel">
+    <div class="ph"><b>Win rate</b><small>bar = share of games won · line = 95% range</small></div>
+    <div class="chart flat" data-view="all">{{bars_all}}</div>
+    <div class="chart flat" data-view="main" hidden>{{bars}}</div>
+  </div>
+  <div class="panel">
+    <div class="scroll"><table class="board">
+      <thead><tr><th></th><th>Model</th><th class="num">Win rate</th><th class="num">Avg place</th><th class="num">Valid</th><th class="num">Pts / answer</th><th class="num">Time / answer</th><th>Answer rarity <span class="leg"><i class="sw t-plankton"></i>common <i class="sw t-schooler"></i>schooler <i class="sw t-rare"></i>rare <i class="sw t-deepcut"></i>deep cut <i class="sw t-krillion"></i>one in a krillion</span></th></tr></thead>
+      <tbody data-view="all">
 {{rows_all}}
-    </tbody>
-  </table>
+      </tbody>
+      <tbody data-view="main" hidden>
+{{rows}}
+      </tbody>
+    </table></div>
+  </div>
   <ul class="pts">
-    <li><b>Small sample:</b> CI is the 95% range. Treat close ranks as ties.</li>
-    <li><b>Valid</b> = accepted ÷ answers given in time. <b>Avg place:</b> 1 = winner.</li>
-    <li data-view="all" hidden><b>All speeds</b> adds {{n_press}} time-pressure games (5 and 50 ms per token).</li>
+    <li data-view="all"><b>All speeds:</b> 9 games each at 5, 20 and 50 ms per token.</li>
+    <li data-view="main" hidden><b>Main run:</b> 9 games at 20 ms per token.</li>
+    <li><b>Small sample:</b> treat close ranks as ties. <b>Valid</b> = accepted ÷ answers in time. <b>Avg place:</b> 1 = winner.</li>
   </ul>
 </div></section>
 
@@ -301,7 +329,7 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
     <pre>time per answer = 3 s + 0.02 s × tokens written (thinking included)</pre>
     <ul>
       <li><b>3 s</b> is human pace. With no thinking, a model can miss once per turn; a second miss usually pops it.</li>
-      <li>Thinking costs time: 250 thinking tokens add 5 s.</li>
+      <li>Thinking takes time: 250 thinking tokens add 5 s.</li>
       <li>The reason line after the answer is free.</li>
       <li>Models are told this clock in the rules.</li>
     </ul>
@@ -314,7 +342,7 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
   <div class="scroll">{{pressure_table}}</div>
   <ul>
     <li>The Claude and GPT models barely think (1–21 tokens per answer), so the clock speed hardly touches them.</li>
-    <li>The models that think more cut back as thinking got costlier: Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: at 50 ms one answer took 7.0 s and 15.4 s of game clock, against about 3 s for Astra and Fable.</li>
+    <li>The models that think more cut back as thinking got slower: Qwen 151 → 62 → 34 tokens, Kimi 136 → 97 → 77, DeepSeek 334 → 307 → 161, Gemini 70 → 31 → 23. For Kimi and DeepSeek it was not enough: at 50 ms one answer took 7.0 s and 15.4 s of game clock, against about 3 s for Astra and Fable.</li>
     <li>Gemini won 3 of 9 at 5 ms, 1 of 9 at 20 ms and 0 of 9 at 50 ms.</li>
     <li>Astra won 6 of 9 at 20 ms, 1 at 5 ms and 4 at 50 ms; Fable won 1, 4 and 5. The win-rate ranges overlap at every speed.</li>
     <li>Tokens charged = output tokens the clock counted, minus the free reason line.</li>
@@ -326,7 +354,7 @@ footer{border-top:1px solid var(--edge);margin-top:36px;padding:18px 0 34px;colo
   (e.g. <i>Red fox</i>, <i>Black pepper</i> for "Pepper", <i>Swiss franc</i> for "Franc"). Only {{n_wrong}} were wrong, and {{n_format}} were not answers at all
   (reasoning typed as the answer, cut off, or "Pass").</p>
   <div class="scroll">{{reject_table}}</div>
-  <p>A rejected answer costs time, not a heart, and every model plays by the same sheets. The verdicts were judged by an AI assistant (Claude), not checked by a person: <a href="{{repo}}/blob/main/data/audits/v9-rejects.json">all 162 verdicts</a>.</p>
+  <p>A rejected answer uses up time, not a heart, and every model plays by the same sheets. The verdicts were judged by an AI assistant (Claude), not checked by a person: <a href="{{repo}}/blob/main/data/audits/v9-rejects.json">all 162 verdicts</a>.</p>
 
   <h3>Game notes</h3>
   <ul>
