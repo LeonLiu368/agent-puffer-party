@@ -16,7 +16,7 @@ python -m puffer_bench.viewer \
   "Time pressure · heavy (50 ms per token)=$HEAVY" \
   "Time pressure · light (5 ms per token)=$LIGHT" \
   --games 0 \
-  --title "Agent Puffer Party: game replays" \
+  --title "Krillion Bench: game replays" \
   --home index.html \
   --about "Not affiliated with Krillion." \
   --link "https://github.com/LeonLiu368/agent-puffer-party" \

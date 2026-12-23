@@ -298,8 +298,6 @@ def run_seed(game_seed: int) -> str:
     return str(game_seed)
 
 
-def money(x: float) -> str:
-    return "&lt;$0.01" if x < 0.005 else f"${x:.2f}"
 
 
 VIEWER = (ROOT / "puffer_bench" / "viewer" / "replay.html").read_text()
@@ -385,8 +383,7 @@ def page(board, games, total, replays: str, pressure: dict | None = None, games_
   <span class="go">Watch replay →</span>
 </a>""")
     models = "".join(
-        f'<tr><td class="nm">{logo(r["name"])}{e(pretty(r["name"]))}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td>'
-        f'<td class="num">{money(r["cost"] / r["games"])}</td></tr>' for r in board)
+        f'<tr><td class="nm">{logo(r["name"])}{e(pretty(r["name"]))}</td><td><code>{e(r["model"] or "")}</code></td><td>{e(r["provider"] or "")}</td></tr>' for r in board)
     tiers = "".join(f'<tr><td><i class="sw t-{t}"></i>{TIER_NAME[t]}</td><td class="num">{TIER_POINTS[t]}</td>'
                     f'<td>{d}</td></tr>' for t, d in zip(TIERS, [
                         "the answer everyone says", "a famous \u201cobscure\u201d pick", "solid, common enough",

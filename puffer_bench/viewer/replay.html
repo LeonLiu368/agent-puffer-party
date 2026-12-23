@@ -745,7 +745,6 @@ function logRow(f, k) {
     e.spent_ms !== undefined ? sec(e.spent_ms) : "",
     u.completion_tokens ? `${u.completion_tokens} tokens${u.reasoning_tokens ? ` (${u.reasoning_tokens} thinking)` : ""}` : "",
     u.steps ? `${u.steps} browser steps` : "",
-    u.cost_usd ? "$" + Number(u.cost_usd).toFixed(4) : "",
     u.cut_off || u.cut_off_steps ? `<span class="bad">ran out of tokens</span>` : ""].filter(Boolean).join(" · ");
   const said = u.raw_text && !u.explain && u.raw_text.trim() !== (e.text || "").trim() ? u.raw_text.trim() : "";
   return `<li data-k="${k}">${t}<i class="dot" style="background:${G.color[e.seat]}"></i><div class="body"><div class="line"><span class="who" style="color:${G.color[e.seat]}">${nm(e.seat)}</span><span>${ansHtml(e)}</span></div>` +
